@@ -56,7 +56,7 @@
 .cp-slot-info{display:flex; justify-content:space-between; align-items:baseline; gap:.5rem;}
 .cp-slot-info b{color:var(--white); font-size:.92rem;}
 .cp-state{font:.66rem var(--font-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--grey-dim);}
-.cp-state.ok{color:var(--ok);} .cp-state.warn{color:#f5c451;}
+.cp-state.ok{color:var(--grey-light);} .cp-state.warn{color:#f5c451;}
 .cp-slot-btns{display:flex; gap:.4rem;}
 .cp-slot-btns .cp-btn{flex:1; padding:.45rem .5rem;}
 .cp-msg{margin:0 1.1rem .8rem; font-size:.82rem; color:#f5c451;}
@@ -73,6 +73,12 @@
 .cp-tips{margin-top:1.2rem;}
 .cp-tips ul{margin:0; padding:1rem 1.1rem 1.1rem 2.3rem; display:grid; gap:.5rem; color:var(--grey-mid); font-size:.9rem;}
 .cp-tips b{color:var(--white);}
+/* "How to preview a Roblox shirt" steps, laid out like the FAQ below them */
+.cp-how ol{margin:0; padding-left:1.3rem; display:grid; gap:.65rem; color:var(--grey-mid); font-size:.93rem; line-height:1.65;}
+.cp-how li::marker{color:var(--grey-dim); font:500 .85rem var(--font-mono);}
+.cp-how b{color:var(--white); font-weight:600;}
+.cp-how a{color:var(--grey-light); text-underline-offset:2px;}
+.cp-how a:hover{color:var(--white);}
 
 @media (max-width:900px){
   .cp-grid{grid-template-columns:1fr;}
@@ -104,6 +110,10 @@
 .cp-adj-btns{display:flex; gap:.5rem;}
 .cp-adj-btns .cp-btn{flex:1;}
 .cp-adj-note{margin:0 !important;}
+.cp-adj-note a{color:var(--grey-mid);}
+.cp-adj-up{margin:0 !important; font-size:.8rem !important;}
+.cp-adj-up[hidden]{display:none;}
+.cp-adj-up .rt-pill{margin-left:.3rem; vertical-align:middle;}
 .cp-swatch{position:relative; display:inline-grid; place-items:center; width:30px; height:30px; border-radius:8px; overflow:hidden; border:1px solid var(--line); cursor:pointer; flex:none;}
 .cp-swatch.big{width:44px; height:44px; border-radius:10px;}
 .cp-swatch input{position:absolute; inset:-8px; width:calc(100% + 16px); height:calc(100% + 16px); border:0; padding:0; cursor:pointer; background:none;}
@@ -144,3 +154,7 @@
   .cp-btn.wide{width:calc(100% - 1.6rem); margin:0 .8rem .9rem;}
   .cp-tips ul{padding:.9rem .9rem .9rem 2rem;}
 }
+
+.cp-key{margin-top:.2rem;}
+.cp-key[hidden]{display:none;}
+.cp-key.rt-card{padding:1rem; background:var(--void);}

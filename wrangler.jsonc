@@ -25,8 +25,12 @@
     { "pattern": "robloxservice.com", "custom_domain": true },
     { "pattern": "www.robloxservice.com", "custom_domain": true }
   ],
-  // Discord login for the Audio Converter (the secret DISCORD_CLIENT_SECRET is set in the Cloudflare dashboard)
-  "vars": { "DISCORD_CLIENT_ID": "1571479638570434590" },
+  // no cron jobs: the old 10-minute stats refresh moved to a GitHub job. Leaving "triggers" out doesn't delete a cron
+  // that was deployed before, so this empty list makes the next deploy remove it (it was erroring every 10 minutes).
+  "triggers": { "crons": [] },
+  // Google sign-in for robloxservice.com: GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are Cloudflare secrets
+  // (npx wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET), not vars here
+  "vars": {},
   // YouTube links in the Audio Converter come from the owner's PC at yt.3iaw.com (youtube-helper/setup.py sets the secret YOUTUBE_HELPER_TOKEN)
   "observability": { "enabled": true }
 }

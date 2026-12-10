@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- robloxservice.com/contact/: a message form. It posts to /api/contact (contact() in worker/index.js, the same one
+     3iaw.com uses), which saves the message and emails it to the owner with "robloxservice.com" in the subject. -->
+<title>Contact – robloxservice.com</title>
+<meta name="description" content="Get in touch with robloxservice.com: help with a tool, plan or payment questions, bug reports, feature ideas and privacy requests.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/contact/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/contact/">
+<meta property="og:title" content="Contact – robloxservice.com">
+<meta property="og:description" content="Help with a tool, plan questions, bug reports, ideas and privacy requests.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ContactPage",
+ "name": "Contact robloxservice.com",
+ "url": "https://robloxservice.com/contact/",
+ "isPartOf": { "@type": "WebSite", "name": "robloxservice.com", "url": "https://robloxservice.com/" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+<style>
+  /* contact page only */
+  .ct-lede{margin:1rem 0 0; max-width:60ch; color:var(--grey-mid); font-size:1.02rem; line-height:1.65; animation:rwFade .9s ease-out .35s both;}
+  .ct-wrap{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px; align-items:start; padding:0 0 96px;}
+  .ct-form{padding:1.5rem;}
+  .ct-form h2{margin:0 0 .3rem !important; font:600 1.15rem var(--font-display) !important; letter-spacing:-.02em;}
+  .ct-form > p{margin:0 0 1.2rem; color:var(--grey-mid); font-size:.9rem; line-height:1.6;}
+  .ct-two{display:grid; grid-template-columns:1fr 1fr; gap:0 14px;}
+  .ct-topics{display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1rem;}
+  .ct-topics label{position:relative; cursor:pointer;}
+  .ct-topics input{position:absolute; opacity:0; pointer-events:none;}
+  .ct-topics span{display:inline-flex; padding:.45rem .8rem; border:1px solid var(--line); border-radius:999px; color:var(--grey-mid); font:500 .82rem var(--font-body);
+    transition:color .15s, border-color .15s, background .15s;}
+  .ct-topics label:hover span{color:var(--grey-light); border-color:var(--grey-dim);}
+  .ct-topics input:checked + span{color:var(--void); background:var(--white); border-color:var(--white);}
+  .ct-topics input:focus-visible + span{outline:2px solid var(--grey-mid); outline-offset:2px;}
+  .ct-count{float:right; font:.72rem var(--font-mono); color:var(--grey-dim);}
+  .ct-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .ct-side{display:flex; flex-direction:column; gap:14px;}
+  .ct-side .rs-tcard{grid-column:auto; min-height:0;}
+  .ct-done{text-align:center; padding:2.4rem 1.5rem;}
+  .ct-done[hidden]{display:none;}
+  .ct-done .rs-ico{margin:0 auto 1rem; width:52px; height:52px; color:var(--ok); border-color:rgba(255,255,255,.18); background:linear-gradient(180deg, rgba(255,255,255,.102), rgba(255,255,255,.03));}
+  .ct-done b{display:block; font:600 1.25rem var(--font-display); color:var(--white); letter-spacing:-.02em;}
+  .ct-done p{margin:.5rem auto 1.2rem; max-width:40ch; color:var(--grey-mid); font-size:.92rem; line-height:1.6;}
+  @media (max-width:900px){
+    .ct-wrap{grid-template-columns:1fr;}
+    .ct-two{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <section class="rs-hello">
+    <div class="rs-hello-text">
+      <h1 class="sr-only">Contact robloxservice.com</h1>
+      <p class="rs-welcome" aria-hidden="true"><span class="rw"><span>Contact</span></span></p>
+      <p class="ct-lede">Stuck on a tool, waiting on a plan, found a bug or have an idea? Send a message and 3Iaw will get back to you.</p>
+    </div>
+  </section>
+
+  <div class="ct-wrap">
+    <div class="rt-card ct-form">
+      <form id="ctForm" novalidate>
+        <h2>Send a message</h2>
+        <p>Leave an email or your Discord username so we can reply.</p>
+
+        <span class="rt-label">Topic</span>
+        <div class="ct-topics" role="radiogroup" aria-label="Topic">
+          <label><input type="radio" name="topic" value="Help with a tool" checked><span>Help with a tool</span></label>
+          <label><input type="radio" name="topic" value="Plan or payment"><span>Plan or payment</span></label>
+          <label><input type="radio" name="topic" value="Bug report"><span>Bug report</span></label>
+          <label><input type="radio" name="topic" value="Feature idea"><span>Feature idea</span></label>
+          <label><input type="radio" name="topic" value="Privacy or data request"><span>Privacy or data request</span></label>
+          <label><input type="radio" name="topic" value="Other"><span>Other</span></label>
+        </div>
+
+        <div class="ct-two">
+          <label class="rt-field"><span>Your name</span><input type="text" name="name" id="ctName" maxlength="80" autocomplete="name" required></label>
+          <label class="rt-field"><span>Email or Discord</span><input type="text" name="reply_to" id="ctReply" maxlength="120" autocomplete="email" placeholder="you@example.com or @username" required></label>
+        </div>
+        <label class="rt-field"><span>Message <em class="ct-count" id="ctCount">0 / 2000</em></span><textarea name="message" id="ctMsg" maxlength="2000" rows="6" placeholder="Which tool, what you tried, and what happened. For a plan, include your order ID." required></textarea></label>
+        <label class="ct-hp" aria-hidden="true">Leave this empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+
+        <p class="rt-msg" id="ctMsgOut" role="status"></p>
+        <div class="rt-actions">
+          <span class="rt-small">By sending, you agree to our <a href="/privacy/">privacy policy</a>.</span>
+          <span class="rt-spacer"></span>
+          <button type="submit" class="rt-btn solid" id="ctSend">Send message</button>
+        </div>
+      </form>
+      <div class="ct-done" id="ctDone" hidden>
+        <span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+        <b>Message sent</b>
+        <p>Thanks! 3Iaw has it and will reply to the email or Discord you gave.</p>
+        <button type="button" class="rt-btn" id="ctAgain">Send another</button>
+      </div>
+    </div>
+
+    <aside class="ct-side" aria-label="Other ways to get help">
+      <a class="rs-tcard" href="/about/#faq-h" style="--i:0">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17h.01"/></svg></span></span>
+        <b>Common questions</b>
+        <span class="rs-tcard-txt">Keys, the 0.0.0.0/0 setting, groups and pricing are answered on the About page.</span>
+      </a>
+      <a class="rs-tcard" href="/plans/" style="--i:1">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5L3 8z"/><path d="M5 21h14"/></svg></span></span>
+        <b>Plans</b>
+        <span class="rs-tcard-txt">Ordered a plan? Include your order ID (it starts with 3I-) so we can find it fast.</span>
+      </a>
+      <a class="rs-tcard" href="https://3iaw.com" target="_blank" rel="noopener" style="--i:2">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></span></span>
+        <b>3iaw.com</b>
+        <span class="rs-tcard-txt">Games, ready-made systems and UGC from 3Iaw, who runs this site.</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/" aria-current="page">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+<script>
+// contact form: checks the fields, posts to /api/contact, then shows a thank-you
+(() => {
+  const form = document.getElementById('ctForm');
+  const out = document.getElementById('ctMsgOut');
+  const send = document.getElementById('ctSend');
+  const msg = document.getElementById('ctMsg');
+  const count = document.getElementById('ctCount');
+  const done = document.getElementById('ctDone');
+  const say = (text, kind) => { out.textContent = text; out.className = 'rt-msg' + (kind ? ' ' + kind : ''); };
+  msg.addEventListener('input', () => { count.textContent = msg.value.length + ' / 2000'; });
+
+  // ?topic=privacy (or plan, bug, idea) picks a topic, e.g. from the privacy policy
+  const pick = { privacy: 'Privacy or data request', plan: 'Plan or payment', bug: 'Bug report', idea: 'Feature idea' }[new URLSearchParams(location.search).get('topic')];
+  if (pick) { const r = form.querySelector('input[name="topic"][value="' + pick + '"]'); if (r) r.checked = true; }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.name.trim()) return say('Write your name.', 'err'), document.getElementById('ctName').focus();
+    if (!data.reply_to.trim()) return say('Add an email or Discord username so we can reply.', 'err'), document.getElementById('ctReply').focus();
+    if (data.message.trim().length < 5) return say('Write a message.', 'err'), msg.focus();
+    send.disabled = true; say('Sending…');
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "Couldn't send that. Try again in a moment.");
+      form.hidden = true; done.hidden = false; say('');
+      done.querySelector('button').focus();
+    } catch (err) {
+      say(err.message || "Couldn't send that. Try again in a moment.", 'err');
+    } finally { send.disabled = false; }
+  });
+  document.getElementById('ctAgain').addEventListener('click', () => {
+    form.reset(); count.textContent = '0 / 2000'; done.hidden = true; form.hidden = false; document.getElementById('ctName').focus();
+  });
+})();
+</script>
+</body>
+</html>

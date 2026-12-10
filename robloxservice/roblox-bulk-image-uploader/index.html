@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Roblox Bulk Image Uploader: many pictures -> Image / Decal assets on the connected account, then every ID as a Luau table. Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
+<title>Roblox Bulk Image Uploader: Upload Many Decals &amp; Get IDs | robloxservice.com</title>
+<meta name="description" content="Upload a bunch of PNGs or JPGs to Roblox at once, as images or decals, and copy all the asset IDs as a Luau table. Free, and it uses your own API key.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/roblox-bulk-image-uploader/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/roblox-bulk-image-uploader/">
+<meta property="og:title" content="Roblox Bulk Image Uploader: Upload Many Decals &amp; Get IDs | robloxservice.com">
+<meta property="og:description" content="Upload a bunch of PNGs or JPGs to Roblox at once, as images or decals, and copy all the asset IDs as a Luau table. Free, and it uses your own API key.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roblox Bulk Image Uploader on robloxservice.com">
+<meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roblox Bulk Image Uploader: Upload Many Decals &amp; Get IDs | robloxservice.com">
+<meta name="twitter:description" content="Upload a bunch of PNGs or JPGs to Roblox at once, as images or decals, and copy all the asset IDs as a Luau table. Free, and it uses your own API key.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Roblox Bulk Image Uploader",
+   "url": "https://robloxservice.com/roblox-bulk-image-uploader/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any (web browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "3Iaw",
+    "url": "https://3iaw.com"
+   },
+   "description": "Uploads lots of images or decals to Roblox at once with your own Open Cloud API key, then gives you the asset IDs as a Luau table, JSON or a plain list."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "robloxservice.com",
+     "item": "https://robloxservice.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Roblox Bulk Image Uploader",
+     "item": "https://robloxservice.com/roblox-bulk-image-uploader/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I upload a lot of images to Roblox at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sign in with Google and add this tool's Roblox key at the top of the page first. Then drop your PNG or JPG files here and press Upload. Each row gets its asset ID once Roblox has it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Image or Decal, which one should I pick?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Image, if you're going to use the ID in a script, an ImageLabel, a texture or a clothing template. Decal if you want it to show up as a decal in your inventory and the Toolbox."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I use the IDs in my game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Paste the Luau table into a ModuleScript. Each image is listed under its name with its rbxassetid:// link, so you can set an ImageLabel's Image or a Texture from it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my image under review?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Roblox checks every upload. Most get approved within a few minutes. Until then the image shows up as a grey box in game."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there an upload limit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, Roblox caps how fast one account can upload. If you start getting limit errors, wait a few minutes and press Upload again. Images that already went through won't upload twice."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu here">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/" aria-current="page">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <div class="rt-head">
+    <span class="rs-kicker">Bulk image &amp; decal uploader</span>
+    <h1>Roblox Bulk Image Uploader</h1>
+    <p>Drop in your pictures and they'll upload to your Roblox account or group, a couple at a time. All the asset IDs end up in a list you can paste into a script.</p>
+  </div>
+  <div id="bar"></div>
+  <p class="rt-blocked" id="blocked" hidden></p>
+  <div class="rt-card">
+    <div class="rt-card-head">
+      <h2>Images</h2>
+      <div class="rt-seg" id="typePick" role="radiogroup" aria-label="Upload as" style="margin:0 0 0 auto">
+        <button type="button" data-v="Image" class="on" role="radio" aria-checked="true">Image</button>
+        <button type="button" data-v="Decal" role="radio" aria-checked="false">Decal</button>
+      </div>
+      <p class="rt-sub" id="typeNote">Image IDs work in ImageLabels, textures, particles and clothing templates.</p>
+    </div>
+    <div class="bi-drop" id="drop" tabindex="0" role="button" aria-label="Choose images">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Drop images here</b>
+      <span>or click to choose &middot; PNG, JPG or BMP &middot; up to 20 MB each</span>
+    </div>
+    <input type="file" id="files" accept="image/png,image/jpeg,image/bmp,.png,.jpg,.jpeg,.bmp" multiple hidden>
+    <div class="rt-table-wrap" id="listWrap" hidden style="margin-top:1rem">
+      <table class="rt-table">
+        <thead><tr><th></th><th>Name on Roblox</th><th class="num">Size</th><th>Status</th><th>Asset ID</th><th></th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <p class="rt-msg" id="msg" role="status"></p>
+    <div class="rt-actions">
+      <button type="button" class="rt-btn" id="clearBtn" hidden>Clear list</button>
+      <span class="rt-spacer"></span>
+      <button type="button" class="rt-btn solid big" id="uploadBtn" disabled>Upload</button>
+    </div>
+  </div>
+  
+  <div class="rt-card">
+    <div class="rt-card-head">
+      <h2>Asset IDs</h2>
+      <div class="rt-seg" id="fmtPick" role="radiogroup" aria-label="Format" style="margin:0 0 0 auto">
+        <button type="button" data-v="luau" class="on" role="radio" aria-checked="true">Luau table</button>
+        <button type="button" data-v="json" role="radio" aria-checked="false">JSON</button>
+        <button type="button" data-v="list" role="radio" aria-checked="false">List</button>
+      </div>
+    </div>
+    <textarea class="bi-out mono" id="out" readonly placeholder="Uploaded images show up here."></textarea>
+    <div class="rt-actions">
+      <button type="button" class="rt-btn" id="forgetBtn">Clear saved IDs</button>
+      <span class="rt-spacer"></span>
+      <button type="button" class="rt-btn solid" id="copyBtn">Copy</button>
+    </div>
+    <p class="rt-small">Your last 300 IDs are saved in this browser and with your Google account, so reloading the page or signing in on another device won't lose them.</p>
+  </div>
+
+  <section class="rs-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <details><summary>How do I upload a lot of images to Roblox at once?</summary><p>Sign in with Google and add this tool's Roblox key at the top of the page first. Then drop your PNG or JPG files here and press Upload. Each row gets its asset ID once Roblox has it.</p></details>
+    <details><summary>Image or Decal, which one should I pick?</summary><p>Image, if you're going to use the ID in a script, an ImageLabel, a texture or a clothing template. Decal if you want it to show up as a decal in your inventory and the Toolbox.</p></details>
+    <details><summary>How do I use the IDs in my game?</summary><p>Paste the Luau table into a ModuleScript. Each image is listed under its name with its rbxassetid:// link, so you can set an ImageLabel's Image or a Texture from it.</p></details>
+    <details><summary>Why is my image under review?</summary><p>Roblox checks every upload. Most get approved within a few minutes. Until then the image shows up as a grey box in game.</p></details>
+    <details><summary>Is there an upload limit?</summary><p>Yes, Roblox caps how fast one account can upload. If you start getting limit errors, wait a few minutes and press Upload again. Images that already went through won't upload twice.</p></details>
+  </section>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+<script type="module" src="/roblox-bulk-image-uploader/images.js"></script>
+</body>
+</html>

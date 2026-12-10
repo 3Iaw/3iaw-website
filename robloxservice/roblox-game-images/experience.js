@@ -65,6 +65,8 @@
       msg.textContent = ''; msg.className = 'ex-msg';
       show(d);
       history.replaceState(null, '', '?placeId=' + placeId);
+      // Google Analytics (the page's Google Tag Manager): a game was looked up
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'game_images_lookup'); } catch {}
     } catch (e) {
       msg.className = 'ex-msg'; msg.textContent = e.message === 'Failed to fetch' ? "Couldn't reach the site. Check your connection." : e.message;
     } finally {

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Roblox Text to Speech: English text -> an audio asset made by Roblox's own voices (generateSpeechAsset). Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
+<title>Roblox Text to Speech: Make TTS Voice Lines for Your Game | robloxservice.com</title>
+<meta name="description" content="Type a line, pick one of Roblox's 11 English voices, tweak the pitch and speed, and get an audio asset ID for your game. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/roblox-text-to-speech/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/roblox-text-to-speech/">
+<meta property="og:title" content="Roblox Text to Speech: Make TTS Voice Lines for Your Game | robloxservice.com">
+<meta property="og:description" content="Type a line, pick one of Roblox's 11 English voices, tweak the pitch and speed, and get an audio asset ID for your game. Free.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roblox Text to Speech on robloxservice.com">
+<meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roblox Text to Speech: Make TTS Voice Lines for Your Game | robloxservice.com">
+<meta name="twitter:description" content="Type a line, pick one of Roblox's 11 English voices, tweak the pitch and speed, and get an audio asset ID for your game. Free.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Roblox Text to Speech",
+   "url": "https://robloxservice.com/roblox-text-to-speech/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any (web browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "3Iaw",
+    "url": "https://3iaw.com"
+   },
+   "description": "Turns English text into a Roblox audio asset with Roblox's own text to speech voices, using your Open Cloud API key."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "robloxservice.com",
+     "item": "https://robloxservice.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Roblox Text to Speech",
+     "item": "https://robloxservice.com/roblox-text-to-speech/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I make text to speech audio for Roblox?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sign in with Google, add this tool's Roblox key at the top of the page and pick your game. Then type the line, choose a voice and press Make audio. You get back an audio asset ID."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which voices are there?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There are 11, all English. British, American and Australian male and female voices (two of each for American), two retro voices and a host voice. Roblox only does English for now."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can a line be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "300 characters. If you need more, split it into a few lines."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does it need my game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Roblox makes speech for a specific experience, so your API key needs universe Write on that game, plus asset Read and Write."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I play it in my game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add a Sound, set its SoundId to rbxassetid:// plus the ID, and call :Play() on it from a script."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu here">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/" aria-current="page">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <div class="rt-head">
+    <span class="rs-kicker">Text to speech</span>
+    <h1>Roblox Text to Speech</h1>
+    <p>Type what you want a character to say and pick a voice. Roblox generates the speech and saves it as an audio asset on your account.</p>
+  </div>
+  <div id="bar"></div>
+  <p class="rt-blocked" id="blocked" hidden></p>
+  <div id="game"></div>
+  <div class="rt-grid2">
+    <form class="rt-card" id="ttsForm" novalidate>
+      <label class="rt-field"><span>What should it say? <em id="count">0 / 300</em></span>
+        <textarea id="text" maxlength="300" placeholder="Welcome to the obby! Reach the top to win."></textarea></label>
+      <span class="rt-label">Voice</span>
+      <div class="tts-voices" id="voices"></div>
+      <label class="rt-field"><span>Pitch <em id="pitchV">0</em></span><input type="range" class="rt-range" id="pitch" min="-12" max="12" step="1" value="0"></label>
+      <label class="rt-field"><span>Speed <em id="speedV">1&times;</em></span><input type="range" class="rt-range" id="speed" min="0.5" max="2" step="0.05" value="1"></label>
+      <label class="rt-field"><span>Label <em>just for your list</em></span><input type="text" id="name" maxlength="50" placeholder="Shop greeting"></label>
+      <p class="rt-msg" id="msg" role="status"></p>
+      <div class="rt-actions"><span class="rt-spacer"></span><button type="submit" class="rt-btn solid big" id="goBtn">Make audio</button></div>
+    </form>
+    <div class="rt-card">
+      <div class="rt-card-head"><h2>Your voice lines</h2><button type="button" class="rt-btn small" id="clearBtn">Clear</button></div>
+      <div id="history"></div>
+      <p class="rt-small">Put the ID in a Sound's SoundId, like <code>rbxassetid://123</code>. New audio sometimes needs a minute to get through Roblox's review before it plays.</p>
+    </div>
+  </div>
+
+  <section class="rs-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <details><summary>How do I make text to speech audio for Roblox?</summary><p>Sign in with Google, add this tool's Roblox key at the top of the page and pick your game. Then type the line, choose a voice and press Make audio. You get back an audio asset ID.</p></details>
+    <details><summary>Which voices are there?</summary><p>There are 11, all English. British, American and Australian male and female voices (two of each for American), two retro voices and a host voice. Roblox only does English for now.</p></details>
+    <details><summary>How long can a line be?</summary><p>300 characters. If you need more, split it into a few lines.</p></details>
+    <details><summary>Why does it need my game?</summary><p>Roblox makes speech for a specific experience, so your API key needs universe Write on that game, plus asset Read and Write.</p></details>
+    <details><summary>How do I play it in my game?</summary><p>Add a Sound, set its SoundId to rbxassetid:// plus the ID, and call :Play() on it from a script.</p></details>
+  </section>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+<script type="module" src="/roblox-text-to-speech/tts.js"></script>
+</body>
+</html>

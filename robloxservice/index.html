@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- robloxservice.com home. The Worker serves this folder (robloxservice/) for robloxservice.com; /assets/ is shared with 3iaw.com. -->
+<!-- robloxservice.com home: the welcome line and every tool (home.js). Signing in, Roblox keys and the plan are on the
+     pages of the tools that need them (rs-kit.js accountBar). The Worker serves this folder (robloxservice/) for robloxservice.com; /assets/ is shared with 3iaw.com. -->
 <title>robloxservice.com – Free Roblox Tools &amp; Services</title>
-<meta name="description" content="Free tools for Roblox creators: convert audio and upload it to Roblox, preview shirts and pants on a 3D avatar, and download any game's icon and thumbnails.">
+<meta name="description" content="Free tools for Roblox creators. Upload audio and images in bulk, make TTS voice lines, create game passes, edit player data, restart servers and preview clothing in 3D.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/">
@@ -19,7 +29,7 @@
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/">
 <meta property="og:title" content="robloxservice.com – Free Roblox Tools &amp; Services">
-<meta property="og:description" content="Free tools for Roblox creators: convert audio and upload it to Roblox, preview shirts and pants on a 3D avatar, and download any game's icon and thumbnails.">
+<meta property="og:description" content="Free tools for Roblox creators. Upload audio and images in bulk, make TTS voice lines, create game passes, edit player data, restart servers and preview clothing in 3D.">
 <meta property="og:image" content="https://robloxservice.com/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +37,7 @@
 <meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="robloxservice.com – Free Roblox Tools &amp; Services">
-<meta name="twitter:description" content="Free tools for Roblox creators: convert audio and upload it to Roblox, preview shirts and pants on a 3D avatar, and download any game's icon and thumbnails.">
+<meta name="twitter:description" content="Free tools for Roblox creators. Upload audio and images in bulk, make TTS voice lines, create game passes, edit player data, restart servers and preview clothing in 3D.">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -47,30 +57,20 @@
     "name": "3Iaw",
     "url": "https://3iaw.com"
    },
-   "description": "Free tools for Roblox creators: the Roblox Audio Converter, Roblox Clothing Previewer, Roblox Game Images and more."
+   "description": "Free tools for Roblox creators, including an audio converter, a bulk image uploader, text to speech, a game pass creator, a data store editor, server controls, a clothing previewer and a game image downloader."
   },
   {
    "@type": "ItemList",
    "name": "Roblox tools",
    "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Roblox Audio Converter",
-     "url": "https://robloxservice.com/roblox-audio-converter/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Roblox Clothing Previewer",
-     "url": "https://robloxservice.com/roblox-clothing-previewer/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Roblox Game Images",
-     "url": "https://robloxservice.com/roblox-game-images/"
-    }
+    { "@type": "ListItem", "position": 1, "name": "Roblox Clothing Previewer", "url": "https://robloxservice.com/roblox-clothing-previewer/" },
+    { "@type": "ListItem", "position": 2, "name": "Roblox Game Images", "url": "https://robloxservice.com/roblox-game-images/" },
+    { "@type": "ListItem", "position": 3, "name": "Roblox Audio Converter", "url": "https://robloxservice.com/roblox-audio-converter/" },
+    { "@type": "ListItem", "position": 4, "name": "Roblox Bulk Image Uploader", "url": "https://robloxservice.com/roblox-bulk-image-uploader/" },
+    { "@type": "ListItem", "position": 5, "name": "Roblox Text to Speech", "url": "https://robloxservice.com/roblox-text-to-speech/" },
+    { "@type": "ListItem", "position": 6, "name": "Roblox Game Pass Creator", "url": "https://robloxservice.com/roblox-game-pass-creator/" },
+    { "@type": "ListItem", "position": 7, "name": "Roblox Data Store Editor", "url": "https://robloxservice.com/roblox-datastore-editor/" },
+    { "@type": "ListItem", "position": 8, "name": "Roblox Server Control", "url": "https://robloxservice.com/roblox-server-control/" }
    ]
   }
  ]
@@ -81,58 +81,121 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
 </head>
 <body class="rs">
 <header class="rs-top">
   <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
   <div class="rs-nav" role="navigation" aria-label="Main">
     <a class="rs-home" href="/" aria-current="page">Home</a>
-    <a href="/roblox-audio-converter/"><span class="rs-long">Roblox </span>Audio<span class="rs-xs"> Converter</span></a>
-    <a href="/roblox-clothing-previewer/"><span class="rs-long">Roblox </span>Clothing<span class="rs-xs"> Previewer</span></a>
-    <a href="/roblox-game-images/"><span class="rs-long">Roblox </span><span class="rs-xs">Game </span>Images</a>
+    <details class="rs-menu">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
     <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
   </div>
 </header>
 
 <main class="rs-main">
-  <section class="rs-start">
-    <span class="rs-kicker rs-type" aria-label="Free tools for Roblox creators"><span aria-hidden="true">Free tools for Roblox creators</span></span>
-    <h1 class="rs-reveal" aria-label="Pick a tool to open"><span class="w"><span style="--i:0">Pick</span></span> <span class="w"><span style="--i:1">a</span></span> <span class="w"><span style="--i:2">tool</span></span> <span class="w"><span style="--i:3">to</span></span> <span class="w"><span style="--i:4">open</span></span></h1>
+  <!-- the welcome (with the Google name once signed in; home.js) -->
+  <section class="rs-hello">
+    <div class="rs-hello-text">
+      <h1 class="sr-only">robloxservice.com &middot; Free Roblox creator tools</h1>
+      <p class="rs-welcome"><span class="rw"><span>Welcome<span id="helloComma" hidden>,</span></span></span> <span class="rw rw-name" id="helloWrap" hidden><span id="helloName"></span></span></p>
+    </div>
   </section>
 
-  <!-- the options; each opens its own page, the same as the links in the header -->
-  <div class="rs-options" role="navigation" aria-label="Tools">
-    <a class="rs-option" href="/roblox-audio-converter/">
-      <span class="rs-num">01</span>
-      <b>Roblox Audio Converter</b>
-      <span>Change an audio file's speed and pitch, add nightcore, slowed or sped up effects, and upload it straight to your Roblox account.</span>
-      <em>Open <span aria-hidden="true">&rarr;</span></em>
-    </a>
-    <a class="rs-option" href="/roblox-clothing-previewer/">
-      <span class="rs-num">02</span>
-      <b>Roblox Clothing Previewer</b>
-      <span>See a 585&times;559 shirt or pants template on a 3D R6 body. Recolour it, change brightness and contrast, and download the edited PNG.</span>
-      <em>Open <span aria-hidden="true">&rarr;</span></em>
-    </a>
-    <a class="rs-option" href="/roblox-game-images/">
-      <span class="rs-num">03</span>
-      <b>Roblox Game Images</b>
-      <span>Download any game's 512&times;512 icon and every 768&times;432 thumbnail as PNG, from a game link or place ID.</span>
-      <em>Open <span aria-hidden="true">&rarr;</span></em>
-    </a>
-    <a class="rs-option" href="https://3iaw.com" target="_blank" rel="noopener">
-      <span class="rs-num">04</span>
-      <b>3iaw.com</b>
-      <span>Roblox games, ready-made systems and UGC by 3Iaw, the developer behind this site.</span>
-      <em>Visit <span aria-hidden="true">&#8599;</span></em>
-    </a>
-  </div>
+  <!-- every tool as a card, each opening its own page (the same list as the Tools menu in the header).
+       The two free ones are the big cards; the others say whether their own Roblox key is added in this browser (home.js). -->
+  <section class="rs-toolbox" aria-labelledby="tools-h">
+    <div class="rs-tools-head" id="tools">
+      <h2 id="tools-h">Tools</h2>
+      <p>The first two are free and need no sign-in. The others use your own Roblox key: open one, sign in with Google and add its key at the top. A <a href="/plans/">plan</a> takes the limits off all of them.</p>
+    </div>
+    <div class="rs-tgrid" role="navigation" aria-label="Tools">
+      <a class="rs-tcard big" href="/roblox-clothing-previewer/" style="--i:0">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5 4 6l-1.6 4.4 3.1 1.2.5-1.1v10h12v-10l.5 1.1 3.1-1.2L20 6l-5-2.5A3 3 0 0 1 9 3.5z"/></svg></span><span class="rs-n">01</span></span>
+        <b>Roblox Clothing Previewer</b>
+        <span class="rs-tcard-txt">See your 585&times;559 shirt or pants template on a 3D R6 body before you upload. Once it&rsquo;s in, change its colours in Adjust and download the edited PNG.</span>
+        <span class="rs-tcard-foot"><span class="rs-chip free">Free, no login</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+        <span class="rs-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6" stroke-linejoin="round"><path d="M9 3.5 4 6l-1.6 4.4 3.1 1.2.5-1.1v10h12v-10l.5 1.1 3.1-1.2L20 6l-5-2.5A3 3 0 0 1 9 3.5z"/></svg></span>
+      </a>
+      <a class="rs-tcard big" href="/roblox-game-images/" style="--i:1">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 15.5-5-5L5 20"/></svg></span><span class="rs-n">02</span></span>
+        <b>Roblox Game Images</b>
+        <span class="rs-tcard-txt">Grab any game's 512&times;512 icon and all its 768&times;432 thumbnails as PNGs, from a link or place ID.</span>
+        <span class="rs-tcard-foot"><span class="rs-chip free">Free, no login</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+        <span class="rs-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 15.5-5-5L5 20"/></svg></span>
+      </a>
+      <a class="rs-tcard" href="/roblox-audio-converter/" data-tool="audio" style="--i:2">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="rs-n">03</span></span>
+        <b>Roblox Audio Converter</b>
+        <span class="rs-tcard-txt">Speed up, slow down or pitch shift a song (nightcore, slowed, sped up) and upload it right to your Roblox account.</span>
+        <span class="rs-tcard-plan" data-plan="audio">2 free uploads, then a plan</span>
+        <span class="rs-tcard-foot"><span class="rs-chip" data-keychip>Uses a Roblox key</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rs-tcard" href="/roblox-bulk-image-uploader/" data-tool="images" style="--i:3">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="14" height="12" rx="2"/><path d="M17 19H5a2 2 0 0 1-2-2V7"/><path d="M14 12V6.5M11.5 9 14 6.5 16.5 9"/></svg></span><span class="rs-n">04</span></span>
+        <b>Roblox Bulk Image Uploader</b>
+        <span class="rs-tcard-txt">Upload a pile of PNGs or JPGs to your account or group and copy all the asset IDs as a Luau table.</span>
+        <span class="rs-tcard-plan" data-plan="images">1 free bulk upload a week</span>
+        <span class="rs-tcard-foot"><span class="rs-chip" data-keychip>Uses a Roblox key</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rs-tcard" href="/roblox-text-to-speech/" data-tool="speech" style="--i:4">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="rs-n">05</span></span>
+        <b>Roblox Text to Speech</b>
+        <span class="rs-tcard-txt">Type a line, pick a voice, and Roblox turns it into an audio asset you can use in your game.</span>
+        <span class="rs-tcard-plan" data-plan="speech">2 free voice lines a day</span>
+        <span class="rs-tcard-foot"><span class="rs-chip" data-keychip>Uses a Roblox key</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rs-tcard" href="/roblox-game-pass-creator/" data-tool="passes" style="--i:5">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6v2M14.5 11v2M14.5 16v2"/></svg></span><span class="rs-n">06</span></span>
+        <b>Roblox Game Pass Creator</b>
+        <span class="rs-tcard-txt">Make all your game passes and developer products from one list of names, prices and icons.</span>
+        <span class="rs-tcard-plan" data-plan="passes">2 free passes or products a day</span>
+        <span class="rs-tcard-foot"><span class="rs-chip" data-keychip>Uses a Roblox key</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rs-tcard" href="/roblox-datastore-editor/" data-tool="datastore" style="--i:6">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><span class="rs-n">07</span></span>
+        <b>Roblox Data Store Editor</b>
+        <span class="rs-tcard-txt">Look up a player's saved data, change or delete it, or roll it back if it got wiped.</span>
+        <span class="rs-tcard-plan sub" data-plan="datastore">Subscribers only</span>
+        <span class="rs-tcard-foot"><span class="rs-chip" data-keychip>Uses a Roblox key</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rs-tcard" href="/roblox-server-control/" data-tool="servers" style="--i:7">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></span><span class="rs-n">08</span></span>
+        <b>Roblox Server Control</b>
+        <span class="rs-tcard-txt">Send an announcement to every live server, or restart your servers after an update.</span>
+        <span class="rs-tcard-plan sub" data-plan="servers">Subscribers only</span>
+        <span class="rs-tcard-foot"><span class="rs-chip" data-keychip>Uses a Roblox key</span><span class="rs-go" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rs-tcard wide" href="https://3iaw.com" target="_blank" rel="noopener" style="--i:8">
+        <span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></span>
+        <span class="rs-wide-txt"><b>3iaw.com</b><span class="rs-tcard-txt">Games, ready-made systems and UGC from 3Iaw, who runs this site.</span></span>
+        <span class="rs-go" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </section>
+
 </main>
 
 <footer class="rs-foot">
-  <span>&copy; <span id="year">2026</span> 3Iaw &middot; <a href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com</a></span>
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
   <span>Not affiliated with or endorsed by Roblox Corporation.</span>
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+<script type="module" src="/home.js"></script>
 </body>
 </html>

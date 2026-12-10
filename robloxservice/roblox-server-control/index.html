@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Roblox Server Control: send a MessagingService message to every live server, or restart the game's servers. Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
+<title>Roblox Server Control: Restart Servers &amp; Send Announcements | robloxservice.com</title>
+<meta name="description" content="Send an announcement to every live server in your Roblox game, or restart old servers after an update so everyone's on the new version. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/roblox-server-control/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/roblox-server-control/">
+<meta property="og:title" content="Roblox Server Control: Restart Servers &amp; Send Announcements | robloxservice.com">
+<meta property="og:description" content="Send an announcement to every live server in your Roblox game, or restart old servers after an update so everyone's on the new version. Free.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roblox Server Control on robloxservice.com">
+<meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roblox Server Control: Restart Servers &amp; Send Announcements | robloxservice.com">
+<meta name="twitter:description" content="Send an announcement to every live server in your Roblox game, or restart old servers after an update so everyone's on the new version. Free.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Roblox Server Control",
+   "url": "https://robloxservice.com/roblox-server-control/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any (web browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "3Iaw",
+    "url": "https://3iaw.com"
+   },
+   "description": "Sends MessagingService announcements to every live server and restarts a Roblox game's servers from the browser, using your Open Cloud API key."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "robloxservice.com",
+     "item": "https://robloxservice.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Roblox Server Control",
+     "item": "https://robloxservice.com/roblox-server-control/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I restart all servers in my Roblox game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sign in with Google, add this tool's Roblox key at the top of the page and pick your game. Choose All servers and press Restart servers. Everyone gets moved out and can rejoin a new server."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I update all servers after publishing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Publish the update in Studio, then restart with Old versions only. That only touches servers still on the old version."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do announcements reach players?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They go out through MessagingService on whatever topic you set. Add the two scripts under the message box to your game once, and players will see each message as a notification and in chat."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can a message be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1 KB, which is roughly 1,000 characters. That's MessagingService's limit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What permissions does the API key need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "universe-messaging-service Publish for announcements and universe Write for restarts. Add your game to the key too."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu here">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/" aria-current="page">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <div class="rt-head">
+    <span class="rs-kicker">Announcements &amp; server restarts</span>
+    <h1>Roblox Server Control</h1>
+    <p>Send a message to every server that's running, like a heads-up before an update, or restart the servers so everyone ends up on your latest version.</p>
+  </div>
+  <div id="bar"></div>
+  <p class="rt-blocked" id="blocked" hidden></p>
+  <div id="game"></div>
+  <div class="rt-grid2">
+    <form class="rt-card" id="msgForm" novalidate>
+      <h2>Announcement</h2>
+      <p class="rt-sub">Goes out to every live server through MessagingService. Your game needs the script below to show it.</p>
+      <label class="rt-field"><span>Topic</span><input type="text" id="topic" value="Announcements" maxlength="80"></label>
+      <label class="rt-field"><span>Message <em id="count">0 / 1024</em></span><textarea id="message" placeholder="Servers restart in 5 minutes for an update!"></textarea></label>
+      <p class="rt-msg" id="msgStatus" role="status"></p>
+      <div class="rt-actions"><span class="rt-spacer"></span><button type="submit" class="rt-btn solid big" id="sendBtn">Send to all servers</button></div>
+      <details class="rt-needs" style="margin-top:1rem"><summary>Script that shows the message to players</summary>
+        <div>
+          <p>1. A <b>Script</b> in ServerScriptService:</p>
+          <pre class="sc-code" id="serverCode"></pre>
+          <p style="margin-top:.8rem">2. A <b>LocalScript</b> in StarterPlayer &rarr; StarterPlayerScripts:</p>
+          <pre class="sc-code" id="clientCode"></pre>
+          <div class="rt-actions" style="margin-top:.8rem"><button type="button" class="rt-btn small" id="copyServer">Copy Script</button><button type="button" class="rt-btn small" id="copyClient">Copy LocalScript</button></div>
+        </div>
+      </details>
+    </form>
+  
+    <form class="rt-card" id="restartForm" novalidate>
+      <h2>Restart servers</h2>
+      <p class="rt-sub">Players get moved out of the old servers and can rejoin right after.</p>
+      <span class="rt-label">Which servers</span>
+      <div class="rt-seg" id="whichPick" role="radiogroup" aria-label="Which servers">
+        <button type="button" data-v="old" class="on" role="radio" aria-checked="true">Old versions only</button>
+        <button type="button" data-v="all" role="radio" aria-checked="false">All servers</button>
+      </div>
+      <p class="rt-small" id="whichNote" style="margin:-.4rem 0 .9rem">Just the servers still on an older version. Publish your update first.</p>
+      <label class="rt-check"><input type="checkbox" id="bleed"> Let players finish first (no new joins, then close after)</label>
+      <label class="rt-field" id="bleedBox" hidden><span>Minutes <em id="bleedV">5</em></span><input type="range" class="rt-range" id="bleedMin" min="1" max="60" value="5"></label>
+      <p class="rt-msg" id="restartStatus" role="status"></p>
+      <div class="rt-actions"><span class="rt-spacer"></span><button type="submit" class="rt-btn danger big" id="restartBtn">Restart servers</button></div>
+    </form>
+  </div>
+
+  <section class="rs-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <details><summary>How do I restart all servers in my Roblox game?</summary><p>Sign in with Google, add this tool's Roblox key at the top of the page and pick your game. Choose All servers and press Restart servers. Everyone gets moved out and can rejoin a new server.</p></details>
+    <details><summary>How do I update all servers after publishing?</summary><p>Publish the update in Studio, then restart with Old versions only. That only touches servers still on the old version.</p></details>
+    <details><summary>How do announcements reach players?</summary><p>They go out through MessagingService on whatever topic you set. Add the two scripts under the message box to your game once, and players will see each message as a notification and in chat.</p></details>
+    <details><summary>How long can a message be?</summary><p>1 KB, which is roughly 1,000 characters. That's MessagingService's limit.</p></details>
+    <details><summary>What permissions does the API key need?</summary><p>universe-messaging-service Publish for announcements and universe Write for restarts. Add your game to the key too.</p></details>
+  </section>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+<script type="module" src="/roblox-server-control/servers.js"></script>
+</body>
+</html>
