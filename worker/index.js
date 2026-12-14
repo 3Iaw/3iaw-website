@@ -39,7 +39,7 @@
 // a Google sign-in. Previewing clothing, game images, converting audio and the public lookups never ask for it.
 // Plans: a plan (robloxservice.com/plans/, paid with bKash / Nagad) unlocks all
 // of them with no limits for 7 days, 30 days or 365 days. A plan only starts when the owner presses "Confirm payment"
-// in reviews-admin.html after checking the payment; that adds the plan's days to the Google account that ordered it
+// in robloxservice.com/admin/ (or 3iaw.com/reviews-admin.html) after checking the payment; that adds the plan's days to the Google account that ordered it
 // (Undo takes them back). Plans belong to the Google account's ID (its `sub`), not to a browser, so signing in again
 // on any device brings them back. Each bKash / Nagad transaction ID can be used for one order only.
 // Without a plan (see FREE below): the Audio Converter has FREE_UPLOADS uploads in all, the Bulk Image Uploader one
@@ -363,8 +363,12 @@ async function contact(req, env) {
 
 // ---------- admin: orders and messages ----------
 
-async function orders(req, env) {
+// The owner's order list. 3iaw.com/reviews-admin.html (/api/orders) sees everything; robloxservice.com/admin/
+// (/api/admin/orders, site = 'robloxservice.com') sees only plan orders and that site's contact messages, and can only
+// confirm plan orders.
+async function orders(req, env, site = '') {
   if (!isAdmin(req, env)) return json({ error: 'Wrong admin key.' }, 401);
+  const ours = (o) => !site || Boolean(o && PLANS[o.item]);
 
   if (req.method === 'GET') {
     const [list, messages] = await Promise.all([listJson(env, 'order:'), listJson(env, 'message:')]);
@@ -383,8 +387,8 @@ async function orders(req, env) {
       orders: list.map((o, i) => ({
         ...o, paid: Boolean(marks[i]), unlock: unlocks[i],
         sameTxn: o.transactionId ? seen[o.payment + ':' + normTxn(o.transactionId)] > 1 : false,
-      })).sort((a, b) => b.date.localeCompare(a.date)),
-      messages: messages.sort((a, b) => b.date.localeCompare(a.date)),
+      })).filter(ours).sort((a, b) => b.date.localeCompare(a.date)),
+      messages: messages.filter((m) => !site || m.site === site).sort((a, b) => b.date.localeCompare(a.date)),
     });
   }
   if (req.method === 'POST') {
@@ -392,11 +396,12 @@ async function orders(req, env) {
     try { body = await req.json(); } catch { return json({ error: 'Bad request.' }, 400); }
     const orderId = String(body.orderId || '').trim().toUpperCase();
     if (!/^3I-[A-Z0-9]{4,10}$/.test(orderId)) return json({ error: 'Bad order ID.' }, 400);
+    const order = await env.DATA.get('order:' + orderId, 'json');
+    if (!ours(order)) return json({ error: 'That order isn\'t a robloxservice.com plan. Confirm it at 3iaw.com/reviews-admin.' }, 404);
     // confirming again keeps the first confirmation time
     if (body.paid) { if (!(await env.DATA.get('paid:' + orderId))) await env.DATA.put('paid:' + orderId, new Date().toISOString()); }
     else await env.DATA.delete('paid:' + orderId);
     // a plan: unlock (or lock again) every tool for the account that ordered it
-    const order = await env.DATA.get('order:' + orderId, 'json');
     let unlock = null, warning = null;
     if (order && PLANS[order.item]) {
       try { unlock = await setGrant(env, order, Boolean(body.paid)); }
@@ -816,7 +821,7 @@ async function auth(req, env, path) {
 // ---------- plan orders (robloxservice.com/plans/) ----------
 // The buyer sends the plan's price with bKash / Nagad Send Money to PAY_NUMBER and enters the transaction ID. The order
 // is saved for their Google account and emailed to the owner. Nothing unlocks until the owner has checked the payment
-// and pressed "Confirm payment" in reviews-admin.html (orders() -> setGrant); the page can't unlock anything itself.
+// and pressed "Confirm payment" in robloxservice.com/admin/ or reviews-admin.html (orders() -> setGrant); the page can't unlock anything itself.
 // A transaction ID can be used for one order only.
 const TXN_RE = /^[A-Z0-9]{8,20}$/;
 const MAX_PENDING = 3;
@@ -904,7 +909,7 @@ async function planOrder(req, env) {
     'Google account:  ' + user.name + ' <' + user.email + '>',
     'Notes:           ' + (order.notes || '-'),
     '',
-    'Check that ' + order.price.split(' ')[0] + ' arrived in ' + payment + ' with this transaction ID, then press "Confirm payment" at https://3iaw.com/reviews-admin.html.',
+    'Check that ' + order.price.split(' ')[0] + ' arrived in ' + payment + ' with this transaction ID, then press "Confirm payment" at https://robloxservice.com/admin/',
     'That unlocks every tool on robloxservice.com for this Google account; the days start when you confirm.',
   ], user.email).catch((e) => console.error('plan email', e));
   return json({ ok: true, orderId });
@@ -1349,6 +1354,8 @@ async function robloxService(req, env, url) {
   if (p === '/api/me/data') return myData(req, env);
   // the contact page (robloxservice/contact/): the same message handler as 3iaw.com, labelled with this site
   if (p === '/api/contact') return contact(req, env);
+  // the owner's page (robloxservice/admin/): plan orders and this site's messages, with the same admin key as 3iaw.com
+  if (p === '/api/admin/orders') return orders(req, env, 'robloxservice.com');
   if (p.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
   if (!p.startsWith('/assets/')) {   // robloxservice.com has its own favicon, icons and logo
     // folders end with "/" so their index.html is served without a redirect
