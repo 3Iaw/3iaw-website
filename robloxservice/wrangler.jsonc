@@ -1,0 +1,33 @@
+// Cloudflare Workers config for robloxservice.com, its own Worker, apart from 3iaw.com (the repo root's wrangler.jsonc).
+// This folder's files are the site (.assetsignore leaves out the Worker's code and this file); worker/index.js answers /api/*.
+// Deploy from the repo root:  npx wrangler deploy --config robloxservice/wrangler.jsonc
+{
+  "name": "robloxservice",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // every request goes through the Worker first: /api/*, the www redirect and the old tool addresses
+    "run_worker_first": true
+  },
+  // robloxservice.com's own storage: Google accounts and sessions, plans and plan orders, the tools' saved settings,
+  // free-use counters and contact messages
+  "kv_namespaces": [
+    { "binding": "DATA", "id": "ebf6a88fc5a34b059bc0c4267ea2c2ff" }
+  ],
+  // plan-order and contact emails to the owner (the address is verified in Email Routing)
+  "send_email": [
+    { "name": "MAILER", "destination_address": "pleasejoinmyteam@gmail.com" }
+  ],
+  // the site's domains (Cloudflare creates their DNS records and certificates)
+  "routes": [
+    { "pattern": "robloxservice.com", "custom_domain": true },
+    { "pattern": "www.robloxservice.com", "custom_domain": true }
+  ],
+  // Secrets (npx wrangler secret put <NAME> --config robloxservice/wrangler.jsonc), not vars here:
+  // ADMIN_KEY (the /admin/ password), GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET (Google sign-in),
+  // YOUTUBE_HELPER_TOKEN (YouTube links in the Audio Converter come from the owner's PC at yt.3iaw.com; youtube-helper/setup.py)
+  "vars": {},
+  "observability": { "enabled": true }
+}

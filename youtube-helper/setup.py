@@ -1,4 +1,4 @@
-"""Sets up the YouTube helper for 3iaw.com on this PC.
+"""Sets up the YouTube helper for robloxservice.com's Audio Converter on this PC.
 
 Easiest: double-click "Install YouTube helper.bat" in this folder (in File Explorer, not inside another app:
 some apps redirect what their programs write under AppData, and then the auto-start would not take).
@@ -17,7 +17,7 @@ What install does:
   3. downloads cloudflared (Cloudflare's tunnel program) into that folder, if it isn't installed
   4. signs in to Cloudflare in your browser (you click Authorize), makes the tunnel "3iaw-youtube-helper"
      and points yt.3iaw.com at it
-  5. gives the token to the Worker as the secret YOUTUBE_HELPER_TOKEN (wrangler)
+  5. gives the token to robloxservice.com's Worker as the secret YOUTUBE_HELPER_TOKEN (wrangler)
   6. starts the helper, and if you agree makes it start whenever you sign in to Windows
 
 Nothing secret is printed or stored in the website's folder. Add --yes to skip the questions.
@@ -48,10 +48,11 @@ CF_URL = 'https://github.com/cloudflare/cloudflared/releases/latest/download/clo
 CF_HOME = Path.home() / '.cloudflared'
 STARTUP = Path(os.environ.get('APPDATA', Path.home())) / 'Microsoft' / 'Windows' / 'Start Menu' / 'Programs' / 'Startup' / '3iaw YouTube helper.bat'
 
-HOSTNAME = 'yt.3iaw.com'            # worker/index.js calls this address (YT_HELPER)
+HOSTNAME = 'yt.3iaw.com'            # robloxservice/worker/index.js calls this address (YT_HELPER)
 TUNNEL = '3iaw-youtube-helper'
 PORT = 8791
 SECRET = 'YOUTUBE_HELPER_TOKEN'     # the Worker secret that holds the token
+WORKER_CONFIG = 'robloxservice/wrangler.jsonc'   # robloxservice.com's own Worker (the Audio Converter lives there)
 TASK = '3iaw YouTube helper'        # the Task Scheduler task, used when the Startup folder can't be written
 TEST_VIDEO = 'jNQXAC9IVRw'          # "Me at the zoo", 19 seconds: the first video on YouTube
 NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
@@ -214,14 +215,14 @@ def step_tunnel(exe):
 
 
 def step_secret(token):
-    say(f"Giving the token to the site's Worker (secret {SECRET})")
+    say(f"Giving the token to robloxservice.com's Worker (secret {SECRET})")
     npx = shutil.which('npx.cmd') or shutil.which('npx')
     if not npx:
         stop('Node.js (npx) was not found, and wrangler needs it. Install Node.js from nodejs.org, then run setup again.')
 
     def put():
         # --yes: npx must not stop to ask about installing wrangler, or it would swallow the token
-        return subprocess.run([npx, '--yes', 'wrangler', 'secret', 'put', SECRET], input=token + '\n',
+        return subprocess.run([npx, '--yes', 'wrangler', 'secret', 'put', SECRET, '--config', WORKER_CONFIG], input=token + '\n',
                               capture_output=True, text=True, cwd=str(REPO), encoding='utf-8', errors='replace')
 
     done = put()

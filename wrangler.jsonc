@@ -1,4 +1,5 @@
 // Cloudflare Workers config for 3iaw.com: the repo's files are the site, worker/index.js answers /api/*.
+// robloxservice.com is a separate Worker: robloxservice/wrangler.jsonc (the robloxservice/ folder is left out here by .assetsignore).
 {
   "name": "3iaw-website",
   "main": "worker/index.js",
@@ -6,7 +7,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // every request goes through the Worker first, so it can tell 3iaw.com and robloxservice.com apart
+    // every request goes through the Worker first (/api/* and the old Audio Converter addresses)
     "run_worker_first": true
   },
   // reviews, orders, paid marks and contact messages
@@ -20,17 +21,11 @@
   // the site's domains (Cloudflare creates their DNS records and certificates)
   "routes": [
     { "pattern": "3iaw.com", "custom_domain": true },
-    { "pattern": "www.3iaw.com", "custom_domain": true },
-    // robloxservice.com: the same Worker serves the robloxservice/ folder for it (see robloxService() in worker/index.js)
-    { "pattern": "robloxservice.com", "custom_domain": true },
-    { "pattern": "www.robloxservice.com", "custom_domain": true }
+    { "pattern": "www.3iaw.com", "custom_domain": true }
   ],
   // no cron jobs: the old 10-minute stats refresh moved to a GitHub job. Leaving "triggers" out doesn't delete a cron
   // that was deployed before, so this empty list makes the next deploy remove it (it was erroring every 10 minutes).
   "triggers": { "crons": [] },
-  // Google sign-in for robloxservice.com: GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are Cloudflare secrets
-  // (npx wrangler secret put GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET), not vars here
   "vars": {},
-  // YouTube links in the Audio Converter come from the owner's PC at yt.3iaw.com (youtube-helper/setup.py sets the secret YOUTUBE_HELPER_TOKEN)
   "observability": { "enabled": true }
 }

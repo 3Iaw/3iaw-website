@@ -306,7 +306,7 @@ $body = @"
 $pages += @{ Path = '/games'; Priority = '0.8' }
 Save 'games.html' (Page '/games' 'Roblox Games by 3Iaw: Bangali Hood, Bangla Town & More' 'Roblox games by 3Iaw: Bangali Era, Ondhokar, CTG CITY and Bangla Beach Hangout, plus developer work on Bangali Hood, Bangla Town, Mystic Hangout and more.' '/games' $body '' '')
 
-# ---------- Audio Converter: lives on robloxservice.com/roblox-audio-converter/ (body is scripts/audio-page.html, the tool is assets/audio.js) ----------
+# ---------- Audio Converter: lives on robloxservice.com/roblox-audio-converter/ (body is scripts/audio-page.html, the tool is robloxservice/assets/audio.js) ----------
 # It is framed like the other robloxservice.com pages (rs.css header and footer), not like 3iaw.com, and is not in 3iaw.com's sitemap.
 $audioBody = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'audio-page.html'), $utf8)
 $rsUrl = 'https://robloxservice.com/roblox-audio-converter/'

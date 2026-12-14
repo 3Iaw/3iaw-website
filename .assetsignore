@@ -19,3 +19,5 @@ youtube-helper
 icons/Moderator.png
 icons/Staff.png
 like-worker.js
+# robloxservice.com is its own Worker (robloxservice/wrangler.jsonc), not part of 3iaw.com
+robloxservice
