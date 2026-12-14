@@ -1,0 +1,6 @@
+# files in this folder that are not part of robloxservice.com
+.assetsignore
+wrangler.jsonc
+worker
+.wrangler
+node_modules

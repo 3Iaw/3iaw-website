@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- robloxservice.com/admin/: the owner's page. Plan orders from /plans/ (check the bKash / Nagad payment, then
+     Confirm payment, which unlocks every tool for the buyer's Google account) and the contact page's messages.
+     Uses /api/admin/orders in worker/index.js with the same admin key as 3iaw.com/reviews-admin.html (REVIEWS_ADMIN_KEY,
+     a Cloudflare secret). The key is kept for this tab only (sessionStorage). Not linked anywhere, not in the sitemap,
+     and no Analytics or ads on it. -->
+<title>Admin – robloxservice.com</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#09090c">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+<style>
+  /* admin page only */
+  .ad-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; padding:56px 0 28px;}
+  .ad-head h1{margin:0; font:700 clamp(2rem, 4vw, 2.8rem)/1.1 var(--font-display); letter-spacing:-.035em; color:var(--white);}
+  .ad-head p{margin:.5rem 0 0; color:var(--grey-mid); font-size:.95rem;}
+  .ad-lock{max-width:460px; margin:0 0 96px;}
+  .ad-lock form{display:flex; gap:.6rem; margin-top:.4rem;}
+  .ad-lock .rt-btn{min-height:44px;}
+  .ad-bar{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:0 0 1rem;}
+  .ad-bar .rt-seg{margin:0;}
+  .ad-bar .ad-spacer{flex:1;}
+  .ad-count{display:inline-grid; place-items:center; min-width:1.35rem; height:1.35rem; margin-left:.35rem; padding:0 .35rem; border-radius:999px;
+    background:var(--surface); color:var(--grey-light); font:600 .7rem var(--font-mono);}
+  .ad-count:empty{display:none;}
+  .rt-seg button.on .ad-count{background:var(--void);}
+  #msg{margin:0 0 .7rem;}
+  #msg:empty{display:none;}
+  .ad-list{display:flex; flex-direction:column; gap:12px; padding:0 0 96px;}
+  .ad-empty{padding:2.4rem 1rem; text-align:center; color:var(--grey-dim); font-size:.92rem;}
+  .ad-item{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem 1.4rem; align-items:start;}
+  .ad-item.waiting{border-color:rgba(240,190,120,.32);}
+  .ad-top{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .7rem; margin:0 0 .65rem;}
+  .ad-top b{font:600 1.02rem var(--font-display); color:var(--white); letter-spacing:-.01em;}
+  .ad-id{font:500 .8rem var(--font-mono); color:var(--grey-mid);}
+  .ad-tag{padding:.16rem .55rem; border-radius:999px; font:600 .68rem var(--font-body); letter-spacing:.02em; border:1px solid var(--line); color:var(--grey-light); background:var(--surface);}
+  .ad-tag.waiting{color:#f3c98e; border-color:rgba(240,190,120,.35); background:rgba(240,190,120,.08);}
+  .ad-grid{display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.3rem 1rem; margin:0; font-size:.88rem;}
+  .ad-grid dt{color:var(--grey-dim); font:500 .72rem var(--font-mono); text-transform:uppercase; letter-spacing:.06em; padding-top:.18rem;}
+  .ad-grid dd{margin:0; color:var(--grey-light); overflow-wrap:anywhere;}
+  .ad-grid code{font:.84rem var(--font-mono); color:var(--white);}
+  .ad-copy{margin-left:.4rem; padding:.05rem .45rem; border:1px solid var(--line); border-radius:6px; background:none; color:var(--grey-mid); font:500 .7rem var(--font-body); cursor:pointer;}
+  .ad-copy:hover{color:var(--white); border-color:var(--grey-mid);}
+  .ad-warn{margin:.7rem 0 0; padding:.55rem .75rem; border-radius:9px; background:rgba(240,138,138,.08); border:1px solid rgba(240,138,138,.3); color:#f5b1b1; font-size:.85rem;}
+  .ad-note{margin:.7rem 0 0; padding:.6rem .75rem; border-radius:9px; background:var(--void); border:1px solid var(--line-soft); color:var(--grey-mid); font-size:.88rem; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .ad-side{display:flex; flex-direction:column; align-items:stretch; gap:.4rem; min-width:170px;}
+  .ad-side .rt-btn{min-height:42px;}
+  .ad-side small{color:var(--grey-dim); font-size:.74rem; text-align:center;}
+  .ad-msg-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; margin:0 0 .5rem;}
+  .ad-msg-head b{font:600 1rem var(--font-display); color:var(--white);}
+  .ad-msg-head span{color:var(--grey-dim); font-size:.82rem;}
+  .ad-msg p{margin:.6rem 0 0; color:var(--grey-light); font-size:.92rem; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere;}
+  [hidden]{display:none !important;}
+  @media (max-width:640px){
+    .ad-head{padding:36px 0 20px;}
+    .ad-lock form{flex-direction:column;}
+    .ad-item{grid-template-columns:1fr;}
+    .ad-side{min-width:0;}
+    .ad-grid{grid-template-columns:1fr; gap:.1rem;}
+    .ad-grid dd{margin-bottom:.45rem;}
+    .ad-bar .rt-seg{width:100%;}
+    .ad-bar .rt-seg button{flex:1;}
+  }
+</style>
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <a href="/plans/">Plans</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <div class="ad-head">
+    <div>
+      <h1>Admin</h1>
+      <p id="adSub">Plan orders and messages for robloxservice.com.</p>
+    </div>
+    <button type="button" class="rt-btn small" id="lockBtn" hidden>Lock</button>
+  </div>
+
+  <!-- the admin key: REVIEWS_ADMIN_KEY, the same as 3iaw.com/reviews-admin -->
+  <!-- a div, not a section: rs.css takes the padding off every section -->
+  <div class="rt-card ad-lock" id="lockCard" hidden>
+    <span class="rt-label">Admin key</span>
+    <form id="keyForm" autocomplete="on">
+      <input type="text" name="username" value="robloxservice-admin" autocomplete="username" hidden>
+      <input type="password" id="key" placeholder="Admin password" autocomplete="current-password" required>
+      <button class="rt-btn solid" type="submit">Unlock</button>
+    </form>
+    <p class="rt-msg" id="keyMsg" role="status" aria-live="polite">The admin password set in Cloudflare. It's kept in this tab only.</p>
+  </div>
+
+  <div id="app" hidden>
+    <div class="ad-bar">
+      <div class="rt-seg" role="tablist" aria-label="Show">
+        <button type="button" role="tab" data-tab="orders" class="on" aria-selected="true">Plan orders<span class="ad-count" id="ordersCount"></span></button>
+        <button type="button" role="tab" data-tab="messages" aria-selected="false">Messages<span class="ad-count" id="messagesCount"></span></button>
+      </div>
+      <span class="ad-spacer"></span>
+      <div class="rt-seg" id="filter" role="group" aria-label="Which orders">
+        <button type="button" data-f="waiting" class="on">Waiting</button>
+        <button type="button" data-f="paid">Confirmed</button>
+        <button type="button" data-f="all">All</button>
+      </div>
+      <button type="button" class="rt-btn small" id="reloadBtn">Reload</button>
+    </div>
+    <p class="rt-msg" id="msg" role="status" aria-live="polite"></p>
+    <div class="ad-list" id="orders"></div>
+    <div class="ad-list" id="messages" hidden></div>
+  </div>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com</span>
+  <span>Only for the site's owner.</span>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const KEY = 'rs-admin-key';
+  let key = '';
+  try { key = sessionStorage.getItem(KEY) || ''; } catch {}
+  let data = { orders: [], messages: [] }, tab = 'orders', filter = 'waiting';
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const say = (t, kind) => { const m = $('#msg'); m.textContent = t || ''; m.className = 'rt-msg' + (kind ? ' ' + kind : ''); };
+  const when = (iso) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const day = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+
+  async function call(method, body) {
+    const r = await fetch('/api/admin/orders', {
+      method, cache: 'no-store',
+      headers: Object.assign({ 'x-admin-key': key }, body ? { 'Content-Type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(d.error || 'Something went wrong (' + r.status + ').'); e.status = r.status; throw e; }
+    return d;
+  }
+
+  function showLocked(note, kind) {
+    key = '';
+    try { sessionStorage.removeItem(KEY); } catch {}
+    $('#app').hidden = true; $('#lockBtn').hidden = true; $('#lockCard').hidden = false;
+    const m = $('#keyMsg');
+    m.textContent = note || "The admin password set in Cloudflare. It's kept in this tab only.";
+    m.className = 'rt-msg' + (kind ? ' ' + kind : '');
+    $('#key').focus();
+  }
+
+  async function load(note) {
+    say('Loading…');
+    try {
+      data = await call('GET');
+      $('#lockCard').hidden = true; $('#app').hidden = false; $('#lockBtn').hidden = false;
+      render();
+      say(note || '', note ? 'ok' : '');
+    } catch (e) {
+      if (e.status === 401) showLocked('That key is wrong. Try again.', 'err');
+      else { $('#app').hidden = false; say("Couldn't load: " + e.message, 'err'); }
+    }
+  }
+
+  function copyBtn(text) {
+    const b = el('button', 'ad-copy', 'Copy');
+    b.type = 'button';
+    b.onclick = async () => { try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Copy failed'; } setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
+    return b;
+  }
+  function row(dl, label, value, extra) {
+    dl.append(el('dt', null, label));
+    const dd = el('dd');
+    if (value instanceof Node) dd.append(value); else dd.textContent = value;
+    if (extra) dd.append(extra);
+    dl.append(dd);
+  }
+
+  function orderCard(o) {
+    const card = el('article', 'rt-card ad-item' + (o.paid ? '' : ' waiting'));
+    const main = el('div');
+    const top = el('div', 'ad-top');
+    top.append(el('b', null, o.item), el('span', 'ad-id', o.orderId), el('span', 'ad-tag' + (o.paid ? '' : ' waiting'), o.paid ? 'Confirmed' : 'Waiting for you'));
+    main.append(top);
+    const dl = el('dl', 'ad-grid');
+    row(dl, 'Price', (o.price || '') + ' · ' + (o.payment || ''));
+    if (o.transactionId) { const c = el('code', null, o.transactionId); row(dl, 'Transaction', c, copyBtn(o.transactionId)); }
+    if (o.googleSub) row(dl, 'Google', (o.googleName || '') + ' <' + (o.googleEmail || '') + '>' + (o.claimedAt ? ' (moved from the old Discord login)' : ''));
+    else if (o.discordId) row(dl, 'Discord', (o.discordName || '') + ' (' + (o.username || '') + ', old login)');
+    row(dl, 'Ordered', when(o.date));
+    if (o.paid && o.unlock && o.unlock.until) row(dl, 'Unlocked until', day(o.unlock.until));
+    main.append(dl);
+    if (o.sameTxn) main.append(el('p', 'ad-warn', 'This transaction ID is on more than one order. Only one of them can be a real payment: check it before confirming.'));
+    if (o.notes) main.append(el('p', 'ad-note', o.notes));
+    card.append(main);
+
+    const side = el('div', 'ad-side');
+    const btn = el('button', o.paid ? 'rt-btn' : 'rt-btn solid', o.paid ? 'Undo' : 'Confirm payment');
+    btn.type = 'button';
+    side.append(btn);
+    const hint = el('small', null, o.paid ? 'Takes the plan days back' : 'Check ' + (o.payment || 'the payment') + ' first');
+    side.append(hint);
+    // Undo takes the buyer's days away again: tap twice (no confirm() box, which some phone browsers block)
+    let armed = false;
+    btn.onclick = async () => {
+      if (o.paid && !armed) {
+        armed = true; btn.textContent = 'Tap again to undo'; btn.classList.add('danger');
+        setTimeout(() => { armed = false; btn.textContent = 'Undo'; btn.classList.remove('danger'); }, 4000);
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const d = await call('POST', { orderId: o.orderId, paid: !o.paid });
+        const note = d.warning || (d.paid
+          ? o.orderId + ' confirmed.' + (d.unlock && d.unlock.until ? ' Every tool is unlocked until ' + day(d.unlock.until) + '.' : '')
+          : o.orderId + ' set back to waiting. The plan days were taken back.');
+        await load(note);
+        if (d.warning) say(d.warning, 'err');
+      } catch (e) {
+        btn.disabled = false;
+        if (e.status === 401) showLocked('The key stopped working. Enter it again.', 'err');
+        else say('Not saved: ' + e.message, 'err');
+      }
+    };
+    card.append(side);
+    return card;
+  }
+
+  function messageCard(m) {
+    const card = el('article', 'rt-card ad-msg');
+    const head = el('div', 'ad-msg-head');
+    head.append(el('b', null, m.name + (m.topic ? ' · ' + m.topic : '')), el('span', null, when(m.date)));
+    card.append(head);
+    const dl = el('dl', 'ad-grid');
+    row(dl, 'Reply to', m.replyTo || '', m.replyTo ? copyBtn(m.replyTo) : null);
+    card.append(dl);
+    card.append(el('p', null, m.message));
+    return card;
+  }
+
+  function render() {
+    const orders = data.orders || [], messages = data.messages || [];
+    const waiting = orders.filter((o) => !o.paid);
+    $('#ordersCount').textContent = waiting.length ? String(waiting.length) : '';
+    $('#messagesCount').textContent = messages.length ? String(messages.length) : '';
+    $('#adSub').textContent = waiting.length
+      ? waiting.length + (waiting.length === 1 ? ' plan order is' : ' plan orders are') + ' waiting for you to check the payment.'
+      : 'No plan orders waiting. ' + orders.length + ' in total.';
+    document.querySelectorAll('[role="tab"]').forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+    document.querySelectorAll('#filter button').forEach((b) => b.classList.toggle('on', b.dataset.f === filter));
+    $('#filter').hidden = tab !== 'orders';
+    $('#orders').hidden = tab !== 'orders';
+    $('#messages').hidden = tab !== 'messages';
+
+    const list = orders.filter((o) => filter === 'all' || (filter === 'paid' ? o.paid : !o.paid));
+    $('#orders').replaceChildren(...(list.length ? list.map(orderCard)
+      : [el('div', 'rt-card ad-empty', filter === 'waiting' ? 'Nothing to check. New orders show up here and in your email.' : filter === 'paid' ? 'No confirmed orders yet.' : 'No plan orders yet.')]));
+    $('#messages').replaceChildren(...(messages.length ? messages.map(messageCard)
+      : [el('div', 'rt-card ad-empty', 'No messages from the contact page yet.')]));
+  }
+
+  document.querySelectorAll('[role="tab"]').forEach((b) => { b.onclick = () => { tab = b.dataset.tab; say(''); render(); }; });
+  document.querySelectorAll('#filter button').forEach((b) => { b.onclick = () => { filter = b.dataset.f; render(); }; });
+  $('#reloadBtn').onclick = () => load();
+  $('#lockBtn').onclick = () => showLocked('Locked. Enter the key to open it again.');
+  $('#keyForm').onsubmit = (e) => {
+    e.preventDefault();
+    key = $('#key').value.trim();
+    $('#key').value = '';
+    if (!key) return;
+    try { sessionStorage.setItem(KEY, key); } catch {}
+    load();
+  };
+  $('#year').textContent = new Date().getFullYear();
+  if (key) load(); else showLocked();
+})();
+</script>
+</body>
+</html>

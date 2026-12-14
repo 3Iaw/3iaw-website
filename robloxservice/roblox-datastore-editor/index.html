@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Roblox Data Store Editor: browse a game's data stores and keys, edit / delete an entry, and restore an earlier version. Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
+<title>Roblox DataStore Editor Online: View &amp; Edit Player Data | robloxservice.com</title>
+<meta name="description" content="Look up a player's saved data in your Roblox game, edit or delete it, or roll it back to an older version. Runs in your browser with your own API key.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/roblox-datastore-editor/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/roblox-datastore-editor/">
+<meta property="og:title" content="Roblox DataStore Editor Online: View &amp; Edit Player Data | robloxservice.com">
+<meta property="og:description" content="Look up a player's saved data in your Roblox game, edit or delete it, or roll it back to an older version. Runs in your browser with your own API key.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roblox Data Store Editor on robloxservice.com">
+<meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roblox DataStore Editor Online: View &amp; Edit Player Data | robloxservice.com">
+<meta name="twitter:description" content="Look up a player's saved data in your Roblox game, edit or delete it, or roll it back to an older version. Runs in your browser with your own API key.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Roblox Data Store Editor",
+   "url": "https://robloxservice.com/roblox-datastore-editor/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any (web browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "3Iaw",
+    "url": "https://3iaw.com"
+   },
+   "description": "View and edit a Roblox game's DataStore entries in the browser, delete keys and restore older versions, using your Open Cloud API key."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "robloxservice.com",
+     "item": "https://robloxservice.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Roblox Data Store Editor",
+     "item": "https://robloxservice.com/roblox-datastore-editor/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I edit a player's DataStore data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sign in with Google, add this tool's Roblox key at the top of the page (it needs the data store permissions) and pick your game. Choose the data store, open the player's key, which is usually something like Player_ plus their user ID, change the value and press Save."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get back a player's wiped data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open their key and press Versions. View one from before the wipe, then press Restore this version. The old value gets saved as the current one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I edit data while the player is in game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can, but it's safer when they're offline. The server saves its own copy when they leave, and that can overwrite your change. Save also won't go through if the data changed after you opened it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does Delete do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Roblox marks the key as deleted and wipes it for good after 30 days. Until then you can still bring it back from Versions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What permissions does the API key need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "universe-datastores.control List, universe-datastores.objects List, Read, Update and Delete, and universe-datastores.versions List and Read. Add your game to the key too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with OrderedDataStores?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet, just regular data stores (DataStoreService:GetDataStore)."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu here">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/" aria-current="page">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <div class="rt-head">
+    <span class="rs-kicker">DataStore viewer &amp; editor</span>
+    <h1>Roblox Data Store Editor</h1>
+    <p>Open your game's data stores, find a player's data, change it and save. If someone's data got wiped, you can pull up an older version and put it back.</p>
+  </div>
+  <div id="bar"></div>
+  <p class="rt-blocked" id="blocked" hidden></p>
+  <div id="game"></div>
+  <div class="ds-layout">
+    <div class="rt-card">
+      <h2>Data stores</h2>
+      <div class="rt-row"><input type="text" id="storeFilter" placeholder="Name starts with&hellip;"><button type="button" class="rt-btn" id="loadStores">Load</button></div>
+      <div class="ds-list" id="stores"><p class="rt-empty">Choose your game, then press Load.</p></div>
+      <button type="button" class="rt-btn small" id="moreStores" hidden style="margin-top:.5rem">Load more</button>
+      <h3 style="margin-top:1.2rem">Keys <span class="rt-small" id="storeName"></span></h3>
+      <label class="rt-field" style="margin-top:.5rem"><span>Scope</span><input type="text" id="scope" value="global" maxlength="50"></label>
+      <div class="rt-row"><input type="text" id="keyFilter" placeholder="Key starts with&hellip; (e.g. Player_)"><button type="button" class="rt-btn" id="loadKeys">Search</button></div>
+      <div class="ds-list" id="keys"><p class="rt-empty">Pick a data store.</p></div>
+      <button type="button" class="rt-btn small" id="moreKeys" hidden style="margin-top:.5rem">Load more</button>
+    </div>
+    <div class="rt-card">
+      <div class="rt-card-head">
+        <h2>Entry</h2>
+        <form class="rt-row" id="openForm" style="flex:1; min-width:240px" novalidate>
+          <input type="text" id="keyIn" placeholder="Key, e.g. Player_123456" maxlength="50">
+          <button type="submit" class="rt-btn">Open</button>
+        </form>
+      </div>
+      <div class="ds-meta" id="meta"></div>
+      <textarea class="ds-editor mono" id="value" spellcheck="false" placeholder="Open a key to see its value."></textarea>
+      <p class="rt-msg" id="msg" role="status"></p>
+      <div class="rt-actions">
+        <button type="button" class="rt-btn" id="formatBtn">Format</button>
+        <button type="button" class="rt-btn" id="reloadBtn">Reload</button>
+        <button type="button" class="rt-btn" id="versionsBtn">Versions</button>
+        <button type="button" class="rt-btn danger" id="deleteBtn">Delete</button>
+        <span class="rt-spacer"></span>
+        <button type="button" class="rt-btn solid big" id="saveBtn">Save</button>
+      </div>
+      <div id="versions" hidden style="margin-top:1rem"></div>
+      <p class="rt-small ds-warn">Heads up: edit someone's data while they're offline. If they're in a server, the game saves its own copy when they leave and can overwrite yours.</p>
+    </div>
+  </div>
+
+  <section class="rs-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <details><summary>How do I edit a player's DataStore data?</summary><p>Sign in with Google, add this tool's Roblox key at the top of the page (it needs the data store permissions) and pick your game. Choose the data store, open the player's key, which is usually something like Player_ plus their user ID, change the value and press Save.</p></details>
+    <details><summary>How do I get back a player's wiped data?</summary><p>Open their key and press Versions. View one from before the wipe, then press Restore this version. The old value gets saved as the current one.</p></details>
+    <details><summary>Can I edit data while the player is in game?</summary><p>You can, but it's safer when they're offline. The server saves its own copy when they leave, and that can overwrite your change. Save also won't go through if the data changed after you opened it.</p></details>
+    <details><summary>What does Delete do?</summary><p>Roblox marks the key as deleted and wipes it for good after 30 days. Until then you can still bring it back from Versions.</p></details>
+    <details><summary>What permissions does the API key need?</summary><p>universe-datastores.control List, universe-datastores.objects List, Read, Update and Delete, and universe-datastores.versions List and Read. Add your game to the key too.</p></details>
+    <details><summary>Does it work with OrderedDataStores?</summary><p>Not yet, just regular data stores (DataStoreService:GetDataStore).</p></details>
+  </section>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+<script type="module" src="/roblox-datastore-editor/datastore.js"></script>
+</body>
+</html>

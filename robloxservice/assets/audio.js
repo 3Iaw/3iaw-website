@@ -1,9 +1,14 @@
 // Audio Converter (robloxservice.com/roblox-audio-converter/). Everything runs in the visitor's browser:
 //   decode (Web Audio, 44.1 kHz) -> speed / pitch (SoundTouch) -> amplify + limiter -> MP3 (LAME)
 // Roblox calls go through the Worker (/api/roblox/*) because Roblox doesn't allow them from browsers.
-// The visitor's API key stays in this browser and is sent only with those calls; the Worker doesn't store it.
+// The visitor's API key is sent only with those calls (the Worker doesn't log it); with Remember ticked it's also saved,
+// encrypted, with the Google account.
+// The rest it remembers (which Roblox account the key is for, the conversions) is also kept with the Google account,
+// so it comes back on any device where the visitor signs in (/rs-sync.js, the same as robloxservice.com's other tools).
 import { SoundTouch, SimpleFilter } from 'https://cdn.jsdelivr.net/npm/soundtouchjs@0.3.0/dist/soundtouch.js';
 import { startI18n, setLang } from './audio-i18n.js';
+import { touched, onSynced } from '/rs-sync.js';
+import { accountBar, loadMe, refreshMe as kitRefreshMe, logout as kitLogout, currentMe, robloxName, track } from '/rs-kit.js';
 
 const LAME_URL = 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';
 const RATE = 44100;
@@ -18,15 +23,21 @@ const pause = () => new Promise((r) => setTimeout(r, 0));
 // ---------- storage (every access can throw in private mode) ----------
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-  del(k) { try { localStorage.removeItem(k); } catch {} },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} touched(k); },
+  del(k) { try { localStorage.removeItem(k); } catch {} touched(k); },
 };
-let sessionKey = store.get('ac.key', '');
+// a key saved without "Remember" lives in this tab only (sessionStorage rs.key), shared with robloxservice.com's other tools (/rs-kit.js)
+const tabKey = {
+  get() { try { return JSON.parse(sessionStorage.getItem('rs.key')) || ''; } catch { return ''; } },
+  set(v) { try { if (v) sessionStorage.setItem('rs.key', JSON.stringify(v)); else sessionStorage.removeItem('rs.key'); } catch {} },
+};
+let sessionKey = store.get('ac.key', '') || tabKey.get();
 let cfg = store.get('ac.cfg', { creatorType: 'user', creatorId: '' });
 let jobs = store.get('ac.jobs', []);
 const outputs = new Map(); // job id -> { blob, url } (memory only)
 // a conversion can't survive a reload, since the file was only in memory
-jobs.forEach((j) => { if (['convert', 'upload'].includes(j.stage)) Object.assign(j, { stage: 'error', failedStage: j.stage, error: 'Interrupted by a page reload.' }); });
+const settle = (list) => list.forEach((j) => { if (['convert', 'upload'].includes(j.stage)) Object.assign(j, { stage: 'error', failedStage: j.stage, error: 'Interrupted by a page reload.' }); });
+settle(jobs);
 const saveJobs = () => store.set('ac.jobs', jobs.slice(0, 100));
 const connected = () => Boolean(sessionKey && cfg.creatorId);
 
@@ -47,26 +58,12 @@ async function roblox(path, opts = {}) {
   catch { throw new Error("Couldn't reach robloxservice.com. Check your internet and try again."); }
   const body = await r.json().catch(() => ({}));
   if (!r.ok) {
-    // needLogin / needPlan: the upload limit (Discord login, 2 free uploads, then a plan)
+    // needLogin / needPlan: the upload limit (Google sign-in, 2 free uploads, then a plan)
     const e = new Error(body.error || ('Roblox error ' + r.status));
     e.needLogin = Boolean(body.needLogin); e.needPlan = Boolean(body.needPlan);
     throw e;
   }
   return body;
-}
-
-async function resolveCreator(text, type) {
-  const kind = type === 'group' ? 'group' : 'user';
-  text = text.trim();
-  if (!text) throw new Error(kind === 'group' ? 'Enter the group ID.' : 'Enter your username or user ID.');
-  if (/^\d+$/.test(text)) return text;
-  const m = text.match(/\/(?:users|groups|communities)\/(\d+)/);
-  if (m) return m[1];
-  if (kind === 'user' && /^@?\w{3,20}$/.test(text)) {
-    const r = await roblox('user', { key: false, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: text.replace(/^@/, '') }) });
-    return String(r.id);
-  }
-  throw new Error(kind === 'group' ? 'Use the number from the group page link.' : "That doesn't look like a username or user ID.");
 }
 
 // ---------- audio processing ----------
@@ -197,7 +194,7 @@ async function convert(job, file) {
   const cutShort = buf.length - start > maxIn;
   fadeEdges(L, R, cutShort ? 3 : 1.2);
   const blob = await encodeMp3(L, R, prog(0.6, 0.4));
-  if (blob.size > MAX_BYTES) throw new Error(`The MP3 is ${(blob.size / 1e6).toFixed(1)} MB; Roblox allows 20 MB.`);
+  if (blob.size > MAX_BYTES) throw new Error(`The MP3 is ${(blob.size / 1e6).toFixed(1)} MB, but Roblox only takes up to 20 MB.`);
   outputs.set(job.id, { blob, url: URL.createObjectURL(blob) });
   Object.assign(job, { outputSeconds: Math.round((L.length / RATE) * 10) / 10, outputBytes: blob.size, progress: 100 });
 }
@@ -225,6 +222,7 @@ async function upload(job) {
   if (!op.done) throw new Error("Roblox didn't finish processing the upload in 2 minutes. Check your Creator Dashboard.");
   if (op.error) throw new Error('Roblox rejected the upload: ' + (op.error.message || JSON.stringify(op.error)));
   Object.assign(job, { assetId: String(op.response.assetId), stage: 'moderation', moderation: 'Reviewing', progress: 100 });
+  track('audio_upload');   // Google Analytics (/rs-kit.js)
   saveJobs(); render();
   await checkModeration(job);
 }
@@ -248,6 +246,7 @@ async function run(job, file) {
   try {
     job.stage = 'convert'; render();
     await convert(job, file);
+    track('audio_convert');
     if (job.autoUpload) await upload(job);
     else job.stage = 'ready';
   } catch (e) {
@@ -473,9 +472,9 @@ $('#acForm').onsubmit = (e) => {
   e.preventDefault();
   const err = $('#formErr'); err.textContent = '';
   if (!file) { err.textContent = 'Choose an audio file first.'; return; }
-  if (autoUpload.checked && !connected()) { err.textContent = 'Connect your Roblox account first, or untick upload.'; openSettings(); return; }
-  // uploading needs a Discord login, and a plan after the free uploads; converting alone is always free
-  if (autoUpload.checked && me.ready && !me.user) { err.textContent = 'Log in with Discord to upload, or untick upload.'; showPlans(); return; }
+  // uploading needs a Google sign-in, then this tool's Roblox key, and a plan after the free uploads; converting alone is always free
+  if (autoUpload.checked && me.ready && !me.user) { err.textContent = 'Sign in with Google to upload (top of the page), or untick upload.'; openSettings(); return; }
+  if (autoUpload.checked && !connected()) { err.textContent = "Add this tool's Roblox key to upload (top of the page), or untick upload."; openSettings(); return; }
   if (autoUpload.checked && me.plan && !me.plan.active && me.plan.left <= 0) { err.textContent = "You've used your 2 free uploads. Get a plan, or untick upload."; showPlans(); return; }
   if (file.size > 300 * 1024 * 1024) { err.textContent = 'That file is too big (over 300 MB).'; return; }
   const job = {
@@ -509,71 +508,66 @@ function showPanel(name, focus) {
   if (window.matchMedia('(max-width: 900px)').matches) $('.ac-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 navTabs.forEach((t, i) => {
-  t.onclick = () => { if (t.dataset.panel === 'account') openSettings(); else showPanel(t.dataset.panel); };
+  t.onclick = () => showPanel(t.dataset.panel);
   t.onkeydown = (e) => {
     const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
     const next = navTabs[(i + step + navTabs.length) % navTabs.length];
-    if (next.dataset.panel === 'account') openSettings(); else showPanel(next.dataset.panel, true);
+    showPanel(next.dataset.panel, true);
     next.focus();
   };
 });
 
-// ---------- settings ----------
-// the Roblox account panel replaces the old pop-up; "closing" it goes back to Convert
-const dlg = { close: () => showPanel('convert') };
+// ---------- this tool's Roblox key ----------
+// The Google, Roblox key and Plan cards at the top, and this tool's key form under them, are the same as on
+// robloxservice.com's other tools (/rs-kit.js accountBar, built in the start-up code at the bottom). The key stays where
+// it always was: localStorage ac.key / ac.cfg, or sessionStorage rs.key for "this tab only"; this page reads it again
+// whenever it changes there (the rs-account event).
+let bar = null;
 function renderConn() {
-  const on = connected();
-  const who = on ? (cfg.creatorType === 'group' ? 'Group ' : 'User ') + cfg.creatorId : '';
-  ['#connDot', '#navDot', '#acctDot'].forEach((s) => $(s).classList.toggle('on', on));
-  $('#connText').textContent = on ? who : 'Connect Roblox';
-  $('#acctText').textContent = on ? 'Connected: ' + who : 'Not connected';
+  const on = Boolean(me.user) && connected();
+  $('#connDot').classList.toggle('on', on);
+  $('#connText').textContent = on ? robloxName('audio') : 'Connect Roblox';
   renderDash();
 }
-const syncCreatorLbl = () => {
-  const g = $('#creatorType').value === 'group';
-  $('#creatorLbl').textContent = g ? 'Group ID' : 'Username or user ID';
-  $('#creatorId').placeholder = g ? 'group ID or group link' : 'username, ID or profile link';
-  document.querySelectorAll('#typePick button').forEach((b) => { const on = b.dataset.v === $('#creatorType').value; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
-};
-document.querySelectorAll('#typePick button').forEach((b) => { b.onclick = () => { $('#creatorType').value = b.dataset.v; syncCreatorLbl(); }; });
+// the Connect Roblox link, the upload checks and /roblox-audio-converter/#key: the key form under the cards, once signed in
 function openSettings() {
-  $('#settingsErr').textContent = '';
-  $('#apiKey').value = '';
-  $('#keyHint').textContent = sessionKey ? '(saved, ends in ' + sessionKey.slice(-4) + ')' : '';
-  $('#creatorType').value = cfg.creatorType || 'user';
-  $('#creatorId').value = cfg.creatorId || '';
-  $('#remember').checked = store.get('ac.key', '') !== '' || !sessionKey;
-  syncCreatorLbl();
-  showPanel('account');
-  if (!sessionKey) $('#apiKey').focus({ preventScroll: true });
+  if (me.ready && !me.user) {
+    toast('Sign in with Google first');
+    $('#bar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  if (bar) bar.openKey();
 }
-$('#creatorType').onchange = syncCreatorLbl;
-$('#openSettings').onclick = openSettings;
-$('#cancelSettings').onclick = () => dlg.close();
-$('#forgetKey').onclick = () => {
-  sessionKey = ''; store.del('ac.key'); renderConn();
-  $('#keyHint').textContent = ''; toast('Key removed from this browser');
-};
-$('#settingsForm').onsubmit = async (e) => {
-  e.preventDefault();
-  const err = $('#settingsErr'); err.textContent = '';
-  const key = $('#apiKey').value.trim();
-  if (!key && !sessionKey) { err.textContent = 'Paste your API key.'; return; }
-  const btn = $('#saveSettings'); btn.disabled = true;
-  try {
-    const type = $('#creatorType').value === 'group' ? 'group' : 'user';
-    const id = await resolveCreator($('#creatorId').value, type);
-    if (key) sessionKey = key;
-    cfg = { creatorType: type, creatorId: id };
-    store.set('ac.cfg', cfg);
-    if ($('#remember').checked) store.set('ac.key', sessionKey); else store.del('ac.key');
-    $('#formErr').textContent = '';
-    renderConn(); dlg.close(); toast('Connected as ' + type + ' ' + id);
-  } catch (ex) { err.textContent = ex.message; }
-  finally { btn.disabled = false; }
-};
+$('#openSettings').onclick = (e) => { e.preventDefault(); openSettings(); };
+addEventListener('hashchange', () => { if (location.hash === '#key') openSettings(); });
+function reloadConn() {
+  sessionKey = store.get('ac.key', '') || tabKey.get();
+  cfg = store.get('ac.cfg', { creatorType: 'user', creatorId: '' });
+  renderConn();
+}
+addEventListener('storage', (e) => { if (e.key === 'ac.key' || e.key === 'ac.cfg') reloadConn(); });
+addEventListener('focus', reloadConn);   // a "this tab only" key saved in another tab doesn't fire storage events here
+// the cards above changed something (signed in or out, a key saved or forgotten, the account's copy came in): catch up
+addEventListener('rs-account', () => {
+  const m = currentMe();
+  if (m.loaded) me = m;
+  reloadConn();
+  renderMe();
+});
+// from the Google account (saved on another device): the Roblox account this key is for, and the conversions.
+// Ones still converting here stay; the files themselves never leave the device they were made on.
+onSynced((names) => {
+  if (names.includes('ac.cfg') || names.includes('ac.key')) reloadConn();   // the key form above refills itself (/rs-kit.js)
+  if (names.includes('ac.jobs')) {
+    const busy = jobs.filter((j) => ['queued', 'convert', 'upload'].includes(j.stage));
+    const came = store.get('ac.jobs', []);
+    settle(came);
+    jobs = [...busy, ...came.filter((j) => !busy.some((b) => b.id === j.id))];
+    render();
+  }
+});   // a "this tab only" key saved in another tab doesn't fire storage events here
 
 // ---------- job list ----------
 const fmtTime = (s) => (s ? Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0') : '');
@@ -707,84 +701,18 @@ document.querySelectorAll('#filter button').forEach((b) => {
 });
 window.addEventListener('beforeunload', (e) => { if (jobs.some((j) => ['convert', 'upload'].includes(j.stage))) e.preventDefault(); });
 
-// ---------- Discord login + plans ----------
+// ---------- Google sign-in + plans (plans are bought on robloxservice.com/plans/) ----------
+// who's signed in comes from /rs-kit.js (the cards at the top load it); this page keeps a copy for its own checks
 let me = { user: null, plan: null, ready: true };
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-function planWords(p) {
-  if (!p) return '';
-  if (p.active) return 'Unlimited until ' + fmtDate(p.until);
-  return p.left + ' of ' + p.free + ' free uploads left';
-}
 function renderMe() {
-  const u = me.user;
-  $('#loginBtn').hidden = Boolean(u);
-  $('#loginBtn').disabled = !me.ready;
-  if (!me.ready) $('#loginBtn').lastChild.nodeValue = 'Discord login coming soon';
-  $('#planLogin').hidden = Boolean(u) || !me.ready;
-  $('#buyBtn').textContent = u ? 'Place order' : 'Log in with Discord to buy';
-  renderDash();
+  renderConn();   // the Connect Roblox link and the uploads-left banner depend on the sign-in
   if ($('#hdrUser')) renderHdr();
 }
 
-// ---------- dashboard: welcome line, four account cards, uploads-left banner ----------
-// the connected Roblox account's name and headshot, fetched once per account and kept for a day
-const profiles = store.get('ac.profiles', {});
-const profileLoading = new Set();
-function robloxProfile() {
-  const k = cfg.creatorType + ':' + cfg.creatorId, p = profiles[k];
-  if (p && Date.now() - p.at < 86400000) return p;
-  if (!profileLoading.has(k)) {
-    profileLoading.add(k);
-    roblox(`profile?type=${encodeURIComponent(cfg.creatorType)}&id=${encodeURIComponent(cfg.creatorId)}`, { key: false })
-      .then((d) => { if (d.name) { profiles[k] = { ...d, at: Date.now() }; store.set('ac.profiles', profiles); renderDash(); } })
-      .catch(() => {})
-      .finally(() => profileLoading.delete(k));
-  }
-  return p || null;
-}
-// numbers count up to their new value instead of jumping
-function countTo(el, to) {
-  const from = +el.dataset.n || 0;
-  el.dataset.n = to;
-  if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to; return; }
-  const t0 = performance.now(), dur = 700;
-  const step = (t) => {
-    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = Math.round(from + (to - from) * e);
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
+// ---------- uploads-left banner above the convert form ----------
 function renderDash() {
   const u = me.user, p = me.plan, active = Boolean(p && p.active);
-  $('#helloName').textContent = u ? ', ' + u.name : '';
-  // Discord
-  $('#tDiscord').textContent = u ? u.name : (me.ready ? 'Not linked' : 'Coming soon');
-  $('#tDiscordPill').textContent = u ? 'Linked' : 'Log in';
-  $('#tDiscordPill').classList.toggle('on', Boolean(u));
-  const av = $('#tDiscordAv');
-  av.hidden = !u;
-  if (u) av.src = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : 'https://cdn.discordapp.com/embed/avatars/0.png';
-  // Roblox
-  const on = connected();
-  const prof = on ? robloxProfile() : null;
-  $('#tRoblox').textContent = on ? (prof && prof.name) || (cfg.creatorType === 'group' ? 'Group ' : '') + cfg.creatorId : 'Not connected';
-  $('#tRoblox').title = prof && prof.username ? '@' + prof.username + ' · ID ' + cfg.creatorId : (on ? 'ID ' + cfg.creatorId : '');
-  const rav = $('#tRobloxAv');
-  rav.hidden = !(prof && prof.avatar);
-  if (prof && prof.avatar && rav.src !== prof.avatar) rav.src = prof.avatar;
-  $('#tRobloxPill').textContent = on ? 'Linked' : 'Connect';
-  $('#tRobloxPill').classList.toggle('on', on);
-  // conversions (this browser)
-  const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
-  countTo($('#tTotal'), jobs.length);
-  $('#tMonth').textContent = jobs.filter((j) => j.createdAt >= monthStart.getTime()).length + ' this month';
-  // plan
-  $('#tPlan').textContent = active ? 'Unlimited' : 'Free';
-  $('#tPlanSub').textContent = active ? 'Until ' + fmtDate(p.until) : (p ? p.left + ' of ' + p.free + ' free uploads left' : '2 free uploads');
-  $('#tUpgrade').hidden = active;
-  document.querySelector('.ac-tile.plan').classList.toggle('active', active);
-  // banner above the convert form
   const q = $('#quota');
   q.hidden = !u || !p;
   if (u && p) {
@@ -797,35 +725,12 @@ function renderDash() {
   }
   $('#cPlan').textContent = active ? 'Unlimited' : 'Free';
   $('#cPlan').classList.toggle('on', active);
-  // while a plan runs, show it instead of the buy form
-  $('#planActive').hidden = !active;
-  $('#buyForm').hidden = active;
-  if (active) $('#planActiveLine').textContent = 'Unlimited uploads until ' + fmtDate(p.until) + '.';
-  // Accounts & Plan: profile card
-  $('#pName').textContent = u ? u.name : (me.ready ? 'Not logged in' : 'Discord login coming soon');
-  const pav = $('#pAvatar');
-  pav.hidden = !u;
-  if (u) pav.src = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128` : 'https://cdn.discordapp.com/embed/avatars/0.png';
-  $('#pInitial').textContent = u ? (u.name || '?').trim().charAt(0).toUpperCase() : '?';
-  const chip = (el, label, value) => {
-    el.classList.toggle('on', Boolean(value));
-    el.innerHTML = (value ? '<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '')
-      + esc(label) + ' <em>' + esc(value || 'not linked') + '</em>';
-  };
-  chip($('#pDiscord'), 'Discord Account', u && u.name);
-  chip($('#pRoblox'), 'Roblox Account', on ? (prof && (prof.username || prof.name)) || cfg.creatorId : '');
-  $('#profileCard').classList.toggle('active', active);
-  countTo($('#pTotal'), jobs.length);
-  countTo($('#pMonth'), jobs.filter((j) => j.createdAt >= monthStart.getTime()).length);
-  countTo($('#pUploaded'), jobs.filter((j) => j.assetId).length);
 }
-$('#tUpgrade').onclick = () => showPlans();
-$('#quotaBtn').onclick = () => showPlans();
-$('#tDiscordPill').onclick = () => { if (!me.user && me.ready) login(); };
-$('#tRobloxPill').onclick = () => openSettings();
+// Upgrade: the plans page, where every plan is
+$('#quotaBtn').onclick = () => { track('plan_click'); location.href = '/plans/'; };
 
 // cards light up where the pointer is
-document.querySelectorAll('.ac-tile, .ac-card').forEach((el) => {
+document.querySelectorAll('.ac-card').forEach((el) => {
   el.addEventListener('pointermove', (e) => {
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -840,70 +745,22 @@ document.querySelectorAll('.ac-tile, .ac-card').forEach((el) => {
   if (!id) return;
   box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Audio Converter tutorial" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 })();
-async function refreshMe() {
-  try { me = await (await fetch('/api/auth/me', { cache: 'no-store' })).json(); } catch { /* keep what we had */ }
-  renderMe();
-}
-// the plan lives in the Roblox Account tab: open it and bring the plan into view
+// after an upload: the uploads left (and the Plan card) as they are now. /rs-kit.js fetches it and tells this page (rs-account)
+const refreshMe = () => kitRefreshMe();
+// out of free uploads: bring the Plan card (with Get a plan, which opens robloxservice.com/plans/) into view.
+// It doesn't leave the page, so a file just converted can still be downloaded.
 function showPlans() {
-  showPanel('account');
-  setTimeout(() => $('#plans').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  $('#bar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-// after the free uploads: say why, and open the Plans section
+// after the free uploads: say why, and show the Plan card
 function limitHit(e) { toast(e.message); showPlans(); refreshMe(); }
-const login = () => { location.href = '/api/auth/discord'; };
-$('#loginBtn').onclick = login;
-$('#planLogin').onclick = login;
-async function logout() {
-  try { await fetch('/api/auth/logout', { method: 'POST' }); } catch {}
-  me = { user: null, plan: null, ready: me.ready }; renderMe(); toast('Logged out');
-};
-// back from Discord: say how it went and tidy the address bar
-(() => {
-  const q = new URLSearchParams(location.search).get('login');
-  if (!q) return;
-  toast(q === 'ok' ? 'Logged in with Discord' : "Discord login didn't work. Try again.");
-  history.replaceState(null, '', location.pathname);
-})();
+// Google sends the visitor back to this page (see safeNext in worker/index.js)
+const login = () => { location.href = '/api/auth/google?next=' + encodeURIComponent(location.pathname); };
+// the header menu's Logout: the same as the Google card's Sign out (the Roblox key leaves this browser too)
+const logout = () => kitLogout();
+// back from Google: /rs-kit.js says how it went (and counts the sign-in) and tidies the address bar
 
-// buy a plan: bKash / Nagad, like the order form, tied to the logged-in Discord account
-let payWith = 'bKash';
-function showPay() {
-  const picked = document.querySelector('#planPick input:checked');
-  $('#payAmount').textContent = '৳' + Number(picked.dataset.bdt).toLocaleString('en-US');
-  $('#payMethod').textContent = payWith;
-  document.querySelectorAll('#payPick button').forEach((b) => b.classList.toggle('on', b.dataset.v === payWith));
-}
-document.querySelectorAll('#payPick button').forEach((b) => { b.onclick = () => { payWith = b.dataset.v; showPay(); }; });
-$('#planPick').onchange = showPay;
-showPay();
-$('#copyNumber').onclick = async () => {
-  const n = $('#payBox').dataset.number;
-  try { await navigator.clipboard.writeText(n); toast(payWith + ' number copied'); } catch { toast(n); }
-};
-$('#buyForm').onsubmit = async (e) => {
-  e.preventDefault();
-  const err = $('#buyErr'); err.textContent = ''; err.className = 'form-status err';
-  if (!me.user) { if (me.ready) login(); else err.textContent = 'Discord login is being set up. Try again soon.'; return; }
-  const txn = $('#buyTxn').value.trim(), email = $('#buyEmail').value.trim();
-  if (!txn) { err.textContent = 'Enter the transaction ID from your receipt.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { err.textContent = 'Enter a correct email address.'; return; }
-  const btn = $('#buyBtn'); btn.disabled = true;
-  try {
-    const r = await fetch('/api/plan-order', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: document.querySelector('#planPick input:checked').value, payment: payWith, transactionId: txn, email }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) { if (d.needLogin) { me.user = null; renderMe(); } throw new Error(d.error || 'Could not place the order. Try again.'); }
-    $('#buyTxn').value = '';
-    err.className = 'form-status ok';
-    err.textContent = 'Order ' + d.orderId + ' placed. Your plan starts as soon as the payment is confirmed.';
-  } catch (ex) { err.textContent = ex.message; }
-  finally { btn.disabled = false; }
-};
-
-// ---------- header: EN / Bangla switch and the Discord account menu (next to the Audio Converter tab) ----------
+// ---------- header: EN / Bangla switch and the Google account menu (next to the Audio Converter tab) ----------
 (() => {
   const wrap = document.querySelector('#siteHeader .brand-wrap');
   if (!wrap) return;
@@ -914,7 +771,7 @@ $('#buyForm').onsubmit = async (e) => {
     <div class="ac-lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button><button type="button" data-lang="bn">বাং</button>
     </div>
-    <button type="button" class="ac-hdr-login" id="hdrLogin" hidden><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1.1a15.6 15.6 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.4 1.3 13.4 1.6 17.3a17.2 17.2 0 0 0 5.3 2.7l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a12.2 12.2 0 0 0 10.6 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.1 17.1 0 0 0 5.3-2.7c.4-4.5-.7-8.5-2.9-12z"/></svg>Log in</button>
+    <button type="button" class="ac-hdr-login" id="hdrLogin" hidden><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in</button>
     <div class="ac-user" id="hdrUser" hidden>
       <button type="button" class="ac-av-btn" id="hdrAvBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="hdrMenu" aria-label="Account menu"><img id="hdrAv" alt=""></button>
       <div class="ac-menu" id="hdrMenu" role="menu" hidden>
@@ -937,13 +794,18 @@ function renderHdr() {
   $('#hdrUser').hidden = !u;
   $('#hdrLogin').hidden = Boolean(u) || !me.ready;
   if (!u) return;
-  $('#hdrAv').src = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : 'https://cdn.discordapp.com/embed/avatars/0.png';
+  $('#hdrAv').src = u.picture || '/favicon.svg';
+  $('#hdrAv').referrerPolicy = 'no-referrer';
   $('#hdrName').textContent = u.name;
-  $('#hdrSub').textContent = '@' + u.username;
+  $('#hdrSub').textContent = u.email || '';
 }
-renderConn();
+// the Google, Roblox key and Plan cards (they also load who's signed in, and start keeping data with the account)
+bar = accountBar($('#bar'));
 renderMe();
 startI18n();
-refreshMe();
+// /roblox-audio-converter/#key (the header's Account link): the key form, once we know who's signed in
+loadMe().then((m) => { me = m; renderMe(); if (location.hash === '#key') openSettings(); });
 render();
+// old links to the converter's Plan tab (/roblox-audio-converter/#plans) open the plans page
+if (location.hash === '#plans') location.replace('/plans/');
 jobs.filter((j) => j.assetId && j.moderation === 'Reviewing').forEach(checkModeration);

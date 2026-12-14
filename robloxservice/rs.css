@@ -237,3 +237,30 @@ body.rs a, body.rs button, body.rs summary, body.rs label{-webkit-tap-highlight-
 .rs-logo:hover img{transform:rotate(-6deg) scale(1.05);}
 .rs-logo span{margin-left:-10px;}
 @media (max-width:400px){ .rs-logo img{width:24px; height:24px;} }
+
+/* ---------- header: the Tools menu and the Account link (every page) ---------- */
+.rs-top .rs-nav{align-items:center; overflow:visible !important;}
+.rs-menu{position:relative;}
+.rs-menu summary{display:flex; align-items:center; gap:.35em; list-style:none; cursor:pointer; font:500 .88rem var(--font-body); color:var(--grey-mid); padding:.3rem 0; white-space:nowrap;}
+.rs-menu summary::-webkit-details-marker{display:none;}
+.rs-menu summary::after{content:""; width:.42em; height:.42em; margin-top:-.2em; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); transition:transform .2s ease;}
+.rs-menu[open] summary::after{transform:rotate(-135deg); margin-top:.15em;}
+.rs-menu summary:hover, .rs-menu[open] summary, .rs-menu.here summary{color:var(--white);}
+.rs-menu-list{position:absolute; right:-12px; top:calc(100% + 12px); z-index:60; display:grid; min-width:240px; padding:6px; border:1px solid var(--line); border-radius:12px;
+  background:rgba(19,19,22,.98); box-shadow:0 24px 60px -20px rgba(0,0,0,.9); animation:rsRise .2s var(--ease) both;}
+.rs-top .rs-nav .rs-menu-list a{display:block; padding:.6rem .75rem; border:0; border-radius:8px; color:var(--grey-light); font-size:.88rem;}
+.rs-top .rs-nav .rs-menu-list a:hover{background:var(--surface); color:var(--white);}
+.rs-top .rs-nav .rs-menu-list a[aria-current="page"]{background:var(--surface); color:var(--white); border:0;}
+.rs-menu-list small{display:block; margin-top:1px; color:var(--grey-dim); font-size:.74rem;}
+.rs-acct-dot{display:inline-block; width:7px; height:7px; margin-right:.4em; border-radius:50%; background:var(--line); vertical-align:middle;}
+.rs-acct-dot.on{background:var(--ok); box-shadow:0 0 0 3px rgba(255,255,255,.09);}
+@media (max-width:640px){
+  .rs-menu{align-self:stretch; display:flex; align-items:center;}
+  .rs-menu-list{position:fixed; left:12px; right:12px; top:62px; min-width:0;}
+}
+
+/* no green text on robloxservice.com: the shared forms' success lines (green in assets/site.css for 3iaw.com) are white here */
+.form-status.ok, .copy-btn.done{color:var(--white);}
+
+/* robloxservice.com has no green: the "ok" colour (green in assets/site.css, which 3iaw.com keeps) is a soft white here */
+:root{--ok:#e4e4ea;}

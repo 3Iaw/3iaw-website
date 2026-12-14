@@ -306,16 +306,25 @@ $body = @"
 $pages += @{ Path = '/games'; Priority = '0.8' }
 Save 'games.html' (Page '/games' 'Roblox Games by 3Iaw: Bangali Hood, Bangla Town & More' 'Roblox games by 3Iaw: Bangali Era, Ondhokar, CTG CITY and Bangla Beach Hangout, plus developer work on Bangali Hood, Bangla Town, Mystic Hangout and more.' '/games' $body '' '')
 
-# ---------- Audio Converter: lives on robloxservice.com/roblox-audio-converter/ (body is scripts/audio-page.html, the tool is assets/audio.js) ----------
+# ---------- Audio Converter: lives on robloxservice.com/roblox-audio-converter/ (body is scripts/audio-page.html, the tool is robloxservice/assets/audio.js) ----------
 # It is framed like the other robloxservice.com pages (rs.css header and footer), not like 3iaw.com, and is not in 3iaw.com's sitemap.
 $audioBody = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'audio-page.html'), $utf8)
 $rsUrl = 'https://robloxservice.com/roblox-audio-converter/'
-$rsTitle = 'Roblox Audio Converter: Speed Up, Slow Down, Pitch &amp; Upload | robloxservice.com'
-$rsDesc = 'Free Roblox audio converter: speed up, slow down or change the pitch of a song, add nightcore or slowed effects, trim it, convert it to MP3 and upload it straight to your Roblox account.'
+$rsTitle = 'Convert &amp; Upload Audio to Roblox | robloxservice.com'
+$rsDesc = 'Free Roblox audio converter. Speed up, slow down or pitch shift a song (nightcore, slowed, sped up), trim it, turn it into an MP3 and upload it to your Roblox account.'
 Save 'robloxservice\roblox-audio-converter\index.html' @"
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- made by scripts/build-pages.ps1 from scripts/audio-page.html: edit that file, then rerun the script -->
@@ -364,7 +373,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
      "url": "https://3iaw.com"
     },
     "image": "https://robloxservice.com/og/og-audio.png",
-    "description": "Change the speed and pitch of a song, add sped up, nightcore or slowed effects, trim it, convert it to MP3 and upload it to your Roblox account.",
+    "description": "Speed up, slow down or pitch shift a song, trim it, turn it into an MP3 and upload it to your Roblox account.",
     "featureList": [
      "Speed and pitch control",
      "Sped up, slowed and nightcore effects with the speed slider",
@@ -401,7 +410,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
       "name": "How do I convert audio for Roblox?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Choose an audio file (or paste a YouTube link), pick a preset or set the speed yourself, trim it if you like, and press Convert. You get an MP3 under 20 MB, the size Roblox accepts."
+       "text": "Pick an audio file or paste a YouTube link, choose a preset or set the speed yourself, trim it if you want, and press Convert. You get an MP3 under 20 MB, which is what Roblox accepts."
       }
      },
      {
@@ -409,7 +418,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
       "name": "How do I make a sped up, slowed or nightcore song for Roblox?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Move the speed slider: under 1x slows the song down, over 1x speeds it up, and the pitch moves with it like a record played slower or faster, which is the slowed and nightcore sound. The presets (2.1x to 2.9x) are fast speeds meant to be played back at normal speed in Roblox with PlaybackSpeed."
+       "text": "Use the speed slider. Below 1x slows the song down and above 1x speeds it up, and the pitch goes with it, like a record played slower or faster. That's the slowed and nightcore sound. The presets (2.1x to 2.9x) are different. They're sped way up on purpose, and you play them back at normal speed in Roblox with PlaybackSpeed."
       }
      },
      {
@@ -417,7 +426,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
       "name": "How do I upload audio to Roblox?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Create an Open Cloud API key with the Assets API set to Read and Write, paste it in Roblox Account with your user or group ID, and log in with Discord. Leave Upload to Roblox ticked when you convert, and the audio goes straight to your account for Roblox to review."
+       "text": "Sign in with Google, then make an Open Cloud API key with the Assets API set to Read and Write and add it under Roblox key at the top of the converter with your user or group ID. Keep Upload to Roblox ticked when you convert and the audio goes to your account, where Roblox reviews it."
       }
      },
      {
@@ -425,7 +434,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
       "name": "Is the Roblox Audio Converter free?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Converting and downloading is free. Each Discord account gets 2 free uploads to Roblox; a plan unlocks unlimited uploads."
+       "text": "Converting and downloading is free. Every Google account gets 2 free uploads to Roblox, and a plan gives you unlimited uploads plus every other tool on robloxservice.com."
       }
      },
      {
@@ -433,7 +442,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
       "name": "What PlaybackSpeed should I use in Roblox Studio?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "History shows the PlaybackSpeed for each conversion: 1 divided by the speed you used. Setting it on the Sound plays the song at its normal speed and pitch in your game."
+       "text": "History shows it for each conversion. It's 1 divided by the speed you used. Set that on the Sound and the song plays at its normal speed and pitch in your game."
       }
      },
      {
@@ -441,7 +450,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
       "name": "Is my Open Cloud API key safe?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "The key is kept in your browser and sent to Roblox through robloxservice.com only when you upload or check a status. robloxservice.com never stores it."
+       "text": "With Remember ticked, it's saved encrypted with your Google account, so it comes back when you sign in on another device, and it leaves this browser when you sign out. It's only sent to Roblox, through robloxservice.com, when you upload something or check a status, and it's never logged or used for anything else."
       }
      }
     ]
@@ -456,6 +465,7 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
 <link rel="stylesheet" href="/assets/audio.css">
 </head>
 <body class="rs rs-audio">
@@ -463,9 +473,21 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
   <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
   <div class="rs-nav" role="navigation" aria-label="Main">
     <a class="rs-home" href="/">Home</a>
-    <a href="/roblox-audio-converter/" aria-current="page"><span class="rs-long">Roblox </span>Audio<span class="rs-xs"> Converter</span></a>
-    <a href="/roblox-clothing-previewer/"><span class="rs-long">Roblox </span>Clothing<span class="rs-xs"> Previewer</span></a>
-    <a href="/roblox-game-images/"><span class="rs-long">Roblox </span><span class="rs-xs">Game </span>Images</a>
+    <details class="rs-menu here">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/" aria-current="page">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
     <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
   </div>
 </header>
@@ -474,23 +496,24 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
 $audioBody
 <div class="rs-main">
   <section class="rs-faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">Roblox Audio Converter: questions</h2>
-    <details><summary>How do I convert audio for Roblox?</summary><p>Choose an audio file (or paste a YouTube link), pick a preset or set the speed yourself, trim it if you like, and press Convert. You get an MP3 under 20 MB, the size Roblox accepts.</p></details>
-    <details><summary>How do I make a sped up, slowed or nightcore song for Roblox?</summary><p>Move the speed slider: under 1x slows the song down, over 1x speeds it up, and the pitch moves with it like a record played slower or faster, which is the slowed and nightcore sound. The presets (2.1x to 2.9x) are fast speeds meant to be played back at normal speed in Roblox with PlaybackSpeed.</p></details>
-    <details><summary>How do I upload audio to Roblox?</summary><p>Create an Open Cloud API key with the Assets API set to Read and Write, paste it in Roblox Account with your user or group ID, and log in with Discord. Leave Upload to Roblox ticked when you convert, and the audio goes straight to your account for Roblox to review.</p></details>
-    <details><summary>Is the Roblox Audio Converter free?</summary><p>Converting and downloading is free. Each Discord account gets 2 free uploads to Roblox; a plan unlocks unlimited uploads.</p></details>
-    <details><summary>What PlaybackSpeed should I use in Roblox Studio?</summary><p>History shows the PlaybackSpeed for each conversion: 1 divided by the speed you used. Setting it on the Sound plays the song at its normal speed and pitch in your game.</p></details>
-    <details><summary>Is my Open Cloud API key safe?</summary><p>The key is kept in your browser and sent to Roblox through robloxservice.com only when you upload or check a status. robloxservice.com never stores it.</p></details>
+    <h2 id="faq-h">FAQ</h2>
+    <details><summary>How do I convert audio for Roblox?</summary><p>Pick an audio file or paste a YouTube link, choose a preset or set the speed yourself, trim it if you want, and press Convert. You get an MP3 under 20 MB, which is what Roblox accepts.</p></details>
+    <details><summary>How do I make a sped up, slowed or nightcore song for Roblox?</summary><p>Use the speed slider. Below 1x slows the song down and above 1x speeds it up, and the pitch goes with it, like a record played slower or faster. That's the slowed and nightcore sound. The presets (2.1x to 2.9x) are different. They're sped way up on purpose, and you play them back at normal speed in Roblox with PlaybackSpeed.</p></details>
+    <details><summary>How do I upload audio to Roblox?</summary><p>Sign in with Google, then make an Open Cloud API key with the Assets API set to Read and Write and add it under Roblox key at the top of the converter with your user or group ID. Keep Upload to Roblox ticked when you convert and the audio goes to your account, where Roblox reviews it.</p></details>
+    <details><summary>Is the Roblox Audio Converter free?</summary><p>Converting and downloading is free. Every Google account gets 2 free uploads to Roblox, and a plan gives you unlimited uploads plus every other tool on robloxservice.com.</p></details>
+    <details><summary>What PlaybackSpeed should I use in Roblox Studio?</summary><p>History shows it for each conversion. It's 1 divided by the speed you used. Set that on the Sound and the song plays at its normal speed and pitch in your game.</p></details>
+    <details><summary>Is my Open Cloud API key safe?</summary><p>With Remember ticked, it's saved encrypted with your Google account, so it comes back when you sign in on another device, and it leaves this browser when you sign out. It's only sent to Roblox, through robloxservice.com, when you upload something or check a status, and it's never logged or used for anything else.</p></details>
   </section>
 </div>
 </main>
 
 <footer class="rs-foot">
-  <span>&copy; <span id="year">2026</span> 3Iaw &middot; <a href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com</a></span>
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
   <span>Not affiliated with or endorsed by Roblox Corporation.</span>
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script type="module" src="/assets/audio.js"></script>
+<script src="/rs-nav.js" defer></script>
 </body>
 </html>
 "@

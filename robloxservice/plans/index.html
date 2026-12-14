@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- No AdSense here on purpose: this is the payment page, and ads next to a payment form look untrustworthy. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- robloxservice.com/plans/: the All Tools plans (Weekly, Monthly, 1 Year), every tool and what a plan changes for it,
+     and ordering a plan with bKash / Nagad for the signed-in Google account (plans.js). Prices here must match
+     SALE_PLANS / PLAN_PRICES in worker/index.js, which is what the order is actually priced from.
+     Same header, footer and styles as the other pages (rs.css, rs-tools.css); the plans-only rules are below. -->
+<title>Plans: Every Roblox Tool, No Limits | robloxservice.com</title>
+<meta name="description" content="One plan unlocks every robloxservice.com tool with no limits: Weekly ৳500, Monthly ৳2,000 or 1 Year ৳10,000. Pay with bKash or Nagad, saved to your Google account.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/plans/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/plans/">
+<meta property="og:title" content="Plans: Every Roblox Tool, No Limits | robloxservice.com">
+<meta property="og:description" content="Weekly, Monthly or 1 Year: every tool on robloxservice.com with no limits.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="robloxservice.com: free Roblox tools and services">
+<meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plans: Every Roblox Tool, No Limits | robloxservice.com">
+<meta name="twitter:description" content="Weekly, Monthly or 1 Year: every tool on robloxservice.com with no limits.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "robloxservice.com plans",
+   "url": "https://robloxservice.com/plans/",
+   "description": "One plan unlocks every robloxservice.com tool with no limits.",
+   "isPartOf": { "@type": "WebSite", "name": "robloxservice.com", "url": "https://robloxservice.com/" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "robloxservice.com", "item": "https://robloxservice.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Plans", "item": "https://robloxservice.com/plans/" }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+<style>
+  /* plans page only */
+  .pl-lede{margin:1rem 0 0; max-width:58ch; color:var(--grey-mid); font-size:1.05rem; line-height:1.65; animation:rwFade .9s ease-out .35s both;}
+  .pl-lede b{color:var(--grey-light); font-weight:600;}
+  body.rs .pl-sec{padding:0 0 64px; scroll-margin-top:84px;}
+  body.rs .pl-sec[hidden]{display:none;}
+  .pl-sec > h2{margin:0 0 .35rem; font:700 clamp(1.5rem, 2.4vw, 1.9rem)/1.1 var(--font-display); letter-spacing:-.03em; color:var(--white);}
+  .pl-sec > p{margin:0 0 22px; max-width:62ch; color:var(--grey-mid); font-size:.95rem; line-height:1.6;}
+
+  /* signed-in account, next to the heading */
+  .pl-acct{flex:0 1 420px; align-self:flex-end; display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1rem; min-height:92px; padding:1rem 1.1rem;
+    border-radius:18px; animation:rsRise .6s var(--ease) both;}
+  .pl-who{display:flex; align-items:center; gap:.8rem; flex:1 1 220px; min-width:0;}
+  .pl-who img, .pl-gico{width:44px; height:44px; border-radius:12px; flex:none; object-fit:cover; background:var(--surface);}
+  .pl-gico{display:grid; place-items:center; background:#fff;}
+  .pl-who > div{display:flex; flex-direction:column; gap:.1rem; min-width:0;}
+  .pl-who b{color:var(--white); font:600 1rem/1.25 var(--font-display); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .pl-who span{color:var(--grey-mid); font-size:.8rem; line-height:1.45; overflow:hidden; text-overflow:ellipsis;}
+  .pl-who span.one{white-space:nowrap;}
+  .pl-state{display:flex; flex-direction:column; gap:.1rem; padding:.45rem .8rem; border:1px solid var(--line); border-radius:12px; background:var(--void);}
+  .pl-state .pl-k{font:500 .62rem var(--font-mono); text-transform:uppercase; letter-spacing:.12em; color:var(--grey-dim);}
+  .pl-state b{font:600 .86rem var(--font-body); color:var(--grey-light); white-space:nowrap;}
+  .pl-state.on{border-color:rgba(255,255,255,.21); background:rgba(255,255,255,.036);}
+  .pl-state.on b{color:var(--white);}
+  .pl-acct-actions{display:flex; gap:.5rem; margin-left:auto;}
+  /* Google's sign-in button: white, the G logo, "Sign in with Google" */
+  .pl-gbtn{display:inline-flex; align-items:center; justify-content:center; gap:.65rem; min-height:44px; padding:0 1.1rem 0 .9rem; border:1px solid #dadce0; border-radius:999px;
+    background:#fff; color:#1f1f1f; font:600 .88rem var(--font-body); cursor:pointer; white-space:nowrap; transition:background .15s ease, box-shadow .15s ease;}
+  .pl-gbtn:hover{background:#f6f8fc; box-shadow:0 1px 3px rgba(0,0,0,.25);}
+  .pl-gbtn[disabled]{opacity:.55; cursor:default;}
+  .pl-gbtn svg{width:18px; height:18px; flex:none;}
+
+  /* the three plans */
+  .pl-plans{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; align-items:stretch;}
+  .pl-plan{--glow:255,255,255; position:relative; display:flex; flex-direction:column; gap:.2rem; padding:1.4rem 1.35rem 1.3rem; border-radius:20px; overflow:hidden; isolation:isolate;
+    background:radial-gradient(120% 100% at 0% 0%, rgba(var(--glow), .09), transparent 55%),
+      linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 50%, transparent), var(--panel);
+    border:1px solid var(--line-soft); box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 24px 48px -32px rgba(0,0,0,.9);
+    transition:transform .35s var(--ease), border-color .3s ease, box-shadow .35s var(--ease); animation:rsRise .6s var(--ease) both;}
+  .pl-plan:nth-child(2){animation-delay:70ms;} .pl-plan:nth-child(3){animation-delay:140ms;}
+  .pl-plan::before{content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .3s ease;
+    background:radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--glow), .12), transparent 62%);}
+  .pl-plan:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.15);}
+  .pl-plan:hover::before{opacity:1;}
+  .pl-plan.month{--glow:240,190,120; border-color:rgba(240,190,120,.32);}
+  .pl-plan.year{--glow:255,255,255;}
+  .pl-plan.on{border-color:rgba(var(--glow), .7); box-shadow:0 0 0 1px rgba(var(--glow), .45), 0 24px 48px -28px rgba(var(--glow), .35);}
+  .pl-badge{position:absolute; top:1.1rem; right:1.1rem; padding:.28rem .6rem; border-radius:999px; font:600 .68rem var(--font-body); letter-spacing:.01em;}
+  .pl-plan.month .pl-badge{color:#1a1206; background:linear-gradient(180deg, #f6d29d, #e9b56c);}
+  .pl-plan.year .pl-badge{color:var(--white); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22);}
+  .pl-name{font:500 .7rem var(--font-mono); text-transform:uppercase; letter-spacing:.12em; color:var(--grey-dim);}
+  .pl-price{margin:.55rem 0 0; font:800 clamp(2.1rem, 3.6vw, 2.6rem)/1 var(--font-display); letter-spacing:-.04em; color:var(--white);}
+  .pl-len{color:var(--grey-light); font:600 .95rem var(--font-body);}
+  .pl-eq{min-height:1.3em; color:var(--grey-dim); font-size:.8rem;}
+  .pl-plan ul{display:grid; gap:.5rem; margin:1.1rem 0 1.3rem; padding:1.05rem 0 0; list-style:none; border-top:1px solid var(--line-soft);}
+  .pl-plan li{display:flex; gap:.55rem; color:var(--grey-mid); font-size:.88rem; line-height:1.45;}
+  .pl-plan li::before{content:""; flex:none; width:16px; height:16px; margin-top:.1rem; background:var(--grey-light);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;}
+  .pl-plan .rt-btn{margin-top:auto; width:100%; min-height:44px;}
+  .pl-plan.month .rt-btn{color:#1a1206; background:linear-gradient(180deg, #f6d29d, #e9b56c); border-color:#f6d29d;}
+  .pl-plan.month .rt-btn:hover{filter:brightness(1.06);}
+
+  /* every tool: free vs. with a plan */
+  .pl-tools td:first-child a{color:var(--white); font-weight:600; text-decoration:none;}
+  .pl-tools td:first-child a:hover{text-decoration:underline; text-underline-offset:3px;}
+  .pl-tools td:first-child small{display:block; margin-top:.15rem; color:var(--grey-dim); font-size:.76rem; line-height:1.4;}
+  .pl-tools td{padding:.85rem .9rem;}
+  .pl-tools .free{color:var(--grey-light);}
+  .pl-tools .sub{color:#e9bd7d;}
+  .pl-tools .lim{color:var(--grey-mid);}
+  .pl-tools .yes{color:var(--white); font-weight:600;}
+  .pl-tools .yes::before{content:"\2713"; margin-right:.45rem; color:var(--white);}
+
+  /* ordering */
+  .pl-buy{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:14px; align-items:start;}
+  .pl-buy .rt-card{margin:0; padding:1.4rem;}
+  .pl-step{display:flex; align-items:center; gap:.55rem; margin:1.1rem 0 .55rem; font:500 .72rem var(--font-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--grey-dim);}
+  .pl-step:first-of-type{margin-top:0;}
+  .pl-step i{display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font:600 .68rem var(--font-body); font-style:normal; color:var(--void); background:var(--grey-light);}
+  .pl-seg{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.3rem; padding:.3rem; border:1px solid var(--line); border-radius:12px; background:var(--void);}
+  .pl-seg.two{grid-template-columns:repeat(2, minmax(0,1fr));}
+  .pl-seg button{display:flex; flex-direction:column; align-items:center; gap:.05rem; padding:.55rem .4rem; border:0; border-radius:9px; background:none; color:var(--grey-mid);
+    font:600 .88rem var(--font-body); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .pl-seg button small{font:500 .74rem var(--font-body); color:var(--grey-dim);}
+  .pl-seg button:hover{color:var(--white);}
+  .pl-seg button[aria-checked="true"]{background:var(--surface-2); color:var(--white); box-shadow:0 1px 0 rgba(255,255,255,.06) inset;}
+  .pl-seg button[aria-checked="true"] small{color:var(--grey-light);}
+  .pl-pay{margin:.7rem 0 0; padding:1rem 1.05rem; border:1px solid var(--line-soft); border-radius:12px; background:rgba(255,255,255,.02);}
+  .pl-pay p{margin:0 0 .7rem; color:var(--grey-mid); font-size:.9rem; line-height:1.55;}
+  .pl-pay p b{color:var(--white);}
+  .pl-number{display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.55rem .55rem .55rem .9rem; border:1px dashed var(--line); border-radius:10px; background:var(--void);}
+  .pl-number b{font:600 1.15rem var(--font-mono); letter-spacing:.04em; color:var(--white);}
+  #buyForm .rt-field{margin:0;}
+  #buyForm .pl-notes{margin-top:.9rem;}
+  #buyForm .rt-btn.solid.big{width:100%; margin-top:1.2rem;}
+  .pl-sum dl{display:grid; grid-template-columns:auto 1fr; gap:.55rem 1rem; margin:0 0 1rem; font-size:.9rem;}
+  .pl-sum dt{color:var(--grey-dim);}
+  .pl-sum dd{margin:0; color:var(--grey-light); text-align:right; overflow-wrap:anywhere;}
+  .pl-sum dd.big{font:700 1.3rem var(--font-display); color:var(--white);}
+  .pl-sum .pl-line{grid-column:1 / -1; height:1px; background:var(--line-soft);}
+  .pl-how{display:grid; gap:.75rem; margin:1.2rem 0 0; padding:1.1rem 0 0; list-style:none; border-top:1px solid var(--line-soft); counter-reset:how;}
+  .pl-how li{display:grid; grid-template-columns:24px 1fr; gap:.7rem; color:var(--grey-mid); font-size:.85rem; line-height:1.5; counter-increment:how;}
+  .pl-how li::before{content:counter(how); display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--line); color:var(--grey-light); font:600 .72rem var(--font-body);}
+  .pl-how b{color:var(--grey-light); font-weight:600;}
+
+  /* your orders */
+  .pl-st{display:inline-flex; align-items:center; gap:.4rem; font:500 .8rem var(--font-body); white-space:nowrap;}
+  .pl-st::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor;}
+  .pl-st.wait{color:#f0c98a;}
+  .pl-st.ok{color:var(--white);}
+  .pl-claim{margin-top:14px;}
+  .pl-claim summary{cursor:pointer; color:var(--grey-light); font:600 .92rem var(--font-body);}
+  .pl-claim[open] summary{margin-bottom:.9rem;}
+  .pl-claim .rt-grid2{margin-bottom:.2rem;}
+
+  @media (max-width:900px){
+    .pl-acct{flex-basis:100%;}
+    .pl-plans{grid-template-columns:1fr; max-width:520px;}
+    .pl-buy{grid-template-columns:1fr;}
+    .pl-plan .pl-eq{min-height:0;}
+  }
+  @media (max-width:560px){
+    .pl-acct-actions{margin-left:0; width:100%;}
+    .pl-acct-actions .pl-gbtn{width:100%;}
+    .pl-tools th:nth-child(2), .pl-tools td:nth-child(2){display:none;}
+    .pl-tools td:first-child small{display:block;}
+    .pl-mobile-free{display:block !important;}
+    .pl-claim .rt-grid2{grid-template-columns:1fr;}
+    .pl-orders th:nth-child(4), .pl-orders td:nth-child(4){display:none;}
+  }
+  .pl-mobile-free{display:none; margin-top:.25rem; font-size:.76rem;}
+</style>
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/" aria-current="page">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <!-- heading in the same chrome lettering as the home page's welcome line, and the Google account next to it -->
+  <section class="rs-hello">
+    <div class="rs-hello-text">
+      <h1 class="sr-only">robloxservice.com plans: every tool, no limits</h1>
+      <p class="rs-welcome" aria-hidden="true"><span class="rw"><span>Plans</span></span></p>
+      <p class="pl-lede">One plan unlocks <b>all eight tools</b> with no limits: unlimited uploads, voice lines and game passes, plus the <b>Data Store Editor</b> and <b>Server Control</b>. Pay with bKash or Nagad. Your plan is saved to your <b>Google account</b>, so it's there on every device you sign in on.</p>
+    </div>
+    <div class="rt-card pl-acct" id="acct" aria-live="polite"><div class="pl-who"><span class="pl-gico"></span><div><b>&hellip;</b><span class="one">Checking your account</span></div></div></div>
+  </section>
+
+  <!-- the three plans. Prices: SALE_PLANS / PLAN_PRICES in worker/index.js -->
+  <section class="pl-sec" aria-labelledby="pick-h">
+    <h2 id="pick-h">Pick a plan</h2>
+    <p>Every plan includes every tool. The only difference is how long it lasts, counted from when we confirm your payment.</p>
+    <div class="pl-plans">
+      <article class="pl-plan week" data-plan="week">
+        <span class="pl-name">Weekly Access</span>
+        <b class="pl-price">&#2547;500</b>
+        <span class="pl-len">7 days</span>
+        <span class="pl-eq">About &#2547;71 a day</span>
+        <ul>
+          <li>Every tool unlocked, no limits</li>
+          <li>Data Store Editor and Server Control</li>
+          <li>Unlimited uploads, voice lines and passes</li>
+        </ul>
+        <button type="button" class="rt-btn" data-pick="week">Choose Weekly</button>
+      </article>
+      <article class="pl-plan month" data-plan="month">
+        <span class="pl-badge">Most popular</span>
+        <span class="pl-name">Monthly Access</span>
+        <b class="pl-price">&#2547;2,000</b>
+        <span class="pl-len">30 days</span>
+        <span class="pl-eq">About &#2547;67 a day</span>
+        <ul>
+          <li>Every tool unlocked, no limits</li>
+          <li>Data Store Editor and Server Control</li>
+          <li>Unlimited uploads, voice lines and passes</li>
+        </ul>
+        <button type="button" class="rt-btn" data-pick="month">Choose Monthly</button>
+      </article>
+      <article class="pl-plan year" data-plan="year">
+        <span class="pl-badge">Best value</span>
+        <span class="pl-name">1 Year Access</span>
+        <b class="pl-price">&#2547;10,000</b>
+        <span class="pl-len">365 days</span>
+        <span class="pl-eq">About &#2547;833 a month, less than half of monthly</span>
+        <ul>
+          <li>Every tool unlocked, no limits</li>
+          <li>Data Store Editor and Server Control</li>
+          <li>Unlimited uploads, voice lines and passes</li>
+        </ul>
+        <button type="button" class="rt-btn" data-pick="year">Choose 1 Year</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- every tool on the site, and what a plan changes for it (the same limits as FREE / PLAN_ONLY in worker/index.js) -->
+  <section class="pl-sec" aria-labelledby="tools-h">
+    <h2 id="tools-h">Every tool, with and without a plan</h2>
+    <p>You only sign in with Google to use a tool with your Roblox key, or to buy a plan. Previewing clothing, getting game images and converting audio never need it. A plan takes the limits off every tool.</p>
+    <div class="rt-table-wrap">
+      <table class="rt-table pl-tools">
+        <thead><tr><th scope="col">Tool</th><th scope="col">Free</th><th scope="col">With a plan</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/roblox-clothing-previewer/">Clothing Previewer</a><small>Preview a shirt or pants in 3D and change its colours</small><span class="pl-mobile-free free">Free, no login</span></td><td class="free">Free, no login</td><td class="yes">Free</td></tr>
+          <tr><td><a href="/roblox-game-images/">Game Images</a><small>Download a game's icon and thumbnails</small><span class="pl-mobile-free free">Free, no login</span></td><td class="free">Free, no login</td><td class="yes">Free</td></tr>
+          <tr><td><a href="/roblox-audio-converter/">Audio Converter</a><small>Speed up, slow down and upload audio</small><span class="pl-mobile-free lim">Free: 2 uploads</span></td><td class="lim">2 uploads in total (converting is always free)</td><td class="yes">Unlimited uploads</td></tr>
+          <tr><td><a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a><small>Upload many images and copy their IDs</small><span class="pl-mobile-free lim">Free: 1 bulk upload a week</span></td><td class="lim">1 bulk upload a week</td><td class="yes">Unlimited</td></tr>
+          <tr><td><a href="/roblox-text-to-speech/">Text to Speech</a><small>Turn a line of text into an audio asset</small><span class="pl-mobile-free lim">Free: 2 a day</span></td><td class="lim">2 voice lines a day</td><td class="yes">Unlimited</td></tr>
+          <tr><td><a href="/roblox-game-pass-creator/">Game Pass Creator</a><small>Make game passes and developer products</small><span class="pl-mobile-free lim">Free: 2 a day</span></td><td class="lim">2 passes or products a day</td><td class="yes">Unlimited</td></tr>
+          <tr><td><a href="/roblox-datastore-editor/">Data Store Editor</a><small>View, edit and roll back player data</small><span class="pl-mobile-free sub">Plan only</span></td><td class="sub">Plan only</td><td class="yes">Included</td></tr>
+          <tr><td><a href="/roblox-server-control/">Server Control</a><small>Announce to every server, or restart them</small><span class="pl-mobile-free sub">Plan only</span></td><td class="sub">Plan only</td><td class="yes">Included</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ordering: bKash / Nagad for the signed-in Google account (plans.js -> POST /api/plan-order) -->
+  <section class="pl-sec" id="checkout" aria-labelledby="buy-h">
+    <h2 id="buy-h">Order your plan</h2>
+    <p>Send the money, then tell us the transaction ID. We check every payment by hand, and your plan starts on your Google account as soon as it's confirmed.</p>
+    <div class="pl-buy">
+      <form class="rt-card" id="buyForm" novalidate>
+        <span class="pl-step"><i>1</i>Plan</span>
+        <div class="pl-seg" id="planSeg" role="radiogroup" aria-label="Plan">
+          <button type="button" role="radio" data-v="week" aria-checked="false">Weekly<small>&#2547;500</small></button>
+          <button type="button" role="radio" data-v="month" aria-checked="true">Monthly<small>&#2547;2,000</small></button>
+          <button type="button" role="radio" data-v="year" aria-checked="false">1 Year<small>&#2547;10,000</small></button>
+        </div>
+        <span class="pl-step"><i>2</i>Pay</span>
+        <div class="pl-seg two" id="paySeg" role="radiogroup" aria-label="Pay with">
+          <button type="button" role="radio" data-v="bKash" aria-checked="true">bKash</button>
+          <button type="button" role="radio" data-v="Nagad" aria-checked="false">Nagad</button>
+        </div>
+        <div class="pl-pay">
+          <p>In <b id="payApp">bKash</b>, choose <b>Send Money</b> and send exactly <b id="payAmt">&#2547;2,000</b> to:</p>
+          <div class="pl-number"><b id="payNumber">01978664169</b><button type="button" class="rt-btn small" id="copyNum">Copy</button></div>
+        </div>
+        <span class="pl-step"><i>3</i>Confirm</span>
+        <label class="rt-field"><span>Transaction ID <em id="txnHint">from your bKash receipt</em></span>
+          <input type="text" id="txn" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 9AB3CD7EFG"></label>
+        <label class="rt-field pl-notes"><span>Notes <em>optional</em></span><input type="text" id="notes" maxlength="500" autocomplete="off" placeholder="Anything we should know"></label>
+        <button class="rt-btn solid big" type="submit" id="buyBtn">Place order</button>
+        <p class="rt-msg" id="buyMsg" role="alert"></p>
+      </form>
+      <aside class="rt-card pl-sum" aria-labelledby="sum-h">
+        <h3 id="sum-h">Your order</h3>
+        <dl>
+          <dt>Plan</dt><dd id="sumPlan">Monthly Access</dd>
+          <dt>Length</dt><dd id="sumLen">30 days</dd>
+          <dt>Account</dt><dd id="sumAcct">Sign in with Google</dd>
+          <dt>Pay with</dt><dd id="sumPay">bKash</dd>
+          <span class="pl-line" aria-hidden="true"></span>
+          <dt>Total</dt><dd class="big" id="sumTotal">&#2547;2,000</dd>
+        </dl>
+        <p class="rt-small" id="sumNote">If you already have a plan, the new days are added after it ends.</p>
+        <ol class="pl-how">
+          <li><span><b>Send the money</b> with bKash or Nagad Send Money.</span></li>
+          <li><span><b>Enter the transaction ID</b> and place the order. Each ID can only be used once.</span></li>
+          <li><span><b>We confirm the payment</b>, usually within a few hours. Every tool unlocks on your Google account right away, on every device.</span></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- the signed-in account's orders: waiting or confirmed (GET /api/plan-order) -->
+  <section class="pl-sec" id="orders" aria-labelledby="orders-h" hidden>
+    <h2 id="orders-h">Your orders</h2>
+    <p>Orders on your Google account. This updates by itself when a payment is confirmed.</p>
+    <div class="rt-table-wrap">
+      <table class="rt-table pl-orders">
+        <thead><tr><th scope="col">Order</th><th scope="col">Plan</th><th scope="col">Status</th><th scope="col">Paid with</th><th scope="col" class="num">Placed</th></tr></thead>
+        <tbody id="orderRows"></tbody>
+      </table>
+    </div>
+    <!-- plans bought with the old Discord login move to the Google account (POST /api/plan-claim) -->
+    <details class="rt-card pl-claim" id="claimBox">
+      <summary>Bought a plan with Discord before?</summary>
+      <form id="claimForm" novalidate>
+        <p class="rt-sub">Enter its order ID and the transaction ID you paid with, and what's left of it moves to this Google account.</p>
+        <div class="rt-grid2">
+          <label class="rt-field"><span>Order ID</span><input type="text" id="claimOrder" maxlength="20" autocomplete="off" spellcheck="false" placeholder="3I-XXXXXX"></label>
+          <label class="rt-field"><span>Transaction ID</span><input type="text" id="claimTxn" maxlength="40" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <button type="submit" class="rt-btn" id="claimBtn">Move it to this account</button>
+        <p class="rt-msg" id="claimMsg" role="alert"></p>
+      </form>
+    </details>
+  </section>
+
+  <section class="rs-faq pl-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <details>
+      <summary>When does my plan start?</summary>
+      <p>As soon as we've checked your payment and confirmed it, usually within a few hours. The 7, 30 or 365 days count from then, not from when you ordered, so you never lose time while you wait.</p>
+    </details>
+    <details>
+      <summary>Will I lose my plan if I change phone or clear my browser?</summary>
+      <p>No. Your plan is saved to your Google account, not to your browser. Sign in with the same Google account anywhere and it's there, along with your orders.</p>
+    </details>
+    <details>
+      <summary>Can I buy another plan before mine ends?</summary>
+      <p>Yes. The new days are added after your current plan ends, so nothing is wasted.</p>
+    </details>
+    <details>
+      <summary>Do I still need Roblox keys with a plan?</summary>
+      <p>Yes. A plan removes the limits, but each tool still works with your own Roblox Open Cloud key, which you add at the top of that tool once you're signed in. Remembered keys are saved, encrypted, with your Google account.</p>
+    </details>
+    <details>
+      <summary>My order hasn't been confirmed. What do I do?</summary>
+      <p>Check that you sent the right amount to the right number and that the transaction ID matches your receipt. If it's been more than a day, <a href="/contact/?topic=plan">contact us</a> with your order ID.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+<script type="module" src="/plans/plans.js"></script>
+</body>
+</html>

@@ -28,6 +28,7 @@
   .r b{color:var(--white);}
   .meta{font-size:.82rem; color:var(--grey-dim); overflow-wrap:anywhere;}
   .meta.unlocked{color:var(--ok);}
+  .meta.warn{color:#f0a35e;}
   .text{margin:.35rem 0 0; color:var(--grey-light); white-space:pre-line; overflow-wrap:anywhere;}
   .tag{display:inline-block; font-size:.75rem; font-weight:600; border-radius:999px; padding:.05rem .5rem; margin-left:.4rem; border:1px solid var(--line); color:var(--grey-mid);}
   .tag.paid{color:var(--ok); border-color:rgba(127,209,164,.45);}
@@ -131,9 +132,13 @@
         body.appendChild(title);
         body.appendChild(el('div', 'meta', (o.price || '') + ' · ' + (o.payment || '') + (robux ? ' · Check the game pass sale on Roblox' : ' · Transaction ID: ' + (o.transactionId || '(none)'))));
         if (o.ugc) body.appendChild(el('div', 'meta', 'UGC: ' + o.ugc));
-        // Audio Converter plans: which Discord account it's for, and (once confirmed) until when it's unlocked
-        if (o.discordId) body.appendChild(el('div', 'meta', 'Discord: ' + (o.discordName || '') + ' (' + o.username + ', ID ' + o.discordId + ')'));
-        if (o.unlock && o.unlock.until) body.appendChild(el('div', 'meta unlocked', 'Unlimited uploads until ' + new Date(o.unlock.until).toLocaleDateString()));
+        // plans (robloxservice.com/plans/): which Google account it's for, and (once confirmed) until when every tool is unlocked.
+        // Older Audio Converter plans were tied to a Discord account until the buyer moved them to Google.
+        if (o.googleSub) body.appendChild(el('div', 'meta', 'Google: ' + (o.googleName || '') + ' <' + (o.googleEmail || '') + '>' + (o.claimedAt ? ' (moved from Discord)' : '')));
+        else if (o.discordId) body.appendChild(el('div', 'meta', 'Discord (old login): ' + (o.discordName || '') + ' (' + o.username + ', ID ' + o.discordId + ')'));
+        if (o.unlock && o.unlock.until) body.appendChild(el('div', 'meta unlocked', 'Every tool unlocked until ' + new Date(o.unlock.until).toLocaleDateString()));
+        // the same bKash / Nagad transaction ID on another order: only one of them can be a real payment
+        if (o.sameTxn) body.appendChild(el('div', 'meta warn', 'This transaction ID is on more than one order. Check it before confirming.'));
         body.appendChild(el('div', 'meta', (o.username || '') + ' · ' + (o.email || '') + ' · ' + new Date(o.date).toLocaleString()));
         if (o.notes) body.appendChild(el('p', 'text', o.notes));
         row.appendChild(body);
@@ -146,7 +151,7 @@
           call('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: o.orderId, paid: !o.paid }) })
             .then(function(d){
               loadOrders();
-              // plan orders: say what happened to the Discord account, after the list has reloaded
+              // plan orders: say what happened to the account, after the list has reloaded
               const note = d.warning || (d.unlock ? (d.paid ? 'Unlocked until ' + new Date(d.unlock.until).toLocaleDateString() : 'Plan days taken back') : '');
               if (note) setTimeout(function(){ setStatus('ordersStatus', note, d.warning ? 'err' : 'ok'); }, 900);
             })

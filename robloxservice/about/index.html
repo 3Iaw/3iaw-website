@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- robloxservice.com/about/: who runs the site, what the tools are, how Roblox keys are handled, and common questions.
+     Same header, footer and styles as the home page (rs.css, rs-tools.css); the few about-only rules are below. -->
+<title>About – robloxservice.com</title>
+<meta name="description" content="robloxservice.com is a set of free tools for Roblox creators, made and run by 3Iaw. Learn what the tools do, how your Roblox keys are handled and how plans work.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/about/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/about/">
+<meta property="og:title" content="About – robloxservice.com">
+<meta property="og:description" content="Free tools for Roblox creators, made and run by 3Iaw.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="robloxservice.com: free Roblox tools and services">
+<meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About – robloxservice.com">
+<meta name="twitter:description" content="Free tools for Roblox creators, made and run by 3Iaw.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "AboutPage",
+   "name": "About robloxservice.com",
+   "url": "https://robloxservice.com/about/",
+   "isPartOf": { "@type": "WebSite", "name": "robloxservice.com", "url": "https://robloxservice.com/" },
+   "about": { "@type": "Organization", "name": "robloxservice.com", "url": "https://robloxservice.com/", "logo": "https://robloxservice.com/brand/logo-1024.png" },
+   "author": { "@type": "Person", "name": "3Iaw", "url": "https://3iaw.com" }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    { "@type": "Question", "name": "Is robloxservice.com made by Roblox?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. robloxservice.com is made and run by 3Iaw. It isn't affiliated with or endorsed by Roblox Corporation. The tools use Roblox's public Open Cloud API with keys you make yourself." } },
+    { "@type": "Question", "name": "Do you store my Roblox API key?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you tick Remember: it's saved encrypted with your Google account so it comes back on any device you sign in on, and it leaves the browser when you sign out. Keys are only sent to Roblox, through our server, when a tool needs them, and never logged or used for anything else." } },
+    { "@type": "Question", "name": "Why does the key need 0.0.0.0/0 as an accepted IP address?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The requests to Roblox come from robloxservice.com's server, not your PC, so Roblox has to accept them from any address." } },
+    { "@type": "Question", "name": "Is it free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Clothing Previewer, Game Images and converting audio are free with no login. You only sign in with Google to use a tool with your Roblox key, or to buy a plan. Those tools have a free allowance, and a plan takes the limits off all of them." } }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+<style>
+  /* about page only */
+  .ab-lede{margin:1rem 0 0; max-width:60ch; color:var(--grey-mid); font-size:1.05rem; line-height:1.65; animation:rwFade .9s ease-out .35s both;}
+  .ab-lede b{color:var(--grey-light); font-weight:600;}
+  body.rs .ab-sec{padding:0 0 72px;}
+  .ab-sec > h2{margin:0 0 .35rem; font:700 clamp(1.6rem, 2.6vw, 2.1rem)/1.1 var(--font-display); letter-spacing:-.03em; color:var(--white);}
+  .ab-sec > p{margin:0 0 22px; max-width:60ch; color:var(--grey-mid); font-size:.95rem; line-height:1.6;}
+  .ab-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
+  .ab-grid .rs-tcard{grid-column:auto; min-height:0;}
+  .ab-grid .rs-tcard-top{margin-bottom:.2rem;}
+  .ab-steps{counter-reset:ab;}
+  .ab-steps .rs-tcard{grid-column:auto; min-height:0;}
+  .ab-tools{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 32px; margin:0; padding:0; list-style:none;}
+  .ab-tools li{border-top:1px solid var(--line-soft);}
+  .ab-tools li:nth-last-child(-n+2){border-bottom:1px solid var(--line-soft);}
+  .ab-tools a{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:15px 0; color:inherit; text-decoration:none;}
+  .ab-tools b{font:600 .98rem var(--font-body); color:var(--white);}
+  .ab-tools span{font:500 .74rem var(--font-mono); color:var(--grey-dim); white-space:nowrap;}
+  .ab-tools span.free{color:var(--grey-light);}
+  .ab-tools span.sub{color:#e9bd7d;}
+  .ab-tools a:hover b{text-decoration:underline; text-underline-offset:3px;}
+  body.rs .ab-faq{padding:0 0 72px;}
+  .ab-cta{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; margin:0 0 96px; padding:26px 28px;}
+  .ab-cta b{display:block; font:600 1.25rem var(--font-display); letter-spacing:-.02em; color:var(--white);}
+  .ab-cta span{color:var(--grey-mid); font-size:.92rem;}
+  .ab-cta .rt-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  @media (max-width:900px){
+    .ab-grid{grid-template-columns:1fr;}
+    .ab-tools{grid-template-columns:1fr;}
+    .ab-tools li:nth-last-child(2){border-bottom:0;}
+  }
+</style>
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <!-- heading in the same chrome lettering as the home page's welcome line -->
+  <section class="rs-hello">
+    <div class="rs-hello-text">
+      <h1 class="sr-only">About robloxservice.com</h1>
+      <p class="rs-welcome" aria-hidden="true"><span class="rw"><span>About</span></span></p>
+      <p class="ab-lede"><b>robloxservice.com</b> is a set of free tools for Roblox creators, made and run by <b>3Iaw</b>. They take care of the slow, repetitive jobs (uploading assets, making game passes, fixing player data, restarting servers) so you can get back to building your game.</p>
+    </div>
+  </section>
+
+  <!-- three things the site stands for -->
+  <section class="ab-sec" aria-labelledby="what-h">
+    <h2 id="what-h">What it is</h2>
+    <p>Eight tools in one place, each doing one job well.</p>
+    <div class="ab-grid">
+      <div class="rs-tcard" style="--i:0">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></span></span>
+        <b>Built for creators</b>
+        <span class="rs-tcard-txt">Made by someone who builds Roblox games, for the jobs that come up while making one: audio, images, clothing, game passes, player data and servers.</span>
+      </div>
+      <div class="rs-tcard" style="--i:1">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></span></span>
+        <b>Your keys are encrypted</b>
+        <span class="rs-tcard-txt">Each tool uses its own Roblox key with only the permissions it needs. Keys you choose to remember are saved encrypted with your Google account and never logged.</span>
+      </div>
+      <div class="rs-tcard" style="--i:2">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"/><rect x="2.5" y="7" width="19" height="5" rx="1"/><path d="M12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c2.5 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-2.5 0-4 5-4 5z"/></svg></span></span>
+        <b>Free to start</b>
+        <span class="rs-tcard-txt">Previewing clothing, game images and converting audio need no login. The tools that use your Roblox key have a free allowance, and a plan takes the limits off.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works, in three steps -->
+  <section class="ab-sec" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p>Set up once, then every tool is ready when you need it.</p>
+    <div class="ab-grid ab-steps">
+      <div class="rs-tcard" style="--i:3">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M47.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h13.2c-.6 3-2.3 5.5-4.8 7.2v6h7.7c4.5-4.2 7.4-10.3 7.4-17.7z" opacity=".9"/><path fill="currentColor" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9H2.6v6.2C6.5 42.6 14.6 48 24 48z" opacity=".7"/><path fill="currentColor" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.1.8-4.6v-6.2H2.6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z" opacity=".5"/><path fill="currentColor" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2c1.9-5.7 7.2-9.9 13.5-9.9z"/></svg></span><span class="rs-n">01</span></span>
+        <b>Sign in with Google</b>
+        <span class="rs-tcard-txt">Your Google account is your account here. The tools that work with your Roblox account need it, and your plan is saved to it. No new password to make.</span>
+      </div>
+      <div class="rs-tcard" style="--i:4">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 2.5l15.3 3.7-3.7 15.3L2.5 17.8 6.2 2.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="10" width="4" height="4" transform="rotate(14 12 12)" fill="currentColor"/></svg></span><span class="rs-n">02</span></span>
+        <b>Add a Roblox key</b>
+        <span class="rs-tcard-txt">Make an Open Cloud API key in Creator Hub for each tool you want to use, for your own account or a group, and paste it in at the top of that tool.</span>
+      </div>
+      <div class="rs-tcard" style="--i:5">
+        <span class="rs-tcard-top"><span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="rs-n">03</span></span>
+        <b>Use the tools</b>
+        <span class="rs-tcard-txt">Upload, create and edit straight to Roblox from your browser. What you make goes to your account or group, just like doing it in Creator Hub.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- the tools, as a plain list with what each one costs -->
+  <section class="ab-sec" aria-labelledby="tools-h">
+    <h2 id="tools-h">The tools</h2>
+    <p>Every tool, and what you get without a plan.</p>
+    <ul class="ab-tools">
+      <li><a href="/roblox-clothing-previewer/"><b>Roblox Clothing Previewer</b><span class="free">Free, no login</span></a></li>
+      <li><a href="/roblox-game-images/"><b>Roblox Game Images</b><span class="free">Free, no login</span></a></li>
+      <li><a href="/roblox-audio-converter/"><b>Roblox Audio Converter</b><span>2 free uploads</span></a></li>
+      <li><a href="/roblox-bulk-image-uploader/"><b>Roblox Bulk Image Uploader</b><span>1 free bulk upload a week</span></a></li>
+      <li><a href="/roblox-text-to-speech/"><b>Roblox Text to Speech</b><span>2 free voice lines a day</span></a></li>
+      <li><a href="/roblox-game-pass-creator/"><b>Roblox Game Pass Creator</b><span>2 free a day</span></a></li>
+      <li><a href="/roblox-datastore-editor/"><b>Roblox Data Store Editor</b><span class="sub">Subscribers only</span></a></li>
+      <li><a href="/roblox-server-control/"><b>Roblox Server Control</b><span class="sub">Subscribers only</span></a></li>
+    </ul>
+  </section>
+
+  <!-- who runs it -->
+  <section class="ab-sec" aria-labelledby="who-h">
+    <h2 id="who-h">Who runs it</h2>
+    <p>robloxservice.com is made and run by 3Iaw, a Roblox developer who also makes games, ready-made systems and UGC.</p>
+    <div class="rs-tgrid">
+      <a class="rs-tcard wide" href="https://3iaw.com" target="_blank" rel="noopener" style="--i:6">
+        <span class="rs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></span>
+        <span class="rs-wide-txt"><b>3iaw.com</b><span class="rs-tcard-txt">Games, ready-made systems and UGC from 3Iaw. Questions, orders and messages go through here too.</span></span>
+        <span class="rs-go" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- common questions (same style as the tool pages' FAQ) -->
+  <section class="rs-faq ab-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <details>
+      <summary>Is robloxservice.com made by Roblox?</summary>
+      <p>No. robloxservice.com is made and run by 3Iaw. It isn't affiliated with or endorsed by Roblox Corporation. The tools use Roblox's public Open Cloud API with keys you make yourself in Creator Hub.</p>
+    </details>
+    <details>
+      <summary>Do you store my Roblox API key?</summary>
+      <p>Yes, if you tick Remember: it's saved encrypted with your Google account so it comes back on any device you sign in on, and it leaves the browser when you sign out. Keys are only sent to Roblox, through our server, when a tool needs them, and never logged or used for anything else. Untick Remember to keep a key only until you close the tab.</p>
+    </details>
+    <details>
+      <summary>Why does each tool need its own key?</summary>
+      <p>So every key has only the permissions that one tool needs. A key made for the Bulk Image Uploader can only work with assets, so it can't be used to touch your game's saved data or servers.</p>
+    </details>
+    <details>
+      <summary>Why do I have to add 0.0.0.0/0 to the key's accepted IP addresses?</summary>
+      <p>The requests to Roblox come from robloxservice.com's server, not your PC, so Roblox has to accept them from any address. The key's limited permissions are what keep it safe.</p>
+    </details>
+    <details>
+      <summary>Is it free?</summary>
+      <p>The Clothing Previewer, Game Images and converting audio are free with no login. You only sign in with Google to use a tool with your Roblox key, or to buy a plan. Those tools have a free allowance, listed above, and a plan takes the limits off all of them and unlocks the Data Store Editor and Server Control.</p>
+    </details>
+    <details>
+      <summary>Can I use it for a group's games?</summary>
+      <p>Yes. Make the key from the group's page in Creator Hub and pick Group when you add it. You need permission to upload or edit games in that group.</p>
+    </details>
+    <details>
+      <summary>How do I get in touch?</summary>
+      <p>Through <a href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com</a>.</p>
+    </details>
+  </section>
+
+  <div class="rt-card ab-cta">
+    <div><b>Ready to build?</b><span>Open a tool. The ones that use a Roblox key ask you to sign in and add it right there.</span></div>
+    <div class="rt-actions">
+      <a class="rt-btn" href="/plans/">See the plans</a>
+      <a class="rt-btn solid" href="/#tools">See the tools</a>
+    </div>
+  </div>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/" aria-current="page">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+</body>
+</html>

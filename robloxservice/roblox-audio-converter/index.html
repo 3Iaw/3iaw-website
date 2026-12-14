@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- made by scripts/build-pages.ps1 from scripts/audio-page.html: edit that file, then rerun the script -->
-<title>Roblox Audio Converter: Speed Up, Slow Down, Pitch &amp; Upload | robloxservice.com</title>
-<meta name="description" content="Free Roblox audio converter: speed up, slow down or change the pitch of a song, add nightcore or slowed effects, trim it, convert it to MP3 and upload it straight to your Roblox account.">
+<title>Convert &amp; Upload Audio to Roblox | robloxservice.com</title>
+<meta name="description" content="Free Roblox audio converter. Speed up, slow down or pitch shift a song (nightcore, slowed, sped up), trim it, turn it into an MP3 and upload it to your Roblox account.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/roblox-audio-converter/">
@@ -18,15 +27,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/roblox-audio-converter/">
-<meta property="og:title" content="Roblox Audio Converter: Speed Up, Slow Down, Pitch &amp; Upload | robloxservice.com">
-<meta property="og:description" content="Free Roblox audio converter: speed up, slow down or change the pitch of a song, add nightcore or slowed effects, trim it, convert it to MP3 and upload it straight to your Roblox account.">
+<meta property="og:title" content="Convert &amp; Upload Audio to Roblox | robloxservice.com">
+<meta property="og:description" content="Free Roblox audio converter. Speed up, slow down or pitch shift a song (nightcore, slowed, sped up), trim it, turn it into an MP3 and upload it to your Roblox account.">
 <meta property="og:image" content="https://robloxservice.com/og/og-audio.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Roblox Audio Converter: speed, pitch and upload">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roblox Audio Converter: Speed Up, Slow Down, Pitch &amp; Upload | robloxservice.com">
-<meta name="twitter:description" content="Free Roblox audio converter: speed up, slow down or change the pitch of a song, add nightcore or slowed effects, trim it, convert it to MP3 and upload it straight to your Roblox account.">
+<meta name="twitter:title" content="Convert &amp; Upload Audio to Roblox | robloxservice.com">
+<meta name="twitter:description" content="Free Roblox audio converter. Speed up, slow down or pitch shift a song (nightcore, slowed, sped up), trim it, turn it into an MP3 and upload it to your Roblox account.">
 <meta name="twitter:image" content="https://robloxservice.com/og/og-audio.png">
 <script type="application/ld+json">
  {
@@ -49,7 +58,7 @@
      "url": "https://3iaw.com"
     },
     "image": "https://robloxservice.com/og/og-audio.png",
-    "description": "Change the speed and pitch of a song, add sped up, nightcore or slowed effects, trim it, convert it to MP3 and upload it to your Roblox account.",
+    "description": "Speed up, slow down or pitch shift a song, trim it, turn it into an MP3 and upload it to your Roblox account.",
     "featureList": [
      "Speed and pitch control",
      "Sped up, slowed and nightcore effects with the speed slider",
@@ -86,7 +95,7 @@
       "name": "How do I convert audio for Roblox?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Choose an audio file (or paste a YouTube link), pick a preset or set the speed yourself, trim it if you like, and press Convert. You get an MP3 under 20 MB, the size Roblox accepts."
+       "text": "Pick an audio file or paste a YouTube link, choose a preset or set the speed yourself, trim it if you want, and press Convert. You get an MP3 under 20 MB, which is what Roblox accepts."
       }
      },
      {
@@ -94,7 +103,7 @@
       "name": "How do I make a sped up, slowed or nightcore song for Roblox?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Move the speed slider: under 1x slows the song down, over 1x speeds it up, and the pitch moves with it like a record played slower or faster, which is the slowed and nightcore sound. The presets (2.1x to 2.9x) are fast speeds meant to be played back at normal speed in Roblox with PlaybackSpeed."
+       "text": "Use the speed slider. Below 1x slows the song down and above 1x speeds it up, and the pitch goes with it, like a record played slower or faster. That's the slowed and nightcore sound. The presets (2.1x to 2.9x) are different. They're sped way up on purpose, and you play them back at normal speed in Roblox with PlaybackSpeed."
       }
      },
      {
@@ -102,7 +111,7 @@
       "name": "How do I upload audio to Roblox?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Create an Open Cloud API key with the Assets API set to Read and Write, paste it in Roblox Account with your user or group ID, and log in with Discord. Leave Upload to Roblox ticked when you convert, and the audio goes straight to your account for Roblox to review."
+       "text": "Sign in with Google, then make an Open Cloud API key with the Assets API set to Read and Write and add it under Roblox key at the top of the converter with your user or group ID. Keep Upload to Roblox ticked when you convert and the audio goes to your account, where Roblox reviews it."
       }
      },
      {
@@ -110,7 +119,7 @@
       "name": "Is the Roblox Audio Converter free?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Converting and downloading is free. Each Discord account gets 2 free uploads to Roblox; a plan unlocks unlimited uploads."
+       "text": "Converting and downloading is free. Every Google account gets 2 free uploads to Roblox, and a plan gives you unlimited uploads plus every other tool on robloxservice.com."
       }
      },
      {
@@ -118,7 +127,7 @@
       "name": "What PlaybackSpeed should I use in Roblox Studio?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "History shows the PlaybackSpeed for each conversion: 1 divided by the speed you used. Setting it on the Sound plays the song at its normal speed and pitch in your game."
+       "text": "History shows it for each conversion. It's 1 divided by the speed you used. Set that on the Sound and the song plays at its normal speed and pitch in your game."
       }
      },
      {
@@ -126,7 +135,7 @@
       "name": "Is my Open Cloud API key safe?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "The key is kept in your browser and sent to Roblox through robloxservice.com only when you upload or check a status. robloxservice.com never stores it."
+       "text": "With Remember ticked, it's saved encrypted with your Google account, so it comes back when you sign in on another device, and it leaves this browser when you sign out. It's only sent to Roblox, through robloxservice.com, when you upload something or check a status, and it's never logged or used for anything else."
       }
      }
     ]
@@ -141,6 +150,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
 <link rel="stylesheet" href="/assets/audio.css">
 </head>
 <body class="rs rs-audio">
@@ -148,9 +158,21 @@
   <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
   <div class="rs-nav" role="navigation" aria-label="Main">
     <a class="rs-home" href="/">Home</a>
-    <a href="/roblox-audio-converter/" aria-current="page"><span class="rs-long">Roblox </span>Audio<span class="rs-xs"> Converter</span></a>
-    <a href="/roblox-clothing-previewer/"><span class="rs-long">Roblox </span>Clothing<span class="rs-xs"> Previewer</span></a>
-    <a href="/roblox-game-images/"><span class="rs-long">Roblox </span><span class="rs-xs">Game </span>Images</a>
+    <details class="rs-menu here">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/" aria-current="page">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
     <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
   </div>
 </header>
@@ -160,7 +182,7 @@
      The converter runs in the visitor's browser (assets/audio.js); Roblox calls go through the Worker (/api/roblox/*).
      Console layout: a sidebar picks one panel (Convert Audio, History, Tutorial, Roblox Account with the plan);
      the welcome line and the four account cards sit above every panel.
-     History also has an in-game playback card (#playback) with the Roblox PlaybackSpeed for each preset;
+     Convert Audio also has an in-game playback card (#playback, under the form) with the Roblox PlaybackSpeed for each preset;
      its small style and script blocks are at the bottom of this file.
      The Source step can also take a YouTube link (#srcPick / #ytBox): the Worker fetches the audio at
      POST /api/youtube and the script at the bottom puts it into #fileIn like a normal file. -->
@@ -183,52 +205,17 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5L10 9.5z" fill="currentColor"/></svg>
         <span class="ac-lbl">Tutorial</span>
       </button>
-      <button type="button" role="tab" id="tab-account" aria-controls="panel-account" aria-selected="false" tabindex="-1" data-panel="account">
-        <span class="ac-num">04</span>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="ac-lbl">Roblox Account</span> <span class="ac-dot" id="navDot"></span>
-      </button>
-    </div>
-    <!-- Discord login: who is logged in and how many free uploads are left -->
-    <div class="ac-me" id="me">
-      <button type="button" class="ac-discord" id="loginBtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1.1a15.6 15.6 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.4 1.3 13.4 1.6 17.3a17.2 17.2 0 0 0 5.3 2.7l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a12.2 12.2 0 0 0 10.6 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.1 17.1 0 0 0 5.3-2.7c.4-4.5-.7-8.5-2.9-12zM8.7 14.9c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Log in with Discord</button>
     </div>
   </aside>
 
   <div class="ac-main">
-    <!-- welcome + account cards, shown above every panel -->
+    <!-- title, then the Google, Roblox key and Plan cards above every panel -->
     <div class="ac-hello">
       <h1 class="ac-h1">Roblox Audio Converter</h1>
-      <p class="ac-welcome">Welcome<span id="helloName"></span><i>.</i></p>
-      <p class="ac-sub">Convert audio and upload it to your Roblox account. Everything is processed in your own browser.</p>
+      <p class="ac-sub">Convert audio and upload it to your Roblox account. The converting all happens in your browser.</p>
     </div>
-    <div class="ac-tiles" id="tiles">
-      <div class="ac-tile" style="--d:0">
-        <span class="ac-tile-k">Discord account</span>
-        <b class="ac-tile-v" id="tDiscord">Not linked</b>
-        <span class="ac-pill" id="tDiscordPill">Log in</span>
-        <span class="ac-tile-ico discord"><img id="tDiscordAv" alt="" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1.1a15.6 15.6 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.4 1.3 13.4 1.6 17.3a17.2 17.2 0 0 0 5.3 2.7l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a12.2 12.2 0 0 0 10.6 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.1 17.1 0 0 0 5.3-2.7c.4-4.5-.7-8.5-2.9-12z"/></svg></span>
-      </div>
-      <div class="ac-tile" style="--d:1">
-        <span class="ac-tile-k">Roblox account</span>
-        <b class="ac-tile-v" id="tRoblox">Not connected</b>
-        <span class="ac-pill" id="tRobloxPill">Connect</span>
-        <span class="ac-tile-ico"><img id="tRobloxAv" alt="" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 2.5l15.3 3.7-3.7 15.3L2.5 17.8 6.2 2.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="10" width="4" height="4" transform="rotate(14 12 12)" fill="currentColor"/></svg></span>
-      </div>
-      <div class="ac-tile" style="--d:2">
-        <span class="ac-tile-k">Total conversions</span>
-        <b class="ac-tile-v big" id="tTotal">0</b>
-        <span class="ac-tile-s" id="tMonth">0 this month</span>
-        <span class="ac-tile-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-      <div class="ac-tile plan" style="--d:3">
-        <span class="ac-tile-k">Current plan</span>
-        <b class="ac-tile-v big" id="tPlan">Free</b>
-        <span class="ac-tile-s" id="tPlanSub">2 free uploads</span>
-        <button type="button" class="ac-upgrade" id="tUpgrade"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Upgrade plan</button>
-        <span class="ac-tile-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-      </div>
-    </div>
+    <!-- the Google, Roblox key and Plan cards, and this tool's key form under them (/rs-kit.js accountBar, like the other tools) -->
+    <div id="bar"></div>
 
     <div class="ac-panels" id="panels">
     <!-- 01 convert -->
@@ -240,7 +227,7 @@
         <div class="ac-card-head ac-term-head">
           <span class="ac-lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="ac-term-name">robloxservice &mdash; convert</span>
-          <button type="button" class="ac-link" id="openSettings"><span class="ac-dot" id="connDot"></span><span id="connText">Connect Roblox</span></button>
+          <a class="ac-link" id="openSettings" href="#key"><span class="ac-dot" id="connDot"></span><span id="connText">Connect Roblox</span></a>
           <span class="ac-plan-pill" id="cPlan">Free</span>
         </div>
 
@@ -275,7 +262,7 @@
           <span>or click to choose one &middot; MP3, WAV, OGG, M4A, FLAC or a video file</span>
         </div>
         <input type="file" id="fileIn" accept="audio/*,video/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.mp4,.webm" hidden>
-        <p class="ac-rights">You can upload an MP3 file from your device or convert audio using a YouTube link.</p>
+        <p class="ac-rights">Use an MP3 from your device or grab the audio from a YouTube link.</p>
 
         <!-- crop: shown once a file (or YouTube audio) is chosen; assets/audio.js draws the waveform and converts only the selected part -->
         <div class="ac-crop" id="cropBox" hidden>
@@ -333,26 +320,6 @@
         <button class="btn btn-solid ac-go" type="submit" id="goBtn">Convert &amp; upload</button>
         <p class="form-status err" id="formErr" role="alert"></p>
       </form>
-    </div>
-
-    <!-- 02 history -->
-    <div class="ac-panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
-      <span class="ac-crumb">// 02 &mdash; History</span>
-      <h2 class="ac-title">Conversion History</h2>
-      <p class="ac-sub">Track all your audio conversions and uploads. Statuses refresh on their own.</p>
-      <div class="ac-card">
-        <div class="ac-card-head ac-term-head">
-          <span class="ac-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="ac-term-name">robloxservice &mdash; history</span>
-          <div class="ac-filter" id="filter">
-            <button type="button" class="on" data-f="all">All</button><button type="button" data-f="Approved">Approved</button>
-            <button type="button" data-f="Reviewing">Reviewing</button><button type="button" data-f="failed">Failed</button>
-          </div>
-        </div>
-        <div id="jobs"></div>
-        <p class="ac-note">This list is saved in this browser only. Converted files stay until you close or reload the page, so download them if you want to keep them.</p>
-        <p class="ac-note">Used the converter on 3iaw.com before? <a href="https://3iaw.com/roblox-audio-converter?bring=1">Bring that history here</a>.</p>
-      </div>
 
       <!-- in-game playback: recommended Sound.PlaybackSpeed per preset (1 / preset speed).
            Hidden until a conversion shows up in #jobs; the script at the bottom of this file runs it. -->
@@ -364,7 +331,7 @@
         </div>
         <div class="ac-play-body">
           <p class="ac-play-last" id="playLast">Your latest conversion: <b>Default &middot; 2.3x</b> &rarr; set PlaybackSpeed to <b>0.43</b></p>
-          <p class="ac-small">The converter speeds the audio up. In Roblox Studio, set the Sound's <code>PlaybackSpeed</code> to the value for the preset you used so it plays back at normal speed in game.</p>
+          <p class="ac-small">The converter speeds the audio up, so in Roblox Studio set the Sound's <code>PlaybackSpeed</code> to the number for the preset you used. Then it plays at normal speed in game.</p>
 
           <div class="ac-play-table" role="table" aria-label="Recommended PlaybackSpeed for each preset">
             <div class="ac-play-row head" role="row">
@@ -400,105 +367,23 @@ sound:Play()</code></pre>
       </div>
     </div>
 
-    <!-- 04 roblox account + plan -->
-    <div class="ac-panel" role="tabpanel" id="panel-account" aria-labelledby="tab-account" hidden>
-      <span class="ac-crumb">// 04 &mdash; Roblox Account</span>
-      <h2 class="ac-title">Accounts &amp; Plan</h2>
-      <p class="ac-sub">Link your creator account and manage your plan.</p>
-
-      <!-- who is logged in, linked accounts, plan and totals -->
-      <div class="ac-profile" id="profileCard">
-        <div class="ac-prof-top">
-          <div class="ac-prof-av"><img id="pAvatar" alt="" hidden><span id="pInitial">?</span></div>
-          <div class="ac-prof-id">
-            <b id="pName">Not logged in</b>
-            <div class="ac-chip-row">
-              <span class="ac-chip" id="pDiscord">Discord Account <em>not linked</em></span>
-              <span class="ac-chip" id="pRoblox">Roblox Account <em>not linked</em></span>
-            </div>
-            <button type="button" class="ac-discord small" id="planLogin">Log in with Discord</button>
+    <!-- 02 history -->
+    <div class="ac-panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
+      <span class="ac-crumb">// 02 &mdash; History</span>
+      <h2 class="ac-title">Conversion History</h2>
+      <p class="ac-sub">Everything you've converted and uploaded. Statuses update by themselves.</p>
+      <div class="ac-card">
+        <div class="ac-card-head ac-term-head">
+          <span class="ac-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ac-term-name">robloxservice &mdash; history</span>
+          <div class="ac-filter" id="filter">
+            <button type="button" class="on" data-f="all">All</button><button type="button" data-f="Approved">Approved</button>
+            <button type="button" data-f="Reviewing">Reviewing</button><button type="button" data-f="failed">Failed</button>
           </div>
         </div>
-        <div class="ac-prof-stats">
-          <div><span>Total conversions</span><b id="pTotal">0</b></div>
-          <div><span>This month</span><b id="pMonth">0</b></div>
-          <div><span>Uploaded to Roblox</span><b id="pUploaded">0</b></div>
-        </div>
-      </div>
-
-      <div id="settings">
-        <form class="ac-card ac-term" id="settingsForm">
-          <div class="ac-card-head ac-term-head">
-            <span class="ac-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="ac-term-name">robloxservice &mdash; roblox account</span>
-            <a class="ac-term-link" href="https://create.roblox.com/dashboard/credentials" target="_blank" rel="noopener">Create API key on Roblox Creator Hub <span aria-hidden="true">&#8599;</span></a>
-          </div>
-          <div class="ac-dialog-body">
-            <div class="ac-acct-status"><span class="ac-dot" id="acctDot"></span><span id="acctText">Not connected</span></div>
-            <div class="ac-seg ac-type" id="typePick" role="radiogroup" aria-label="Upload as">
-              <button type="button" data-v="user" class="on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Personal Account</button>
-              <button type="button" data-v="group"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Group Account</button>
-            </div>
-            <select id="creatorType" hidden><option value="user">My account</option><option value="group">A group</option></select>
-            <ol class="ac-guide">
-              <li>Open <a href="https://create.roblox.com/dashboard/credentials" target="_blank" rel="noopener">create.roblox.com &rarr; Credentials</a> and create an API key.</li>
-              <li>Add the <b>Assets</b> API with <b>Read</b> and <b>Write</b>.</li>
-              <li>Under Accepted IP Addresses, add <code>0.0.0.0/0</code>. Uploads are sent from robloxservice.com's server, not your PC, so this is required.</li>
-              <li>Save, then copy the key and paste it below.</li>
-            </ol>
-            <label class="field"><span>API key <em id="keyHint"></em></span><input type="password" id="apiKey" placeholder="paste to set or replace" autocomplete="off"></label>
-            <label class="field"><span id="creatorLbl">Username or user ID</span><input type="text" id="creatorId" placeholder="username, ID or profile link"></label>
-            <label class="ac-check"><input type="checkbox" id="remember" checked> Remember on this device</label>
-            <p class="ac-small">The key is kept in this browser and sent to Roblox (through robloxservice.com) only when you upload or check a status. robloxservice.com never stores it.</p>
-            <p class="form-status err" id="settingsErr" role="alert"></p>
-          </div>
-          <div class="ac-dialog-foot">
-            <button type="button" class="btn btn-outline" id="forgetKey">Forget key</button>
-            <span class="ac-spacer"></span>
-            <button type="button" class="btn btn-outline" id="cancelSettings">Back to convert</button>
-            <button type="submit" class="btn btn-solid" id="saveSettings">Save</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- plan: how to buy one (hidden while a plan is running) -->
-      <div class="ac-plans-sec" id="plans">
-
-      <!-- shown instead of the buy form while a plan is running -->
-      <div class="ac-card ac-active" id="planActive" hidden>
-        <div class="ac-active-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <b>Your plan is active</b>
-        <p id="planActiveLine">Unlimited uploads.</p>
-        <p class="ac-small">You can buy another plan when this one ends.</p>
-      </div>
-
-      <form class="ac-card ac-buy" id="buyForm" novalidate>
-        <div class="ac-card-head"><span>Get a plan</span><span>bKash &middot; Nagad</span></div>
-        <div class="ac-plans" id="planPick" role="radiogroup" aria-label="Plan">
-          <label class="ac-plan"><input type="radio" name="plan" value="Audio Converter: 1 Month" data-bdt="2000" checked><b>1 Month</b><span class="ac-price">&#2547;2,000</span><span>30 days of unlimited uploads</span></label>
-          <label class="ac-plan"><input type="radio" name="plan" value="Audio Converter: 3 Months" data-bdt="5000"><b>3 Months</b><span class="ac-price">&#2547;5,000</span><span>90 days &middot; save &#2547;1,000</span></label>
-          <label class="ac-plan best"><input type="radio" name="plan" value="Audio Converter: 1 Year" data-bdt="10000"><b>1 Year</b><span class="ac-price">&#2547;10,000</span><span>365 days &middot; best value</span></label>
-        </div>
-
-        <div class="ac-label">Pay with</div>
-        <div class="ac-seg" id="payPick">
-          <button type="button" data-v="bKash" class="on">bKash</button>
-          <button type="button" data-v="Nagad">Nagad</button>
-        </div>
-        <!-- the same number as the order form on the homepage (index.html #shopData) -->
-        <div class="ac-pay" id="payBox" data-number="01978664169">
-          <p>Send <b id="payAmount">&#2547;2,000</b> with <b id="payMethod">bKash</b> Send Money to this number, then enter the transaction ID below.</p>
-          <span class="ac-number"><b>01978664169</b><button type="button" class="ac-btn" id="copyNumber">Copy</button></span>
-        </div>
-
-        <div class="field-row ac-row">
-          <label class="field"><span>Transaction ID</span><input type="text" id="buyTxn" maxlength="40" placeholder="from your receipt" autocomplete="off"></label>
-          <label class="field"><span>Email</span><input type="email" id="buyEmail" maxlength="120" placeholder="for your receipt" autocomplete="email"></label>
-        </div>
-        <button class="btn btn-solid ac-go" type="submit" id="buyBtn">Place order</button>
-        <p class="form-status err" id="buyErr" role="alert"></p>
-        <p class="ac-small">Your plan starts when the payment is confirmed, usually within a few hours.</p>
-      </form>
+        <div id="jobs"></div>
+        <p class="ac-note">Signed in with Google, this list is saved to your account and shows up on any device. The converted files aren't: they're gone once you close or reload the page, so download the ones you want to keep.</p>
+        <p class="ac-note">Used the converter on 3iaw.com before? <a href="https://3iaw.com/roblox-audio-converter?bring=1">Bring that history here</a>.</p>
       </div>
     </div>
 
@@ -516,12 +401,12 @@ sound:Play()</code></pre>
       <div class="ac-card ac-howto">
         <div class="ac-card-head"><span>Step by step</span></div>
         <ol class="ac-steps-list">
-          <li><b>Log in with Discord</b><span>Your account gets 2 free uploads. A plan gives unlimited uploads.</span></li>
-          <li><b>Connect Roblox</b><span>Create an Open Cloud API key with Assets read and write, and paste it in Roblox account.</span></li>
+          <li><b>Sign in with Google</b><span>You get 2 free uploads. A plan makes them unlimited.</span></li>
+          <li><b>Connect Roblox</b><span>Make an Open Cloud API key with Assets read and write and add it under Roblox key at the top of this page.</span></li>
           <li><b>Choose your audio</b><span>Use audio you made or have permission to use, or a track from Roblox's own audio library.</span></li>
-          <li><b>Pick a preset</b><span>Default keeps the sound as it is. Adjust Speed, Amplify and Max Duration if you need to.</span></li>
-          <li><b>Convert &amp; upload</b><span>The audio goes to your account and Roblox reviews it. Follow the status in History.</span></li>
-          <li><b>Use it in your game</b><span>When it's approved, copy the link or ID and set it as a Sound's SoundId in Roblox Studio. Then set PlaybackSpeed for your preset (Default: 0.43). History lists the value for every preset.</span></li>
+          <li><b>Pick a preset</b><span>Default works for most songs. Change Speed, Amplify and Max Duration if you need to.</span></li>
+          <li><b>Convert &amp; upload</b><span>It goes to your account and Roblox checks it. Keep an eye on the status in History.</span></li>
+          <li><b>Use it in your game</b><span>Once it's approved, copy the ID and put it in a Sound's SoundId in Roblox Studio. Then set PlaybackSpeed for your preset (0.43 for Default). History lists the number for every preset.</span></li>
         </ol>
       </div>
     </div>
@@ -533,7 +418,7 @@ sound:Play()</code></pre>
 
 <style>
   .ac-play { margin-top: 18px; }
-  .ac-play-body { padding: 16px 18px 18px; display: grid; gap: 12px; }
+  .ac-play-body { padding: 16px 18px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* minmax: the code block scrolls instead of widening the card on phones */
   .ac-play-last { margin: 0; font-size: 15px; }
   .ac-play-last b { font-weight: 700; }
   .ac-play-table { display: grid; border: 1px solid rgba(127,127,127,.25); border-radius: 10px; overflow: hidden; }
@@ -765,22 +650,23 @@ sound:Play()</code></pre>
 
 <div class="rs-main">
   <section class="rs-faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">Roblox Audio Converter: questions</h2>
-    <details><summary>How do I convert audio for Roblox?</summary><p>Choose an audio file (or paste a YouTube link), pick a preset or set the speed yourself, trim it if you like, and press Convert. You get an MP3 under 20 MB, the size Roblox accepts.</p></details>
-    <details><summary>How do I make a sped up, slowed or nightcore song for Roblox?</summary><p>Move the speed slider: under 1x slows the song down, over 1x speeds it up, and the pitch moves with it like a record played slower or faster, which is the slowed and nightcore sound. The presets (2.1x to 2.9x) are fast speeds meant to be played back at normal speed in Roblox with PlaybackSpeed.</p></details>
-    <details><summary>How do I upload audio to Roblox?</summary><p>Create an Open Cloud API key with the Assets API set to Read and Write, paste it in Roblox Account with your user or group ID, and log in with Discord. Leave Upload to Roblox ticked when you convert, and the audio goes straight to your account for Roblox to review.</p></details>
-    <details><summary>Is the Roblox Audio Converter free?</summary><p>Converting and downloading is free. Each Discord account gets 2 free uploads to Roblox; a plan unlocks unlimited uploads.</p></details>
-    <details><summary>What PlaybackSpeed should I use in Roblox Studio?</summary><p>History shows the PlaybackSpeed for each conversion: 1 divided by the speed you used. Setting it on the Sound plays the song at its normal speed and pitch in your game.</p></details>
-    <details><summary>Is my Open Cloud API key safe?</summary><p>The key is kept in your browser and sent to Roblox through robloxservice.com only when you upload or check a status. robloxservice.com never stores it.</p></details>
+    <h2 id="faq-h">FAQ</h2>
+    <details><summary>How do I convert audio for Roblox?</summary><p>Pick an audio file or paste a YouTube link, choose a preset or set the speed yourself, trim it if you want, and press Convert. You get an MP3 under 20 MB, which is what Roblox accepts.</p></details>
+    <details><summary>How do I make a sped up, slowed or nightcore song for Roblox?</summary><p>Use the speed slider. Below 1x slows the song down and above 1x speeds it up, and the pitch goes with it, like a record played slower or faster. That's the slowed and nightcore sound. The presets (2.1x to 2.9x) are different. They're sped way up on purpose, and you play them back at normal speed in Roblox with PlaybackSpeed.</p></details>
+    <details><summary>How do I upload audio to Roblox?</summary><p>Sign in with Google, then make an Open Cloud API key with the Assets API set to Read and Write and add it under Roblox key at the top of the converter with your user or group ID. Keep Upload to Roblox ticked when you convert and the audio goes to your account, where Roblox reviews it.</p></details>
+    <details><summary>Is the Roblox Audio Converter free?</summary><p>Converting and downloading is free. Every Google account gets 2 free uploads to Roblox, and a plan gives you unlimited uploads plus every other tool on robloxservice.com.</p></details>
+    <details><summary>What PlaybackSpeed should I use in Roblox Studio?</summary><p>History shows it for each conversion. It's 1 divided by the speed you used. Set that on the Sound and the song plays at its normal speed and pitch in your game.</p></details>
+    <details><summary>Is my Open Cloud API key safe?</summary><p>With Remember ticked, it's saved encrypted with your Google account, so it comes back when you sign in on another device, and it leaves this browser when you sign out. It's only sent to Roblox, through robloxservice.com, when you upload something or check a status, and it's never logged or used for anything else.</p></details>
   </section>
 </div>
 </main>
 
 <footer class="rs-foot">
-  <span>&copy; <span id="year">2026</span> 3Iaw &middot; <a href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com</a></span>
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span>
   <span>Not affiliated with or endorsed by Roblox Corporation.</span>
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script type="module" src="/assets/audio.js"></script>
+<script src="/rs-nav.js" defer></script>
 </body>
 </html>

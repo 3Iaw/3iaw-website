@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { loadMe, blocker, login, uploadImage, explain, copy, keyForm, track } from '/rs-kit.js';
 
 const W = 585, H = 559;
 const $ = (s) => document.querySelector(s);
@@ -191,6 +192,7 @@ async function setSlot(slot, file) {
   if (file.size > 10 * 1024 * 1024) { msg.textContent = 'That image is over 10 MB.'; return; }
   let loaded;
   try { loaded = await loadImage(file); } catch (e) { msg.textContent = e.message; return; }
+  track('clothing_preview');   // Google Analytics (/rs-kit.js)
   const { img, url } = loaded;
   // always work from an exact 585x559 copy, so the regions line up even if the file was a different size
   const c = document.createElement('canvas');
@@ -301,7 +303,7 @@ function syncAdj() {
   const a = state.adj[adjKind];
   for (const [k, sel] of Object.entries(ADJ_INPUTS)) $(sel).value = a[k];
   $('#adjBody').classList.toggle('empty', !state.orig[adjKind]);
-  $('#adjEmpty').textContent = 'Upload ' + (adjKind === 'shirt' ? 'a shirt' : 'pants') + ' to adjust ' + (adjKind === 'shirt' ? 'it.' : 'them.');
+  $('#adjEmpty').textContent = 'Drop in ' + (adjKind === 'shirt' ? 'a shirt' : 'pants') + ' to change ' + (adjKind === 'shirt' ? 'its' : 'their') + ' colours here.';
   document.querySelectorAll('#adjWhich button').forEach((b) => b.classList.toggle('on', b.dataset.k === adjKind));
   showAdjValues();
 }
@@ -326,6 +328,43 @@ $('#adjSave').onclick = () => {
   a.download = adjKind + '-edited.png';
   a.href = c.toDataURL('image/png');
   a.click();
+};
+// the edited template -> an Image asset on the Roblox account of this tool's own key. Previewing and editing need no
+// sign-in; only this button does, and then the key, which is asked for right under it (#cpKey).
+let keyBox = null;
+$('#adjUpload').onclick = async () => {
+  const c = state[adjKind], btn = $('#adjUpload'), msg = $('#adjUpMsg');
+  if (!c) return;
+  const say = (html, kind = '') => { msg.hidden = false; msg.className = 'rt-msg cp-adj-up' + (kind ? ' ' + kind : ''); msg.innerHTML = html; };
+  btn.disabled = true;
+  try {
+    await loadMe();
+    const b = blocker();
+    if (b === 'login') { say('Uploading to Roblox needs a Google sign-in. <button type="button" class="rt-pill">Sign in</button>', 'err'); msg.querySelector('button').onclick = login; return; }
+    if (b === 'roblox') {
+      say('Uploading needs a Roblox key for this tool. Add it below, then it uploads.', 'err');
+      const host = $('#cpKey');
+      if (!keyBox) keyBox = keyForm(host, { compact: true, onSaved: () => { host.hidden = true; msg.hidden = true; $('#adjUpload').click(); } });
+      host.hidden = false;
+      host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      keyBox.focus();
+      return;
+    }
+    const kind = adjKind;
+    btn.textContent = 'Uploading…'; say('Uploading to Roblox…');
+    const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+    const id = await uploadImage(blob, {
+      name: (kind === 'shirt' ? 'Shirt' : 'Pants') + ' template', type: 'Image',
+      description: 'Clothing template uploaded with robloxservice.com Clothing Previewer',
+    });
+    track('clothing_upload');
+    say(`Uploaded: image ${id}. Use rbxassetid://${id} as the ${kind === 'shirt' ? 'ShirtTemplate' : 'PantsTemplate'} in Studio. <button type="button" class="rt-pill">Copy ID</button>`, 'ok');
+    msg.querySelector('button').onclick = () => copy('rbxassetid://' + id, 'Copied rbxassetid://' + id);
+  } catch (e) {
+    say('', 'err'); msg.textContent = explain(e);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Upload to Roblox as an image';
+  }
 };
 syncAdj();
 

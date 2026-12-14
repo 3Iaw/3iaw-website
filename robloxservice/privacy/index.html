@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (GTM-54XP6VXT, robloxservice.com's own container). Google wants it first inside the head. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54XP6VXT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- robloxservice.com/privacy/: what the site collects and why. Keep it in step with worker/index.js
+     (Google sign-in, sessions, free-use counters, plans and orders, contact messages) and the tools' browser storage. -->
+<title>Privacy Policy – robloxservice.com</title>
+<meta name="description" content="What robloxservice.com collects, why, how long it's kept and how to have it deleted. Roblox API keys you choose to remember are saved encrypted with your Google account.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#09090c">
+<link rel="canonical" href="https://robloxservice.com/privacy/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="robloxservice.com">
+<meta property="og:url" content="https://robloxservice.com/privacy/">
+<meta property="og:title" content="Privacy Policy – robloxservice.com">
+<meta property="og:description" content="What robloxservice.com collects, why, and how to have it deleted.">
+<meta property="og:image" content="https://robloxservice.com/og/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/rs.css">
+<link rel="stylesheet" href="/rs-tools.css">
+<style>
+  /* privacy page only: a readable column of text, with a short summary card at the top */
+  .pv-lede{margin:1rem 0 0; max-width:62ch; color:var(--grey-mid); font-size:1.02rem; line-height:1.65; animation:rwFade .9s ease-out .35s both;}
+  .pv-date{display:inline-block; margin-top:1rem; font:500 .74rem var(--font-mono); color:var(--grey-dim); letter-spacing:.04em;}
+  .pv-wrap{display:grid; grid-template-columns:220px minmax(0,1fr); gap:48px; align-items:start; padding:0 0 96px;}
+  .pv-toc{position:sticky; top:84px; display:flex; flex-direction:column; gap:2px; font-size:.86rem;}
+  .pv-toc b{margin:0 0 .5rem; font:500 .7rem var(--font-mono); text-transform:uppercase; letter-spacing:.1em; color:var(--grey-dim);}
+  .pv-toc a{padding:.32rem 0; color:var(--grey-mid); text-decoration:none;}
+  .pv-toc a:hover{color:var(--white);}
+  .pv-body{max-width:720px;}
+  .pv-sum{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin:0 0 40px;}
+  .pv-sum .rt-card{padding:1rem 1.1rem;}
+  .pv-sum b{display:block; margin:0 0 .3rem; font:600 .98rem var(--font-display); color:var(--white); letter-spacing:-.01em;}
+  .pv-sum span{color:var(--grey-mid); font-size:.86rem; line-height:1.55;}
+  .pv-body h2{margin:40px 0 .7rem; scroll-margin-top:84px; font:650 1.3rem var(--font-display); letter-spacing:-.02em; color:var(--white);}
+  .pv-body h2:first-of-type{margin-top:0;}
+  .pv-body h3{margin:1.4rem 0 .4rem; font:600 1rem var(--font-body); color:var(--grey-light);}
+  .pv-body p, .pv-body li{color:var(--grey-mid); font-size:.95rem; line-height:1.7;}
+  .pv-body p{margin:0 0 .9rem;}
+  .pv-body ul{margin:0 0 1rem; padding-left:1.2rem;}
+  .pv-body li + li{margin-top:.3rem;}
+  .pv-body strong{color:var(--grey-light); font-weight:600;}
+  .pv-body a{color:var(--grey-light);}
+  .pv-body code{font:.82rem var(--font-mono); color:var(--grey-light); background:var(--surface); padding:.05rem .35rem; border-radius:5px;}
+  .pv-table{width:100%; margin:.4rem 0 1.2rem; border-collapse:collapse; font-size:.88rem;}
+  .pv-table th, .pv-table td{padding:.7rem .8rem .7rem 0; border-top:1px solid var(--line-soft); text-align:left; vertical-align:top; color:var(--grey-mid); line-height:1.55;}
+  .pv-table th{font:500 .7rem var(--font-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--grey-dim); border-top:0;}
+  .pv-table td:first-child{color:var(--grey-light); font-weight:500; white-space:nowrap;}
+  @media (max-width:900px){
+    .pv-wrap{grid-template-columns:1fr; gap:24px;}
+    .pv-toc{position:static; display:none;}
+    .pv-sum{grid-template-columns:1fr;}
+    .pv-table td:first-child{white-space:normal;}
+  }
+</style>
+</head>
+<body class="rs">
+<header class="rs-top">
+  <a class="rs-logo" href="/" aria-label="robloxservice.com home"><img src="/favicon.svg" alt="" width="28" height="28">robloxservice<span>.com</span></a>
+  <div class="rs-nav" role="navigation" aria-label="Main">
+    <a class="rs-home" href="/">Home</a>
+    <details class="rs-menu">
+      <summary>Tools</summary>
+      <div class="rs-menu-list">
+        <a href="/roblox-clothing-previewer/">Clothing Previewer</a>
+        <a href="/roblox-game-images/">Game Images</a>
+        <a href="/roblox-audio-converter/">Audio Converter</a>
+        <a href="/roblox-bulk-image-uploader/">Bulk Image Uploader</a>
+        <a href="/roblox-text-to-speech/">Text to Speech</a>
+        <a href="/roblox-game-pass-creator/">Game Pass Creator</a>
+        <a href="/roblox-datastore-editor/">Data Store Editor</a>
+        <a href="/roblox-server-control/">Server Control</a>
+      </div>
+    </details>
+    <a href="/plans/">Plans</a>
+    <a href="/plans/#acct"><span class="rs-acct-dot"></span>Account</a>
+    <a class="rs-ext" href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com &#8599;</a>
+  </div>
+</header>
+
+<main class="rs-main">
+  <section class="rs-hello">
+    <div class="rs-hello-text">
+      <h1 class="sr-only">Privacy Policy</h1>
+      <p class="rs-welcome" aria-hidden="true"><span class="rw"><span>Privacy</span></span></p>
+      <p class="pv-lede">What robloxservice.com collects, why, how long it's kept, and how to have it deleted. Written to be read, not skimmed past.</p>
+      <span class="pv-date">Last updated: 10 December 2026</span>
+    </div>
+  </section>
+
+  <div class="pv-wrap">
+    <nav class="pv-toc" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#who">Who we are</a>
+      <a href="#keys">Your Roblox keys</a>
+      <a href="#collect">What we collect</a>
+      <a href="#files">Files you upload</a>
+      <a href="#cookies">Cookies and storage</a>
+      <a href="#others">Other services</a>
+      <a href="#keep">How long we keep it</a>
+      <a href="#rights">Your choices</a>
+      <a href="#kids">Children</a>
+      <a href="#changes">Changes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <article class="pv-body">
+      <div class="pv-sum">
+        <div class="rt-card"><b>Keys are encrypted</b><span>Roblox API keys you remember are saved encrypted with your Google account, and never logged.</span></div>
+        <div class="rt-card"><b>Only what's needed</b><span>Your Google name, email and account ID for signing in, and what you type into a plan order or message.</span></div>
+        <div class="rt-card"><b>Never sold</b><span>We don't sell or rent your data. The ads on the site are shown by Google.</span></div>
+      </div>
+
+      <h2 id="who">Who we are</h2>
+      <p>robloxservice.com is made and run by 3Iaw (<a href="https://3iaw.com" target="_blank" rel="noopener">3iaw.com</a>). In this policy "we" and "us" means 3Iaw. robloxservice.com isn't affiliated with or endorsed by Roblox Corporation or Google.</p>
+
+      <h2 id="keys">Your Roblox API keys</h2>
+      <p>The tools that work with your Roblox account use an Open Cloud API key you make yourself in Creator Hub, one per tool.</p>
+      <ul>
+        <li>With <strong>Remember</strong> ticked, the key is kept in your browser's local storage and <strong>saved with your Google account, encrypted</strong>, so it comes back when you sign in on another device. It leaves your browser when you sign out. With Remember unticked, it's kept only until you close the tab and isn't saved anywhere.</li>
+        <li>When a tool needs to talk to Roblox, the key is sent with that request to our server, which passes it straight on to Roblox. <strong>We don't log keys or use them for anything else.</strong> A saved key is stored encrypted and is only given back to your own signed-in Google account.</li>
+        <li>You can remove a key at any time, from this browser and your Google account, with "Forget key" on the tool's page, by clearing your browser's site data, or by deleting the key in Creator Hub.</li>
+      </ul>
+
+      <h2 id="collect">What we collect</h2>
+      <h3>When you sign in with Google</h3>
+      <p>Google sign-in only asks Google for your basic profile (the <code>openid</code>, <code>email</code> and <code>profile</code> permissions). From it we get your <strong>Google account ID, name, email address and profile picture</strong>. We don't get your password, contacts, files or anything else in your Google account. We use this to keep you signed in, show who you're signed in as, link your plans, orders and free uses to your account so they come back whenever you sign in again, and send you anything about your orders.</p>
+
+      <h3>When you use a tool</h3>
+      <p>To enforce the free limits (for example 2 free voice lines a day), we keep a <strong>count of how many times your account has used each tool</strong> in the current day or week.</p>
+      <p>While you're signed in, each tool's <strong>settings and history</strong> are also saved with your Google account, so they come back when you sign in on another device: the Roblox user or group ID each tool's key is for, the game you picked in each tool, the list of audio you converted (file names, settings, asset IDs and their review status), the voice lines and image IDs you made, your voice choice and your Server Control topic. Your remembered Roblox API keys are saved too, encrypted (see above). Your audio and image files themselves aren't kept.</p>
+
+      <h3>When you order a plan</h3>
+      <p>Plans are paid by bKash or Nagad. The order form asks for <strong>the plan, the payment method, your email address, the transaction ID from your receipt and any notes</strong>, and it's linked to your Google account, along with its email address. We use this to check your payment, turn your plan on, and reply to you about the order. The order is emailed to 3Iaw and kept as a record of the purchase.</p>
+
+      <h3>When you send a message</h3>
+      <p>The <a href="/contact/">contact form</a> asks for <strong>your name, an email or Discord username to reply to, a topic and your message</strong>. It's emailed to 3Iaw and kept so we can follow up.</p>
+
+      <h3>Technical data</h3>
+      <p>Like every website, our host (Cloudflare) receives your <strong>IP address, browser type and the pages you request</strong> when you visit, and keeps short-term technical logs so we can fix errors and stop abuse.</p>
+
+      <h2 id="files">Files and links you use in the tools</h2>
+      <ul>
+        <li><strong>Uploads</strong> (audio, images, icons, clothing templates sent to Roblox) pass through our server on their way to Roblox. We don't keep a copy.</li>
+        <li>The <strong>Clothing Previewer</strong> and the Audio Converter's speed and pitch changes run in your browser. Files you only preview never leave your device.</li>
+        <li><strong>YouTube links</strong> in the Audio Converter are fetched by a helper run by 3Iaw (<code>yt.3iaw.com</code>) to get the audio for you. The audio isn't kept after it's sent back to your browser.</li>
+        <li>Whatever you upload ends up in your Roblox account or group, where Roblox's own <a href="https://en.help.roblox.com/hc/en-us/articles/115004630823" target="_blank" rel="noopener">privacy policy</a> applies.</li>
+      </ul>
+
+      <h2 id="cookies">Cookies and browser storage</h2>
+      <table class="pv-table">
+        <thead><tr><th>Name</th><th>What it's for</th><th>How long</th></tr></thead>
+        <tbody>
+          <tr><td><code>sid</code></td><td>Keeps you signed in with Google. Can't be read by the page's scripts.</td><td>30 days, or until you sign out</td></tr>
+          <tr><td><code>oauth_state</code></td><td>Protects the Google sign-in from being faked and brings you back to the page you were on.</td><td>10 minutes</td></tr>
+          <tr><td><code>rs.plan.pick</code> (session storage)</td><td>Remembers which plan you picked while you sign in.</td><td>Until you close the tab</td></tr>
+          <tr><td>Local / session storage</td><td>Your Roblox keys and each tool's settings and history (also saved with your Google account while you're signed in; keys encrypted).</td><td>Until you remove them</td></tr>
+          <tr><td>Google Analytics cookies</td><td>Count visits and see which tools are used (see below).</td><td>Up to 2 years</td></tr>
+          <tr><td>Google AdSense cookies</td><td>Show ads, stop the same ad showing too often, and count views and clicks (see below).</td><td>Up to 13 months</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="others">Other services we use</h2>
+      <ul>
+        <li><strong>Cloudflare</strong> hosts the site, stores the data above and sends our emails.</li>
+        <li><strong>Google</strong> handles sign-in. Its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> applies to your Google account.</li>
+        <li><strong>Roblox</strong> receives the requests the tools make with your key. See <a href="https://en.help.roblox.com/hc/en-us/articles/115004630823" target="_blank" rel="noopener">Roblox's privacy policy</a>.</li>
+        <li><strong>Google Tag Manager and Google Analytics</strong> help us understand how the site is used, such as page views and which tools are popular. Google may set cookies and process your IP address. You can block them with your browser's settings or an ad blocker; the tools still work.</li>
+        <li><strong>Google Fonts</strong> serves the site's fonts, so your browser asks Google for them.</li>
+        <li><strong>Google AdSense</strong> shows the ads on the site, which keeps the free tools free. Google and other ad companies it works with use cookies to pick ads based on your visits to this site and other sites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google's Ad Settings</a> or at <a href="https://optout.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>, and read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">how Google uses cookies in ads</a>. We never share your account, plan or what you make in the tools with advertisers.</li>
+        <li><strong>bKash and Nagad</strong> handle plan payments in their own apps. We only see the transaction ID you give us.</li>
+      </ul>
+      <p>We don't sell or rent personal data, and we don't share it with anyone except as needed to run the site as described here, or if the law requires it.</p>
+
+      <h2 id="keep">How long we keep it</h2>
+      <ul>
+        <li><strong>Sign-in sessions:</strong> 30 days, or deleted straight away when you sign out.</li>
+        <li><strong>Free-use counts:</strong> deleted automatically about a week after the day or week they count.</li>
+        <li><strong>Your account, plan orders and your plan:</strong> your Google account ID, name, email and the orders and plans linked to it are kept as a record of your purchases, so they come back whenever you sign in, unless you ask us to delete them.</li>
+        <li><strong>Tool settings, history and remembered keys:</strong> kept with your Google account so they come back on any device, until you clear them in the tool or ask us to delete them.</li>
+        <li><strong>Messages:</strong> kept until we no longer need them to follow up, or until you ask us to delete them.</li>
+        <li><strong>The files you upload:</strong> never stored by us.</li>
+      </ul>
+
+      <h2 id="rights">Your choices</h2>
+      <ul>
+        <li><strong>Sign out</strong> at any time from any tool's Google card or the plans page; your session is deleted from our server.</li>
+        <li><strong>Remove your keys</strong> with "Forget key", or revoke them in Creator Hub.</li>
+        <li><strong>Remove robloxservice.com's access</strong> in your Google account: <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Third-party apps and services</a>.</li>
+        <li><strong>Ask to see, correct or delete your data</strong> (orders, messages, plan, tool history) through the <a href="/contact/?topic=privacy">contact page</a>. Pick "Privacy or data request" and tell us the email of your Google account.</li>
+      </ul>
+
+      <h2 id="kids">Children</h2>
+      <p>The tools are made for Roblox creators. If you're under 13 (or the age needed in your country), ask a parent or guardian before signing in or ordering a plan. We only collect what's listed above. If you think a child has given us information they shouldn't have, contact us and we'll delete it.</p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>If we change what we collect or how we use it, we'll update this page and the date at the top.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about privacy, or a request about your data? Use the <a href="/contact/?topic=privacy">contact page</a>.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="rs-foot">
+  <span>&copy; <span id="year">2026</span> robloxservice.com &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/" aria-current="page">Privacy</a></span>
+  <span>Not affiliated with or endorsed by Roblox Corporation.</span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/rs-nav.js" defer></script>
+</body>
+</html>
