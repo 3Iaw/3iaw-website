@@ -93,15 +93,16 @@
   </div>
 
   <!-- the admin key: REVIEWS_ADMIN_KEY, the same as 3iaw.com/reviews-admin -->
-  <section class="rt-card ad-lock" id="lockCard" hidden>
+  <!-- a div, not a section: rs.css takes the padding off every section -->
+  <div class="rt-card ad-lock" id="lockCard" hidden>
     <span class="rt-label">Admin key</span>
     <form id="keyForm" autocomplete="on">
       <input type="text" name="username" value="robloxservice-admin" autocomplete="username" hidden>
-      <input type="password" id="key" placeholder="REVIEWS_ADMIN_KEY" autocomplete="current-password" required>
+      <input type="password" id="key" placeholder="Admin password" autocomplete="current-password" required>
       <button class="rt-btn solid" type="submit">Unlock</button>
     </form>
     <p class="rt-msg" id="keyMsg" role="status" aria-live="polite">The admin password set in Cloudflare. It's kept in this tab only.</p>
-  </section>
+  </div>
 
   <div id="app" hidden>
     <div class="ad-bar">
