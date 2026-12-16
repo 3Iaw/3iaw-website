@@ -18,7 +18,7 @@ const UNIVERSES = [
   10771061328, // Lumina Hangout
   10770998037, // Bengali Society
   10294847053, // Mystic Hangout
-  10775372359, // Bangla Beach Hangout (place 116982119110039)
+  10777085789, // Bangla Beach Hangout (place 126576008726669, published 2026-12)
 ];
 
 // Roblox's grey stand-in for games without pictures has GameMediaItem / GameIcon in its URL instead of Image
