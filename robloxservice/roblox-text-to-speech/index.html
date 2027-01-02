@@ -8,13 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Roblox Text to Speech: English text -> an audio asset made by Roblox's own voices (generateSpeechAsset). Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
-<title>Roblox Text to Speech: Make TTS Voice Lines for Your Game | robloxservice.com</title>
-<meta name="description" content="Type a line, pick one of Roblox's 11 English voices, tweak the pitch and speed, and get an audio asset ID for your game. Free.">
+<title>Roblox Text to Speech: Free TTS Voice Generator (11 Voices) | robloxservice.com</title>
+<meta name="description" content="Free Roblox text to speech. Type a line, pick one of Roblox's 11 English TTS voices, set the pitch and speed, and get an audio ID for your game.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/roblox-text-to-speech/">
@@ -27,16 +25,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/roblox-text-to-speech/">
-<meta property="og:title" content="Roblox Text to Speech: Make TTS Voice Lines for Your Game | robloxservice.com">
-<meta property="og:description" content="Type a line, pick one of Roblox's 11 English voices, tweak the pitch and speed, and get an audio asset ID for your game. Free.">
+<meta property="og:title" content="Roblox Text to Speech: Free TTS Voice Generator (11 Voices) | robloxservice.com">
+<meta property="og:description" content="Free Roblox text to speech. Type a line, pick one of Roblox's 11 English TTS voices, set the pitch and speed, and get an audio ID for your game.">
 <meta property="og:image" content="https://robloxservice.com/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Roblox Text to Speech on robloxservice.com">
 <meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roblox Text to Speech: Make TTS Voice Lines for Your Game | robloxservice.com">
-<meta name="twitter:description" content="Type a line, pick one of Roblox's 11 English voices, tweak the pitch and speed, and get an audio asset ID for your game. Free.">
+<meta name="twitter:title" content="Roblox Text to Speech: Free TTS Voice Generator (11 Voices) | robloxservice.com">
+<meta name="twitter:description" content="Free Roblox text to speech. Type a line, pick one of Roblox's 11 English TTS voices, set the pitch and speed, and get an audio ID for your game.">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -130,6 +128,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
 <link rel="stylesheet" href="/rs-tools.css">
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs">
 <header class="rs-top">
@@ -183,6 +183,18 @@
     </div>
   </div>
 
+  <section class="rs-faq rs-how" aria-labelledby="how-h">
+    <h2 id="how-h">How to add text to speech to your Roblox game</h2>
+    <ol>
+      <li><b>Connect your game.</b> Sign in with Google, add this tool's Roblox key at the top of the page and pick your game.</li>
+      <li><b>Type the line.</b> Up to 300 characters. Split longer speeches into a few lines.</li>
+      <li><b>Pick a voice.</b> Choose one of Roblox's 11 English voices and change the pitch and speed if you want.</li>
+      <li><b>Press Make audio.</b> Roblox makes the speech and saves it to your account as an audio asset. You get back its ID.</li>
+      <li><b>Play it in your game.</b> Add a Sound, set its SoundId to rbxassetid:// plus the ID, and call :Play() on it from a script.</li>
+    </ol>
+  </section>
+
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
   <section class="rs-faq" aria-labelledby="faq-h">
     <h2 id="faq-h">FAQ</h2>
     <details><summary>How do I make text to speech audio for Roblox?</summary><p>Sign in with Google, add this tool's Roblox key at the top of the page and pick your game. Then type the line, choose a voice and press Make audio. You get back an audio asset ID.</p></details>
@@ -191,6 +203,7 @@
     <details><summary>Why does it need my game?</summary><p>Roblox makes speech for a specific experience, so your API key needs universe Write on that game, plus asset Read and Write.</p></details>
     <details><summary>How do I play it in my game?</summary><p>Add a Sound, set its SoundId to rbxassetid:// plus the ID, and call :Play() on it from a script.</p></details>
   </section>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -200,5 +213,6 @@
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/rs-nav.js" defer></script>
 <script type="module" src="/roblox-text-to-speech/tts.js"></script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>

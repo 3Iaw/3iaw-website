@@ -8,13 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Roblox Bulk Image Uploader: many pictures -> Image / Decal assets on the connected account, then every ID as a Luau table. Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
-<title>Roblox Bulk Image Uploader: Upload Many Decals &amp; Get IDs | robloxservice.com</title>
-<meta name="description" content="Upload a bunch of PNGs or JPGs to Roblox at once, as images or decals, and copy all the asset IDs as a Luau table. Free, and it uses your own API key.">
+<title>Roblox Image Uploader: Bulk Upload Decals &amp; Get IDs | robloxservice.com</title>
+<meta name="description" content="Free Roblox image uploader. Upload many PNGs or JPGs at once as images or decals and copy every asset ID as a Luau table. Uses your own API key.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/roblox-bulk-image-uploader/">
@@ -27,16 +25,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/roblox-bulk-image-uploader/">
-<meta property="og:title" content="Roblox Bulk Image Uploader: Upload Many Decals &amp; Get IDs | robloxservice.com">
-<meta property="og:description" content="Upload a bunch of PNGs or JPGs to Roblox at once, as images or decals, and copy all the asset IDs as a Luau table. Free, and it uses your own API key.">
+<meta property="og:title" content="Roblox Image Uploader: Bulk Upload Decals &amp; Get IDs | robloxservice.com">
+<meta property="og:description" content="Free Roblox image uploader. Upload many PNGs or JPGs at once as images or decals and copy every asset ID as a Luau table. Uses your own API key.">
 <meta property="og:image" content="https://robloxservice.com/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Roblox Bulk Image Uploader on robloxservice.com">
 <meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roblox Bulk Image Uploader: Upload Many Decals &amp; Get IDs | robloxservice.com">
-<meta name="twitter:description" content="Upload a bunch of PNGs or JPGs to Roblox at once, as images or decals, and copy all the asset IDs as a Luau table. Free, and it uses your own API key.">
+<meta name="twitter:title" content="Roblox Image Uploader: Bulk Upload Decals &amp; Get IDs | robloxservice.com">
+<meta name="twitter:description" content="Free Roblox image uploader. Upload many PNGs or JPGs at once as images or decals and copy every asset ID as a Luau table. Uses your own API key.">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -130,6 +128,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
 <link rel="stylesheet" href="/rs-tools.css">
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs">
 <header class="rs-top">
@@ -210,6 +210,7 @@
     <p class="rt-small">Your last 300 IDs are saved in this browser and with your Google account, so reloading the page or signing in on another device won't lose them.</p>
   </div>
 
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
   <section class="rs-faq" aria-labelledby="faq-h">
     <h2 id="faq-h">FAQ</h2>
     <details><summary>How do I upload a lot of images to Roblox at once?</summary><p>Sign in with Google and add this tool's Roblox key at the top of the page first. Then drop your PNG or JPG files here and press Upload. Each row gets its asset ID once Roblox has it.</p></details>
@@ -218,6 +219,7 @@
     <details><summary>Why is my image under review?</summary><p>Roblox checks every upload. Most get approved within a few minutes. Until then the image shows up as a grey box in game.</p></details>
     <details><summary>Is there an upload limit?</summary><p>Yes, Roblox caps how fast one account can upload. If you start getting limit errors, wait a few minutes and press Upload again. Images that already went through won't upload twice.</p></details>
   </section>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -227,5 +229,6 @@
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/rs-nav.js" defer></script>
 <script type="module" src="/roblox-bulk-image-uploader/images.js"></script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>

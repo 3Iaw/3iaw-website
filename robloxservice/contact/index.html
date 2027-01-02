@@ -8,13 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- robloxservice.com/contact/: a message form. It posts to /api/contact (contact() in worker/index.js, the same one
      3iaw.com uses), which saves the message and emails it to the owner with "robloxservice.com" in the subject. -->
-<title>Contact – robloxservice.com</title>
+<title>Contact robloxservice.com: Help, Bug Reports &amp; Plan Questions</title>
 <meta name="description" content="Get in touch with robloxservice.com: help with a tool, plan or payment questions, bug reports, feature ideas and privacy requests.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#09090c">
@@ -28,7 +26,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/contact/">
-<meta property="og:title" content="Contact – robloxservice.com">
+<meta property="og:title" content="Contact robloxservice.com: Help, Bug Reports &amp; Plan Questions">
 <meta property="og:description" content="Help with a tool, plan questions, bug reports, ideas and privacy requests.">
 <meta property="og:image" content="https://robloxservice.com/og/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -77,6 +75,8 @@
     .ct-two{grid-template-columns:1fr;}
   }
 </style>
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs">
 <header class="rs-top">
@@ -167,6 +167,8 @@
       </a>
     </aside>
   </div>
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -213,5 +215,6 @@
   });
 })();
 </script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>

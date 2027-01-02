@@ -8,13 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Roblox Server Control: send a MessagingService message to every live server, or restart the game's servers. Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
-<title>Roblox Server Control: Restart Servers &amp; Send Announcements | robloxservice.com</title>
-<meta name="description" content="Send an announcement to every live server in your Roblox game, or restart old servers after an update so everyone's on the new version. Free.">
+<title>Restart Roblox Servers: How to Restart All Servers at Once | robloxservice.com</title>
+<meta name="description" content="How to restart Roblox servers after an update: restart every server, or only the ones on an old version, from your browser. Also sends announcements. Free.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/roblox-server-control/">
@@ -27,16 +25,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/roblox-server-control/">
-<meta property="og:title" content="Roblox Server Control: Restart Servers &amp; Send Announcements | robloxservice.com">
-<meta property="og:description" content="Send an announcement to every live server in your Roblox game, or restart old servers after an update so everyone's on the new version. Free.">
+<meta property="og:title" content="Restart Roblox Servers: How to Restart All Servers at Once | robloxservice.com">
+<meta property="og:description" content="How to restart Roblox servers after an update: restart every server, or only the ones on an old version, from your browser. Also sends announcements. Free.">
 <meta property="og:image" content="https://robloxservice.com/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Roblox Server Control on robloxservice.com">
 <meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roblox Server Control: Restart Servers &amp; Send Announcements | robloxservice.com">
-<meta name="twitter:description" content="Send an announcement to every live server in your Roblox game, or restart old servers after an update so everyone's on the new version. Free.">
+<meta name="twitter:title" content="Restart Roblox Servers: How to Restart All Servers at Once | robloxservice.com">
+<meta name="twitter:description" content="How to restart Roblox servers after an update: restart every server, or only the ones on an old version, from your browser. Also sends announcements. Free.">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -130,6 +128,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
 <link rel="stylesheet" href="/rs-tools.css">
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs">
 <header class="rs-top">
@@ -199,6 +199,17 @@
     </form>
   </div>
 
+  <section class="rs-faq rs-how" aria-labelledby="how-h">
+    <h2 id="how-h">How to restart servers in Roblox</h2>
+    <ol>
+      <li><b>Publish your update.</b> If you're restarting so players get a new version, publish it in Roblox Studio first.</li>
+      <li><b>Connect your game.</b> Sign in with Google, add this tool's Roblox key at the top of the page (it needs universe Write) and pick your game.</li>
+      <li><b>Pick which servers.</b> Old versions only restarts just the servers that aren't on your latest version. All servers restarts every one.</li>
+      <li><b>Press Restart servers.</b> Everyone in those servers gets moved out and can rejoin a new one.</li>
+    </ol>
+  </section>
+
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
   <section class="rs-faq" aria-labelledby="faq-h">
     <h2 id="faq-h">FAQ</h2>
     <details><summary>How do I restart all servers in my Roblox game?</summary><p>Sign in with Google, add this tool's Roblox key at the top of the page and pick your game. Choose All servers and press Restart servers. Everyone gets moved out and can rejoin a new server.</p></details>
@@ -207,6 +218,7 @@
     <details><summary>How long can a message be?</summary><p>1 KB, which is roughly 1,000 characters. That's MessagingService's limit.</p></details>
     <details><summary>What permissions does the API key need?</summary><p>universe-messaging-service Publish for announcements and universe Write for restarts. Add your game to the key too.</p></details>
   </section>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -216,5 +228,6 @@
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/rs-nav.js" defer></script>
 <script type="module" src="/roblox-server-control/servers.js"></script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>

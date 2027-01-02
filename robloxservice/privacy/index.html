@@ -8,14 +8,12 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- robloxservice.com/privacy/: what the site collects and why. Keep it in step with worker/index.js
      (Google sign-in, sessions, free-use counters, plans and orders, contact messages) and the tools' browser storage. -->
 <title>Privacy Policy – robloxservice.com</title>
-<meta name="description" content="What robloxservice.com collects, why, how long it's kept and how to have it deleted. Roblox API keys you choose to remember are saved encrypted with your Google account.">
+<meta name="description" content="What robloxservice.com collects, why, how long it's kept and how to have it deleted. Roblox API keys you save are stored encrypted with your Google account.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/privacy/">
@@ -73,6 +71,8 @@
     .pv-table td:first-child{white-space:normal;}
   }
 </style>
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs">
 <header class="rs-top">
@@ -176,7 +176,7 @@
           <tr><td><code>rs.plan.pick</code> (session storage)</td><td>Remembers which plan you picked while you sign in.</td><td>Until you close the tab</td></tr>
           <tr><td>Local / session storage</td><td>Your Roblox keys and each tool's settings and history (also saved with your Google account while you're signed in; keys encrypted).</td><td>Until you remove them</td></tr>
           <tr><td>Google Analytics cookies</td><td>Count visits and see which tools are used (see below).</td><td>Up to 2 years</td></tr>
-          <tr><td>Google AdSense cookies</td><td>Show ads, stop the same ad showing too often, and count views and clicks (see below).</td><td>Up to 13 months</td></tr>
+          <tr><td>Adsterra cookies</td><td>Show ads, stop the same ad showing too often, and count views and clicks (see below).</td><td>Set by Adsterra, see its policy</td></tr>
         </tbody>
       </table>
 
@@ -187,7 +187,7 @@
         <li><strong>Roblox</strong> receives the requests the tools make with your key. See <a href="https://en.help.roblox.com/hc/en-us/articles/115004630823" target="_blank" rel="noopener">Roblox's privacy policy</a>.</li>
         <li><strong>Google Tag Manager and Google Analytics</strong> help us understand how the site is used, such as page views and which tools are popular. Google may set cookies and process your IP address. You can block them with your browser's settings or an ad blocker; the tools still work.</li>
         <li><strong>Google Fonts</strong> serves the site's fonts, so your browser asks Google for them.</li>
-        <li><strong>Google AdSense</strong> shows the ads on the site, which keeps the free tools free. Google and other ad companies it works with use cookies to pick ads based on your visits to this site and other sites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google's Ad Settings</a> or at <a href="https://optout.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>, and read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">how Google uses cookies in ads</a>. We never share your account, plan or what you make in the tools with advertisers.</li>
+        <li><strong>Adsterra</strong> shows the ads on the site (banners, ads that slide in at the edge of the page, and ad tabs that open behind it), which keeps the free tools free. Adsterra and its advertisers may use cookies and your IP address to pick ads and count views and clicks. See <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener">Adsterra's privacy policy</a>.</li>
         <li><strong>bKash and Nagad</strong> handle plan payments in their own apps. We only see the transaction ID you give us.</li>
       </ul>
       <p>We don't sell or rent personal data, and we don't share it with anyone except as needed to run the site as described here, or if the law requires it.</p>
@@ -220,6 +220,8 @@
       <p>Questions about privacy, or a request about your data? Use the <a href="/contact/?topic=privacy">contact page</a>.</p>
     </article>
   </div>
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -228,5 +230,6 @@
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/rs-nav.js" defer></script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>

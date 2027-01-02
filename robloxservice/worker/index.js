@@ -1162,7 +1162,11 @@ async function rbxImage(url) {
   } });
 }
 async function robloxService(req, env, url) {
-  if (url.hostname.startsWith('www.')) return Response.redirect('https://robloxservice.com' + url.pathname + url.search, 301);
+  // one address for everything: https://robloxservice.com (Google listed the http:// copies as duplicates).
+  // Cloudflare says how the visitor came in with the CF-Visitor header. wrangler dev doesn't send it (and calls
+  // every local request http://robloxservice.com), so local testing isn't redirected.
+  const plainHttp = url.protocol === 'http:' && /"scheme":\s*"http"/.test(req.headers.get('cf-visitor') || '');
+  if (url.hostname.startsWith('www.') || plainHttp) return Response.redirect('https://robloxservice.com' + url.pathname + url.search, 301);
   const p = url.pathname;
   // the tools' first addresses, kept working for old links and search results
   const moved = { '/clothing': '/roblox-clothing-previewer/', '/experience': '/roblox-game-images/' }[p.replace(/\/$/, '')];

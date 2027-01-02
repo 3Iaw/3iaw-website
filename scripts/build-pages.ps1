@@ -310,8 +310,8 @@ Save 'games.html' (Page '/games' 'Roblox Games by 3Iaw: Bangali Hood, Bangla Tow
 # It is framed like the other robloxservice.com pages (rs.css header and footer), not like 3iaw.com, and is not in 3iaw.com's sitemap.
 $audioBody = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'audio-page.html'), $utf8)
 $rsUrl = 'https://robloxservice.com/roblox-audio-converter/'
-$rsTitle = 'Convert &amp; Upload Audio to Roblox | robloxservice.com'
-$rsDesc = 'Free Roblox audio converter. Speed up, slow down or pitch shift a song (nightcore, slowed, sped up), trim it, turn it into an MP3 and upload it to your Roblox account.'
+$rsTitle = 'Roblox Audio Converter: MP3 to Roblox Audio ID | robloxservice.com'
+$rsDesc = 'Free Roblox audio converter. Turn an MP3 or song into a Roblox audio ID: speed it up, slow it down, pitch shift it (nightcore, slowed), trim it and upload it.'
 Save 'robloxservice\roblox-audio-converter\index.html' @"
 <!DOCTYPE html>
 <html lang="en">
@@ -323,8 +323,6 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- made by scripts/build-pages.ps1 from scripts/audio-page.html: edit that file, then rerun the script -->
@@ -452,6 +450,14 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
        "@type": "Answer",
        "text": "With Remember ticked, it's saved encrypted with your Google account, so it comes back when you sign in on another device, and it leaves this browser when you sign out. It's only sent to Roblox, through robloxservice.com, when you upload something or check a status, and it's never logged or used for anything else."
       }
+     },
+     {
+      "@type": "Question",
+      "name": "Can it turn a Roblox sound ID into an MP3?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No, it only works the other way round. It turns your own audio file into an MP3 and uploads it to Roblox, where it gets an audio ID. It can't download sounds that are already on Roblox."
+      }
      }
     ]
    }
@@ -467,6 +473,8 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
 <link rel="stylesheet" href="/rs.css">
 <link rel="stylesheet" href="/rs-tools.css">
 <link rel="stylesheet" href="/assets/audio.css">
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs rs-audio">
 <header class="rs-top">
@@ -495,6 +503,18 @@ Save 'robloxservice\roblox-audio-converter\index.html' @"
 <main>
 $audioBody
 <div class="rs-main">
+  <section class="rs-faq rs-how" aria-labelledby="how-h">
+    <h2 id="how-h">How to turn an MP3 into a Roblox audio ID</h2>
+    <ol>
+      <li><b>Pick your audio.</b> Drop in an MP3 or another audio or video file. Use audio you made or have permission to use.</li>
+      <li><b>Pick a preset.</b> Default works for most songs. Trim it or change the speed if you want.</li>
+      <li><b>Connect Roblox.</b> Sign in with Google and add an Open Cloud API key with Assets read and write under Roblox key at the top of the page. You get 2 free uploads.</li>
+      <li><b>Press Convert &amp; upload.</b> The MP3 goes to your Roblox account, where Roblox checks it.</li>
+      <li><b>Copy the ID.</b> Once it's approved, copy its ID from History into a Sound's SoundId in Roblox Studio, and set the PlaybackSpeed History shows for your preset.</li>
+    </ol>
+  </section>
+
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
   <section class="rs-faq" aria-labelledby="faq-h">
     <h2 id="faq-h">FAQ</h2>
     <details><summary>How do I convert audio for Roblox?</summary><p>Pick an audio file or paste a YouTube link, choose a preset or set the speed yourself, trim it if you want, and press Convert. You get an MP3 under 20 MB, which is what Roblox accepts.</p></details>
@@ -503,8 +523,10 @@ $audioBody
     <details><summary>Is the Roblox Audio Converter free?</summary><p>Converting and downloading is free. Every Google account gets 2 free uploads to Roblox, and a plan gives you unlimited uploads plus every other tool on robloxservice.com.</p></details>
     <details><summary>What PlaybackSpeed should I use in Roblox Studio?</summary><p>History shows it for each conversion. It's 1 divided by the speed you used. Set that on the Sound and the song plays at its normal speed and pitch in your game.</p></details>
     <details><summary>Is my Open Cloud API key safe?</summary><p>With Remember ticked, it's saved encrypted with your Google account, so it comes back when you sign in on another device, and it leaves this browser when you sign out. It's only sent to Roblox, through robloxservice.com, when you upload something or check a status, and it's never logged or used for anything else.</p></details>
+    <details><summary>Can it turn a Roblox sound ID into an MP3?</summary><p>No, it only works the other way round. It turns your own audio file into an MP3 and uploads it to Roblox, where it gets an audio ID. It can't download sounds that are already on Roblox.</p></details>
   </section>
 </div>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -514,6 +536,7 @@ $audioBody
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script type="module" src="/assets/audio.js"></script>
 <script src="/rs-nav.js" defer></script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>
 "@

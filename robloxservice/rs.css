@@ -131,6 +131,12 @@ body.rs .rs-faq{max-width:760px; padding:56px 0 8px;}
 .rs-faq details[open] summary::after{content:"\2212";}
 .rs-faq summary:hover{color:var(--white);}
 .rs-faq p{margin:0 0 18px; color:var(--grey-mid); font-size:.93rem; line-height:1.65;}
+/* numbered "How to ..." steps above a tool's FAQ, laid out like it */
+.rs-how ol{margin:0; padding-left:1.3rem; display:grid; gap:.65rem; color:var(--grey-mid); font-size:.93rem; line-height:1.65;}
+.rs-how li::marker{color:var(--grey-dim); font:500 .85rem var(--font-mono);}
+.rs-how b{color:var(--white); font-weight:600;}
+.rs-how a{color:var(--grey-light); text-underline-offset:2px;}
+.rs-how a:hover{color:var(--white);}
 
 /* home: a short heading, then the four options */
 body.rs .rs-start{padding:88px 0 36px;}
@@ -264,3 +270,12 @@ body.rs a, body.rs button, body.rs summary, body.rs label{-webkit-tap-highlight-
 
 /* robloxservice.com has no green: the "ok" colour (green in assets/site.css, which 3iaw.com keeps) is a soft white here */
 :root{--ok:#e4e4ea;}
+
+/* ad slots (rs-ads.js): hidden until their Adsterra code is set */
+.rs-ad { display: none; }
+.rs-ad.on { display: block; width: 100%; max-width: 100%; margin: 2.5rem auto; text-align: center; overflow: hidden; }
+.rs-ad.on::before { content: "Advertisement"; display: block; margin-bottom: .5rem; font: 10px/1 var(--font-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .35); }
+.rs-ad iframe, .rs-ad img { max-width: 100%; }
+/* Adsterra had no ad for this visitor (or a blocker stopped it): no label, no gap */
+.rs-ad.on:not(:has(iframe, img, a)) { margin: 0 auto; }
+.rs-ad.on:not(:has(iframe, img, a))::before { display: none; }

@@ -8,13 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Roblox Data Store Editor: browse a game's data stores and keys, edit / delete an entry, and restore an earlier version. Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
-<title>Roblox DataStore Editor Online: View &amp; Edit Player Data | robloxservice.com</title>
-<meta name="description" content="Look up a player's saved data in your Roblox game, edit or delete it, or roll it back to an older version. Runs in your browser with your own API key.">
+<title>Roblox DataStore Editor: View &amp; Edit Player Data Online | robloxservice.com</title>
+<meta name="description" content="Free online Roblox DataStore editor. Look up a player's saved data, edit or delete it, or roll it back to an older version, using your own API key.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/roblox-datastore-editor/">
@@ -27,16 +25,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/roblox-datastore-editor/">
-<meta property="og:title" content="Roblox DataStore Editor Online: View &amp; Edit Player Data | robloxservice.com">
-<meta property="og:description" content="Look up a player's saved data in your Roblox game, edit or delete it, or roll it back to an older version. Runs in your browser with your own API key.">
+<meta property="og:title" content="Roblox DataStore Editor: View &amp; Edit Player Data Online | robloxservice.com">
+<meta property="og:description" content="Free online Roblox DataStore editor. Look up a player's saved data, edit or delete it, or roll it back to an older version, using your own API key.">
 <meta property="og:image" content="https://robloxservice.com/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Roblox Data Store Editor on robloxservice.com">
 <meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roblox DataStore Editor Online: View &amp; Edit Player Data | robloxservice.com">
-<meta name="twitter:description" content="Look up a player's saved data in your Roblox game, edit or delete it, or roll it back to an older version. Runs in your browser with your own API key.">
+<meta name="twitter:title" content="Roblox DataStore Editor: View &amp; Edit Player Data Online | robloxservice.com">
+<meta name="twitter:description" content="Free online Roblox DataStore editor. Look up a player's saved data, edit or delete it, or roll it back to an older version, using your own API key.">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -138,6 +136,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
 <link rel="stylesheet" href="/rs-tools.css">
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs">
 <header class="rs-top">
@@ -166,7 +166,7 @@
 <main class="rs-main">
   <div class="rt-head">
     <span class="rs-kicker">DataStore viewer &amp; editor</span>
-    <h1>Roblox Data Store Editor</h1>
+    <h1>Roblox DataStore Editor</h1>
     <p>Open your game's data stores, find a player's data, change it and save. If someone's data got wiped, you can pull up an older version and put it back.</p>
   </div>
   <div id="bar"></div>
@@ -208,6 +208,18 @@
     </div>
   </div>
 
+  <section class="rs-faq rs-how" aria-labelledby="how-h">
+    <h2 id="how-h">How to edit a player's data in Roblox</h2>
+    <ol>
+      <li><b>Connect your game.</b> Sign in with Google, add this tool's Roblox key at the top of the page (it needs the data store permissions in the FAQ below) and pick your game.</li>
+      <li><b>Pick the data store.</b> Choose the one your game saves player data in.</li>
+      <li><b>Open the player's key.</b> It's usually something like Player_ plus their user ID, depending on how your scripts name it.</li>
+      <li><b>Change it and press Save.</b> Best while they're offline, so the game doesn't save over your change when they leave.</li>
+      <li><b>Undo a wipe if you need to.</b> Press Versions, view a copy from before it happened and press Restore this version.</li>
+    </ol>
+  </section>
+
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
   <section class="rs-faq" aria-labelledby="faq-h">
     <h2 id="faq-h">FAQ</h2>
     <details><summary>How do I edit a player's DataStore data?</summary><p>Sign in with Google, add this tool's Roblox key at the top of the page (it needs the data store permissions) and pick your game. Choose the data store, open the player's key, which is usually something like Player_ plus their user ID, change the value and press Save.</p></details>
@@ -217,6 +229,7 @@
     <details><summary>What permissions does the API key need?</summary><p>universe-datastores.control List, universe-datastores.objects List, Read, Update and Delete, and universe-datastores.versions List and Read. Add your game to the key too.</p></details>
     <details><summary>Does it work with OrderedDataStores?</summary><p>Not yet, just regular data stores (DataStoreService:GetDataStore).</p></details>
   </section>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -226,5 +239,6 @@
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/rs-nav.js" defer></script>
 <script type="module" src="/roblox-datastore-editor/datastore.js"></script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>

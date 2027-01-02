@@ -8,13 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google AdSense (ca-pub-5047190368474771): ads on robloxservice.com, and how AdSense checks the site is ours -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047190368474771" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Roblox Game Pass Creator: create many game passes / developer products from a table, and list the ones a game has. Shared parts: /rs-kit.js (accounts, Roblox calls), /rs-tools.css. -->
-<title>Roblox Game Pass &amp; Developer Product Creator (Bulk) | robloxservice.com</title>
-<meta name="description" content="Make a bunch of game passes or developer products at once with names, prices and icons, then copy all their IDs as a Luau table. Free.">
+<title>Roblox Game Pass Creator: Bulk Gamepasses &amp; Dev Products | robloxservice.com</title>
+<meta name="description" content="Free Roblox gamepass maker. Create many game passes or developer products at once with names, prices and icons, then copy all their IDs as a Luau table.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#09090c">
 <link rel="canonical" href="https://robloxservice.com/roblox-game-pass-creator/">
@@ -27,16 +25,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="robloxservice.com">
 <meta property="og:url" content="https://robloxservice.com/roblox-game-pass-creator/">
-<meta property="og:title" content="Roblox Game Pass &amp; Developer Product Creator (Bulk) | robloxservice.com">
-<meta property="og:description" content="Make a bunch of game passes or developer products at once with names, prices and icons, then copy all their IDs as a Luau table. Free.">
+<meta property="og:title" content="Roblox Game Pass Creator: Bulk Gamepasses &amp; Dev Products | robloxservice.com">
+<meta property="og:description" content="Free Roblox gamepass maker. Create many game passes or developer products at once with names, prices and icons, then copy all their IDs as a Luau table.">
 <meta property="og:image" content="https://robloxservice.com/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Roblox Game Pass Creator on robloxservice.com">
 <meta name="twitter:image" content="https://robloxservice.com/og/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roblox Game Pass &amp; Developer Product Creator (Bulk) | robloxservice.com">
-<meta name="twitter:description" content="Make a bunch of game passes or developer products at once with names, prices and icons, then copy all their IDs as a Luau table. Free.">
+<meta name="twitter:title" content="Roblox Game Pass Creator: Bulk Gamepasses &amp; Dev Products | robloxservice.com">
+<meta name="twitter:description" content="Free Roblox gamepass maker. Create many game passes or developer products at once with names, prices and icons, then copy all their IDs as a Luau table.">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -130,6 +128,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/rs.css">
 <link rel="stylesheet" href="/rs-tools.css">
+<!-- ads: Adsterra, the codes are in /rs-ads.js -->
+<script src="/rs-ads.js"></script>
 </head>
 <body class="rs">
 <header class="rs-top">
@@ -198,6 +198,18 @@
     <div id="existing"><p class="rt-empty">Pick your game first.</p></div>
   </div>
 
+  <section class="rs-faq rs-how" aria-labelledby="how-h">
+    <h2 id="how-h">How to make game passes in Roblox</h2>
+    <ol>
+      <li><b>Connect your game.</b> Sign in with Google, add this tool's Roblox key at the top of the page and pick your game.</li>
+      <li><b>Pick Game passes or Developer products.</b> Switch between them at the top.</li>
+      <li><b>Add a row for each one.</b> Fill in the name, price and icon, or use Paste from a spreadsheet to add them all at once.</li>
+      <li><b>Press Create.</b> Roblox makes them on your game.</li>
+      <li><b>Copy the IDs.</b> Press Copy IDs as Luau and paste the table into your scripts.</li>
+    </ol>
+  </section>
+
+  <div class="rs-ad rs-ad-banner"><script>window.rsAd && rsAd('banner')</script></div>
   <section class="rs-faq" aria-labelledby="faq-h">
     <h2 id="faq-h">FAQ</h2>
     <details><summary>How do I make a lot of game passes at once?</summary><p>Sign in with Google, add this tool's Roblox key at the top of the page and pick your game. Add a row for each pass (or paste them in from a spreadsheet), fill in the names, prices and icons, and press Create.</p></details>
@@ -206,6 +218,7 @@
     <details><summary>Do I need an icon?</summary><p>No. Roblox uses a default image if you skip it, and you can add one later on Creator Hub.</p></details>
     <details><summary>Can I change prices later?</summary><p>Yes, in Creator Hub on your game's Monetization page. The list here shows every pass or product with its current price.</p></details>
   </section>
+  <div class="rs-ad rs-ad-native"><script>window.rsAd && rsAd('native')</script></div>
 </main>
 
 <footer class="rs-foot">
@@ -215,5 +228,6 @@
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/rs-nav.js" defer></script>
 <script type="module" src="/roblox-game-pass-creator/passes.js"></script>
+<script>window.rsAd && rsAd('end')</script>
 </body>
 </html>
