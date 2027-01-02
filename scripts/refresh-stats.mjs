@@ -18,6 +18,7 @@ const UNIVERSES = [
   10771061328, // Lumina Hangout
   10770998037, // Bengali Society
   10294847053, // Mystic Hangout
+  10776722062, // DESI HANGOUT (place 120801851438182)
   10777085789, // Bangla Beach Hangout (place 126576008726669, published 2026-12)
 ];
 
